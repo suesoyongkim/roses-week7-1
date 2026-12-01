@@ -22,6 +22,9 @@
   <meta property="og:image:alt" content="ROSES — a blurred photograph of red roses">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://roses.danrelief.com/assets/images/Frame-119.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400&display=swap">
   <link rel="stylesheet" href="https://sativus-gourd.github.io/rhizoma-smoke/webfonts/sg-rhizoma.css">
   <script src="https://sativus-gourd.github.io/rhizoma-smoke/embed/sg-rhizoma.js?v=1.0-20261111" defer></script>
   <script src="assets/manifest.js" onerror="void 0"></script>
@@ -177,7 +180,7 @@
   .essay-prose::-webkit-scrollbar-track { background:transparent }
   .essay-prose::-webkit-scrollbar-thumb { background:rgba(230,232,229,.48); border-radius:8px; }
   .essay-prose::-webkit-scrollbar-thumb:hover { background:rgba(245,245,245,.78) }
-  .essay-article p { margin:0 0 1.5em; font-size:clamp(17px,1.55vw,21px); line-height:1.85; letter-spacing:.005em; white-space:normal; overflow-wrap:break-word }
+  .essay-article p { margin:0 0 1.5em; font-size:16px; line-height:1.85; letter-spacing:.005em; white-space:normal; overflow-wrap:break-word }
   .photo-detail-frame { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:clamp(12px,2.2vh,22px); max-width:100%; max-height:100%; overflow:visible; isolation:isolate; opacity:0; transform:translateY(3px) scale(.982); transition:opacity .21s ease-out,transform .23s cubic-bezier(.2,.7,.2,1) }
   .photo-detail-overlay.is-open .photo-detail-frame { opacity:1; transform:translateY(0) scale(1) }
   .photo-detail-visual { position:relative; display:block; max-width:100%; max-height:100% }
@@ -212,7 +215,7 @@
   .guestbook-form input:focus,.guestbook-form textarea:focus { border-color:rgba(235,230,215,.88) }
   .guestbook-form textarea { display:block; min-height:104px; resize:none; overflow:hidden }
   .guestbook-form input::placeholder,.guestbook-form textarea::placeholder { color:rgba(255,255,255,.65) }
-  .guestbook-form button[type=submit] { justify-self:end; padding:10px 21px; color:#090b0c; background:#ebe6d7; border:1px solid #ebe6d7; font:11px/1 Arial,sans-serif; letter-spacing:.1em }
+  .guestbook-form button[type=submit] { justify-self:end; padding:10px 21px; color:#090b0c; background:#fff; border:1px solid #fff; font:11px/1 Arial,sans-serif; letter-spacing:.1em }
   .guestbook-form button[type=submit]:disabled { opacity:.38; cursor:not-allowed }
   .guestbook-status:empty { display:none }
   .guestbook-list:empty { display:none }
@@ -259,7 +262,7 @@
   .asset-warning { position:absolute; z-index:8; left:50%; top:50%; transform:translate(-50%,-50%); max-width:min(88vw,510px); padding:18px 22px; text-align:center; font-size:12px; line-height:1.9; color:#555; background:#fff; border:1px solid #eee }
   .asset-warning code { font-family:monospace; color:#222 }
   @media (max-width:760px) {
-    .entry-title { font-size:clamp(34px,9.6vw,62px) }
+    .entry-title { font-size:clamp(42px,12vw,78px) }
     .social-links { gap:7px; top:calc(env(safe-area-inset-top,0px) + 16px); bottom:auto }
     .social-link { width:36px; height:34px }
     .more-button { width:36px; min-width:36px; height:34px }
@@ -297,7 +300,7 @@
     .essay-article h2 { order:0; min-width:0; font-size:clamp(39px,10vw,56px); margin:0 0 clamp(2px,.4dvh,6px) }
     .essay-media { order:1; width:100%; max-width:100%; min-width:0; max-height:clamp(230px,48dvh,470px); touch-action:pan-y }
     .essay-prose { order:2; min-width:0; min-height:0; overflow-y:auto; touch-action:pan-y; padding-bottom:calc(env(safe-area-inset-bottom,0px) + 36px) }
-    .essay-article p { font-size:clamp(16px,4.25vw,18px); line-height:1.78; margin-bottom:1.45em }
+    .essay-article p { font-size:14px; line-height:1.78; margin-bottom:1.45em }
   }
   @media (max-width:760px) and (max-height:620px) {
     .essay-grid { padding-top:calc(env(safe-area-inset-top,0px) + 56px); padding-bottom:calc(env(safe-area-inset-bottom,0px) + 45px); row-gap:12px }
@@ -360,7 +363,7 @@
     .essay-media { height:37dvh; }
   }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400&display=swap">
+
 <style id="roses-final-motion">
   .ambient-tuning-glitch { scale:1; filter:none; }
   .photo-detail-overlay.is-open[data-arrival="joi"] .photo-detail-visual { animation:roses-detail-joi .72s ease-out both; }
@@ -388,6 +391,32 @@
 </style>
 <style id="guestbook-korean-type">
   .guestbook-section .guestbook-intro,.guestbook-section .guestbook-form label,.guestbook-section .guestbook-form input,.guestbook-section .guestbook-form textarea,.guestbook-section .guestbook-form button,.guestbook-section .guestbook-status,.guestbook-section .guestbook-entry,.guestbook-section .guestbook-empty { font-family:"Gothic A1",sans-serif; }
+</style>
+<style id="essay-language-style">
+  .essay-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex:none; margin:0 0 clamp(24px,4.5vh,48px); }
+  .essay-heading h2 { margin:0; }
+  .essay-language { display:flex; align-items:center; gap:7px; flex:none; padding-top:8px; font:400 12px/1.2 "Gothic A1",sans-serif; letter-spacing:.06em; color:rgba(234,234,234,.44); }
+  .essay-language button { border:0; padding:6px 0; background:none; color:inherit; font:inherit; letter-spacing:inherit; cursor:pointer!important; }
+  .essay-language button[aria-pressed="true"],.essay-language button:hover { color:#fff; }
+  .essay-language button:focus-visible { outline:1px solid currentColor; outline-offset:3px; }
+  .essay-prose,.essay-prose [lang],.essay-prose p { font-family:"Gothic A1",sans-serif; font-weight:400; }
+  .essay-prose [lang="ko"] { word-break:keep-all; }
+  @media(max-width:900px){ .essay-heading { margin-bottom:clamp(18px,3dvh,32px); } }
+  @media(max-width:760px){ .essay-heading { order:0; margin:0 0 clamp(2px,.4dvh,6px); } .essay-language { padding-top:4px; } }
+  @media(max-width:760px) and (max-height:620px){ .essay-heading { margin-bottom:12px; } }
+</style>
+<style id="essay-mobile-reading-order">
+  @media (max-width:760px) {
+    .essay-scroll { overflow-y:auto; overflow-x:hidden; touch-action:pan-y; -webkit-overflow-scrolling:touch; }
+    .essay-prose,.essay-prose [lang],.essay-prose p,.essay-language,.essay-language button,.guestbook-section,.guestbook-section p,.guestbook-section input,.guestbook-section textarea,.guestbook-section button,.guestbook-section .guestbook-meta,.guestbook-section .guestbook-empty,.sg-frag,.sg-frag span { font-family:"Gothic A1",sans-serif; font-weight:400; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+    .essay-prose p { font-size:14px; }
+    .essay-grid { height:auto; min-height:100%; grid-template-rows:none; grid-auto-rows:auto; align-content:start; }
+    .essay-media { display:contents; }
+    .essay-heading { order:0; }
+    .essay-video { order:1; max-height:none; }
+    .essay-prose { order:2; overflow:visible!important; padding:0; }
+    .guestbook-section { order:3; overflow:visible; margin:0; padding-right:0; }
+  }
 </style>
 </head>
 <body>
@@ -509,11 +538,23 @@
           </section>
         </div>
         <article class="essay-article">
-          <h2>ROSES</h2>
-          <div class="essay-prose" id="essayProse" tabindex="0" aria-label="ROSES essay text">
+          <div class="essay-heading">
+            <h2>ROSES</h2>
+            <div class="essay-language" role="group" aria-label="Essay language">
+              <button type="button" data-essay-lang="ko" aria-pressed="true">KR</button>
+              <span aria-hidden="true">/</span>
+              <button type="button" data-essay-lang="en" aria-pressed="false">EN</button>
+            </div>
+          </div>
+          <div class="essay-prose" id="essayProse" tabindex="0" aria-label="ROSES 에세이">
+          <div id="essayTextKo" lang="ko">
+            <p>한국어 에세이 원문 준비 중입니다.</p>
+          </div>
+          <div id="essayTextEn" lang="en" hidden>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vestibulum erat vitae sapien vulputate, eget consequat nunc sollicitudin. Curabitur quis turpis id neque interdum cursus. Nullam elementum lacus sed magna commodo, a eleifend est ultricies. Praesent pellentesque velit ac justo volutpat, sed feugiat turpis ultrices. Suspendisse potenti. Fusce a mauris quis eros fermentum interdum. Nam consequat faucibus est, sit amet ultricies massa tempor sed. Proin vitae risus et eros porta luctus vitae id libero. Sed accumsan risus ac felis ornare, sed dignissim augue imperdiet. Pellentesque at tincidunt justo. Duis at pretium ipsum, non congue quam. Aliquam erat volutpat. Phasellus pharetra dui id faucibus consequat. Donec pellentesque augue eu facilisis tincidunt, sed finibus dui condimentum. Etiam pulvinar pulvinar tempor. Maecenas fermentum imperdiet turpis, vitae venenatis augue mollis id.</p>
           <p>Vivamus non turpis vitae lorem dictum ultrices. Nam mattis hendrerit velit, non fermentum sapien interdum ut. Aenean in libero non velit aliquet vestibulum et sit amet dui. Vivamus mollis urna at libero volutpat, eu cursus nulla tincidunt. Morbi aliquam interdum vulputate. Curabitur at urna vitae lacus blandit aliquet. Fusce malesuada fringilla odio, sit amet gravida nisl rutrum non. Sed id augue id risus finibus faucibus vitae id neque. Aliquam bibendum, lacus nec posuere lobortis, dolor felis maximus augue, a consequat ligula velit in elit. Donec feugiat ligula et tortor ultrices tincidunt. Nunc convallis libero nibh, eget mattis tellus dictum non. Quisque eget pellentesque mauris. Aenean laoreet viverra nibh, vitae congue est ultricies vitae. Donec maximus accumsan neque nec consectetur.</p>
           <p>Donec vitae tortor ac nisi dignissim tincidunt. Nulla mollis augue vitae metus mattis, ut venenatis quam suscipit. In hac habitasse platea dictumst. Duis ullamcorper ligula ut nulla porttitor maximus. Quisque imperdiet pretium mi. Maecenas blandit leo id volutpat consectetur. Integer feugiat, felis sed consectetur euismod, nulla sem commodo sem, vel feugiat magna sapien ac risus. Morbi a elit sit amet justo facilisis bibendum. Phasellus tristique aliquet urna. Donec suscipit pharetra lacus, at rhoncus urna bibendum ut. Quisque ac arcu ac nisl feugiat facilisis. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Aliquam sagittis facilisis laoreet. Integer commodo, sapien et rutrum vestibulum, lectus felis lacinia elit, sed molestie lorem ex in lectus. Duis nec ligula sit amet purus bibendum porttitor. Sed malesuada, sem a blandit rutrum, magna risus ullamcorper ligula, a imperdiet libero dolor non lectus.</p>
+          </div>
           </div>
         </article>
       </div>
@@ -554,7 +595,21 @@
   const photoDetailImage=get('photoDetailImage');
   const photoDetailVisual=get('photoDetailVisual');
   const essayOverlay=get('essayOverlay'),essayScroll=get('essayScroll'),essayProse=get('essayProse');
+  const essayMobile=matchMedia('(max-width:760px)');
+  const essayReadingScroll=()=>essayMobile.matches?essayScroll:essayProse;
   const essayVideo=get('essayVideo');
+  const essayLanguageButtons=essayOverlay.querySelectorAll('[data-essay-lang]');
+  const essayTexts={ko:get('essayTextKo'),en:get('essayTextEn')};
+  function setEssayLanguage(lang){
+   if(!essayTexts[lang])return;
+   for(const [key,panel] of Object.entries(essayTexts))panel.hidden=key!==lang;
+   for(const button of essayLanguageButtons)button.setAttribute('aria-pressed',String(button.dataset.essayLang===lang));
+   essayProse.setAttribute('aria-label',lang==='ko'?'ROSES 에세이':'ROSES essay text');
+   essayProse.scrollTop=0;
+   essayOverlay.dispatchEvent(new CustomEvent('roses:language',{detail:lang}));
+  }
+  essayLanguageButtons.forEach(button=>button.addEventListener('click',()=>setEssayLanguage(button.dataset.essayLang)));
+
   const mobilePhotoClose=get('mobilePhotoClose');
   const mobileEssayClose=get('mobileEssayClose');
   mobileEssayClose.addEventListener('click',()=>closeEssay());
@@ -649,7 +704,8 @@
     ? String(Math.min(1,essayReveal*2.8)) : '1';
    const canRead=essayRevealTarget>=.999 && essayReveal>.985;
    essayProse.style.overflowY=canRead?'auto':'hidden';
-   if(!canRead && essayProse.scrollTop>0)essayProse.scrollTop=0;
+   essayScroll.style.overflowY=essayMobile.matches&&canRead?'auto':'hidden';
+   if(!canRead && essayReadingScroll().scrollTop>0)essayReadingScroll().scrollTop=0;
    if(essayOpen && canRead)startEssayVideo();
   }
   function updateEssayReveal(frameMs){
@@ -933,6 +989,7 @@
    essayOpenedAt=performance.now();
    viewport.inert=true;
    essayProse.scrollTop=0;
+   essayScroll.scrollTop=0;
    document.querySelector('.guestbook-section')?.scrollTo(0,0);
    essayRevealTarget=0;
    renderEssayReveal(0);
@@ -998,12 +1055,12 @@
    const mediaArea=e.target.closest('.essay-media');
    essayTouchStart=e.touches.length===1
     ? {y:e.touches[0].clientY,
-      atTop:essayProse.scrollTop<=2 && (!mediaArea || mediaArea.scrollTop<=2)} : null;
+      atTop:essayReadingScroll().scrollTop<=2 && (!mediaArea || mediaArea.scrollTop<=2)} : null;
   },{passive:true});
   essayScroll.addEventListener('touchend',e=>{
    if(!essayOpen || !essayTouchStart || !e.changedTouches.length)return;
    const down=e.changedTouches[0].clientY-essayTouchStart.y;
-   if(essayTouchStart.atTop && essayProse.scrollTop<=2 && down>45 &&
+   if(essayTouchStart.atTop && essayReadingScroll().scrollTop<=2 && down>45 &&
      performance.now()-essayOpenedAt>1200)closeEssay();
    essayTouchStart=null;
   },{passive:true});
@@ -1243,7 +1300,7 @@
    rhizomaStarted=true;
    try {
     rhizoma=window.SGRhizoma.grow(title, {
-     face:'roses',seed:202,field:true,fixed:true,size:.36,
+     face:'roses',seed:202,field:true,fixed:true,size:window.matchMedia('(max-width:760px)').matches ? .45 : .36,
      climb:20,seconds:58,colour:'#ffffff',weight:'earthy',
      dpr:Math.min(1,devicePixelRatio||1)
     });
@@ -2217,7 +2274,11 @@
    if(essayRevealTarget>=.999 && essayReveal>.985){
     const guestbook=e.target?.closest?.('.guestbook-section');
     const mediaArea=e.target?.closest?.('.essay-media');
-    if(guestbook){
+    if(essayMobile.matches){
+     if(delta>0 || essayScroll.scrollTop>2 || guestbook){
+      e.preventDefault();essayScroll.scrollTop+=delta;return;
+     }
+    }else if(guestbook){
      e.preventDefault();guestbook.scrollTop+=delta;return;
     }else if(mediaArea){
      e.preventDefault();return;
@@ -2354,13 +2415,13 @@
     return;
    }
    if(e.altKey||e.ctrlKey||e.metaKey)return;
-   if(e.target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||''))return;
+   if(e.target?.isContentEditable || e.target?.closest?.('.essay-language button') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName||''))return;
    if(creditsOpen)return;
    if(essayOpen){
     const amount=e.key==='ArrowDown'?65 : e.key==='ArrowUp'?-65 :
-     e.key==='PageDown'?essayProse.clientHeight*.85 :
-     e.key==='PageUp'?-essayProse.clientHeight*.85 :
-     e.key===' '?essayProse.clientHeight*.85:null;
+     e.key==='PageDown'?essayReadingScroll().clientHeight*.85 :
+     e.key==='PageUp'?-essayReadingScroll().clientHeight*.85 :
+     e.key===' '?essayReadingScroll().clientHeight*.85:null;
     const stillRevealing=essayRevealTarget<.999 || essayReveal<.985;
     if(amount!==null){
      e.preventDefault();e.stopPropagation();
@@ -2370,12 +2431,12 @@
       if(next<=0 || (amount<0 && next<=ESSAY_EXIT_SNAP_AT))closeEssay();
       else setEssayReveal(next);
      }else{
-      essayProse.scrollTop+=amount;
+      essayReadingScroll().scrollTop+=amount;
      }
     }else if(e.key==='Home'||e.key==='End'){
      e.preventDefault();e.stopPropagation();
      if(stillRevealing)setEssayReveal(e.key==='Home'?0:1);
-     else essayProse.scrollTop=e.key==='Home'?0:essayProse.scrollHeight;
+     else essayReadingScroll().scrollTop=e.key==='Home'?0:essayReadingScroll().scrollHeight;
     }
     return;
    }
@@ -2543,7 +2604,10 @@
  const img = document.getElementById('photoDetailImage');
  if (!overlay || !img) return;
  document.documentElement.classList.add('sg-frag-phosphor');
- if (document.fonts && document.fonts.load) document.fonts.load('16px "Gothic A1"', '서울').catch(() => {});
+ if (document.fonts && document.fonts.load) {
+  document.fonts.load('400 16px "Gothic A1"', '서울 한국어 에세이 원문 준비 중입니다.').catch(() => {});
+  document.fonts.load('400 16px "Gothic A1"', 'ROSES Essay Leave a response').catch(() => {});
+ }
  const cap = document.createElement('p');
  cap.className = 'sg-frag'; cap.id = 'sgFrag'; cap.lang = 'ko'; cap.hidden = true;
  const line = cap.appendChild(document.createElement('span'));
@@ -2604,15 +2668,24 @@
   const live=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec(?:\?.*)?$/.test(GUESTBOOK_ENDPOINT.trim());
   const endpoint=GUESTBOOK_ENDPOINT.trim();
   let busy=false,seq=0,pendingRead=null,readGeneration=0;
-  const setStatus=value=>{status.textContent=value;};
-  function showReadError(){
-   setStatus('답변을 불러오지 못했습니다. ');
+  const section=el('guestbookSection');
+  const copy={
+   ko:{question:'서울이 사람이라면 어떤 사람일 것 같으신가요?',name:'이름을 입력해주세요',nameLabel:'이름',message:'자유롭게 답변을 작성해 주세요.',messageLabel:'답변',submit:'답변 남기기',section:'ROSES 방명록',list:'최근 답변',honeypot:'이 항목은 비워 주세요.',empty:'아직 등록된 답변이 없습니다. 첫 답변을 남겨 주세요.',anonymous:'익명',readError:'답변을 불러오지 못했습니다. ',retry:'다시 시도',loading:'답변을 불러오는 중입니다.',required:'이름과 답변을 입력해 주세요.',sending:'답변을 등록하는 중입니다.',success:'답변이 등록되었습니다. 감사합니다!',unconfirmed:'답변을 전송했지만 등록 여부를 확인하지 못했습니다. 다시 등록하기 전에 확인해 주세요.',sendError:'답변 등록을 확인하지 못했습니다. 연결 상태를 확인해 주세요.'},
+   en:{question:'If Seoul were a person, what kind of person do you think it would be?',name:'Enter your name',nameLabel:'Name',message:'Feel free to share your thoughts.',messageLabel:'Response',submit:'Leave a response',section:'ROSES guestbook',list:'Recent responses',honeypot:'Please leave this field blank.',empty:'No responses yet. Be the first to leave one.',anonymous:'Anonymous',readError:'Could not load responses. ',retry:'Try again',loading:'Loading responses…',required:'Please enter your name and response.',sending:'Submitting your response…',success:'Your response has been posted. Thank you!',unconfirmed:'Your response was sent, but we could not confirm it was posted. Please check before submitting again.',sendError:'Could not confirm your response. Please check your connection.'}
+  };
+  let lang='ko',statusKey='',renderedEntries=null;
+  const t=key=>copy[lang][key]||'';
+  function setStatus(key){
+   statusKey=key;
+   status.textContent=t(key);
+   if(key!=='readError')return;
    const retry=document.createElement('button');
-   retry.type='button';retry.textContent='다시 시도';
+   retry.type='button';retry.textContent=t('retry');
    retry.style.cssText='background:none;border:0;padding:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;';
    retry.addEventListener('click',refreshGuestbook);
    status.append(retry);
   }
+  const showReadError=()=>setStatus('readError');
   function jsonp(params){
    return new Promise((resolve,reject)=>{
     const callback='rosesGb_'+Date.now()+'_'+(++seq);
@@ -2637,18 +2710,19 @@
   }
   const formatDate=value=>{
    const date=new Date(value);
-   return isNaN(date.getTime())?'':new Intl.DateTimeFormat('ko-KR',{year:'numeric',month:'short',day:'numeric'}).format(date);
+   return isNaN(date.getTime())?'':new Intl.DateTimeFormat(lang==='ko'?'ko-KR':'en-US',{year:'numeric',month:'short',day:'numeric'}).format(date);
   };
   function render(entries){
+   renderedEntries=entries;
    list.replaceChildren();
    if(!entries.length){
     const empty=document.createElement('div');empty.className='guestbook-empty';
-    empty.textContent='아직 등록된 답변이 없습니다. 첫 답변을 남겨 주세요.';list.append(empty);return;
+    empty.textContent=t('empty');list.append(empty);return;
    }
    for(const item of entries){
     const article=document.createElement('article');article.className='guestbook-entry';
     const meta=document.createElement('div');meta.className='guestbook-meta';
-    const name=document.createElement('span');name.textContent=String(item.name||'익명').slice(0,40);
+    const name=document.createElement('span');name.textContent=String(item.name||t('anonymous')).slice(0,40);
     const date=document.createElement('time');
     date.textContent=formatDate(item.timestamp);
     const message=document.createElement('p');message.textContent=String(item.message||'').slice(0,800);
@@ -2697,10 +2771,29 @@
    if(busy)return;
    const generation=++readGeneration;
    loadCachedEntries();
-   setStatus(live?'답변을 불러오는 중입니다.':'');
+   setStatus(live?'loading':'');
    try{await loadEntries();if(generation===readGeneration&&!busy)setStatus('');}
    catch(error){console.warn('ROSES guestbook read failed',error);if(generation===readGeneration&&!busy)showReadError();}
   }
+  function setGuestbookLanguage(next){
+   if(!copy[next])return;
+   lang=next;
+   section.lang=lang;
+   section.setAttribute('aria-label',t('section'));
+   el('guestbookQuestion').textContent=t('question');
+   nameInput.placeholder=t('name');
+   nameInput.setAttribute('aria-label',t('nameLabel'));
+   messageInput.placeholder=t('message');
+   messageInput.setAttribute('aria-label',t('messageLabel'));
+   submit.textContent=t('submit');
+   list.setAttribute('aria-label',t('list'));
+   form.querySelector('label[for="guestbookWebsite"]').textContent=t('honeypot');
+   setStatus(statusKey);
+   if(renderedEntries!==null)render(renderedEntries);
+   requestAnimationFrame(fitMessageHeight);
+  }
+  essay.addEventListener('roses:language',event=>setGuestbookLanguage(event.detail));
+  setGuestbookLanguage(essay.querySelector('[data-essay-lang][aria-pressed="true"]')?.dataset.essayLang||'ko');
   let wasOpen=false;
   const watchEssay=()=>{
    const open=essay.classList.contains('is-open');
@@ -2715,8 +2808,8 @@
    if(busy || !live)return;
    const name=nameInput.value.trim().slice(0,40);
    const message=messageInput.value.trim().slice(0,800);
-   if(!name || !message){setStatus('이름과 답변을 입력해 주세요.');return;}
-   busy=true;++readGeneration;submit.disabled=true;setStatus('답변을 등록하는 중입니다.');
+   if(!name || !message){setStatus('required');return;}
+   busy=true;++readGeneration;submit.disabled=true;setStatus('sending');
    const id=(globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2));
    try{
     const params=new URLSearchParams({id,name,message,website:el('guestbookWebsite').value});
@@ -2729,9 +2822,9 @@
       if(entries.some(x=>String(x.id)===id)){confirmed=true;break;}
      } catch(error){console.info('ROSES guestbook confirmation retry',error);}
     }
-    if(confirmed){messageInput.value='';fitMessageHeight();setStatus('답변이 등록되었습니다. 감사합니다!');}
-    else setStatus('답변을 전송했지만 등록 여부를 확인하지 못했습니다. 다시 등록하기 전에 확인해 주세요.');
-   }catch(err){setStatus('답변 등록을 확인하지 못했습니다. 연결 상태를 확인해 주세요.');}
+    if(confirmed){messageInput.value='';fitMessageHeight();setStatus('success');}
+    else setStatus('unconfirmed');
+   }catch(err){setStatus('sendError');}
    finally{busy=false;submit.disabled=false;}
   });
  })();
