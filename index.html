@@ -108,6 +108,7 @@
   .stage { position:absolute; inset:0; z-index:1; overflow:visible; pointer-events:none; will-change:transform; contain:layout style }
   .cursor-circle { position:fixed; left:0; top:0; z-index:9000; width:10px; height:10px; border:1.5px solid #fff; border-radius:50%; background:rgba(255,255,255,.09); box-shadow:0 0 1px 1px rgba(0,0,0,.35); opacity:0; pointer-events:none; transform:translate3d(-30px,-30px,0); will-change:transform; }
   .cursor-circle.is-visible { opacity:1 }
+  .credits-overlay.is-open ~ .cursor-circle { z-index:10031 }
   @media (hover:none), (pointer:coarse) {
     .cursor-circle { display:none }
   }
@@ -270,7 +271,7 @@
   .asset-warning { position:absolute; z-index:8; left:50%; top:50%; transform:translate(-50%,-50%); max-width:min(88vw,510px); padding:18px 22px; text-align:center; font-size:12px; line-height:1.9; color:#555; background:#fff; border:1px solid #eee }
   .asset-warning code { font-family:monospace; color:#222 }
   @media (max-width:760px) {
-    .entry-title { font-size:clamp(42px,12vw,78px) }
+    .entry-title { font-size:clamp(52px,16vw,100px) }
     .social-links { gap:7px; top:calc(env(safe-area-inset-top,0px) + 16px); bottom:auto }
     .social-link { width:36px; height:34px }
     .more-button { width:36px; min-width:36px; height:34px }
@@ -426,7 +427,7 @@
   .sg-thump { animation:sgThump .24s steps(1) both!important }
   @keyframes sgThump { 0% { transform:translate3d(-4px,1px,0) } 30% { transform:translate3d(3px,0,0) } 60% { transform:translate3d(-1px,0,0) } 100% { transform:none } }
   canvas.sg-arrive-px { position:absolute; inset:0; z-index:4; width:100%; height:100%; image-rendering:pixelated; image-rendering:crisp-edges; pointer-events:none }
-  .credits-visual { position:relative; display:block; width:fit-content; max-width:100%; margin:0 auto; line-height:0; pointer-events:auto; isolation:isolate; cursor:default }
+  .credits-visual { position:relative; display:block; width:fit-content; max-width:100%; margin:0 auto; line-height:0; pointer-events:auto; isolation:isolate; cursor:pointer }
   .credits-visual { top:-27px }
   .credits-visual .credits-rose { top:0; width:auto; max-width:min(100%,360px) }
   .credits-overlay.is-open .credits-visual { animation:roses-credits-arrival .65s ease-out both }
@@ -523,6 +524,16 @@ html.sg-frag-off .sg-frag { display:none }
 /* Integration only: keep the existing essay layout and isolate the sharing overlay. */
 .guestbook-when { display:block; margin-top:8px; color:rgba(235,230,215,.55); font:11px/1.5 "Gothic A1",sans-serif; }
 </style>
+
+<style id="roses-photo-capture-style">
+  .photo-capture-button { position:absolute; z-index:5; right:calc(env(safe-area-inset-right,0px) + 16px); top:calc(env(safe-area-inset-top,0px) + 16px); width:44px; height:44px; display:grid; place-items:center; padding:0; border:0; background:none; color:#fff; opacity:.78; cursor:pointer!important; touch-action:manipulation; }
+  .photo-capture-button svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round; pointer-events:none; }
+  .photo-capture-button:hover,.photo-capture-button:focus-visible { opacity:1; }
+  .photo-capture-button:disabled { opacity:.35; }
+  .photo-capture-status { position:absolute; z-index:5; right:calc(env(safe-area-inset-right,0px) + 18px); top:calc(env(safe-area-inset-top,0px) + 62px); color:#fff; font:11px/1.4 "Gothic A1",sans-serif; pointer-events:none; }
+  @media(max-width:760px) { .photo-capture-button { right:calc(env(safe-area-inset-right,0px) + 12px); top:calc(env(safe-area-inset-top,0px) + 12px); } .mobile-photo-close svg { width:24px; height:24px; } }
+</style>
+
 </head>
 <body>
   <div class="intro-shell" id="introShell">
@@ -608,6 +619,10 @@ html.sg-frag-off .sg-frag { display:none }
       aria-label="Close photograph">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19 M19 5 5 19"/></svg>
     </button>
+    <button class="photo-capture-button" id="photoCaptureButton" type="button" aria-label="Save screenshot" title="Save screenshot (PNG)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
+    </button>
+    <span class="photo-capture-status" id="photoCaptureStatus" role="status" aria-live="polite" hidden></span>
     <div class="photo-detail-frame" id="photoDetailFrame">
       <div class="photo-detail-visual" id="photoDetailVisual">
         <img id="photoDetailImage" alt="Enlarged photograph">
@@ -993,8 +1008,8 @@ html.sg-frag-off .sg-frag { display:none }
    }
    photoDetailImage.style.opacity='1';
   }
-  function buildPhotoDetailFilter(item,sourceTile,filter){
-   if(!sourceTile || !ACTIVE_FILTERS.includes(filter) || prefersLessMotion)return null;
+  function buildPhotoDetailFilter(item,sourceTile,filter,manual=false){
+   if(!sourceTile || !ACTIVE_FILTERS.includes(filter) || (prefersLessMotion&&!manual))return null;
    const clone=sourceTile.cloneNode(true);
    clone.removeAttribute('style');
    clone.removeAttribute('id');
@@ -1041,7 +1056,7 @@ html.sg-frag-off .sg-frag { display:none }
   // SG: photo as TV, from our v2. The open photograph arrives clean and catches a little static now and
   // then. Left alone for a while it decays into one of the ten palettes under a moment of static. Clicking
   // it then is hitting an old set: a jolt, a burst of static, the clean picture comes back, and the next
-  // time it goes it goes to a different palette. A click on a clean picture still closes it. The credits
+  // time it goes it goes to a different palette. Clicks on an enlarged photograph now advance to the next palette. The credits
   // roses behave the same way.
   const sgRand=(a,b)=>a+Math.random()*(b-a);
   function sgPlate(visual,img,jolt){
@@ -1054,10 +1069,10 @@ html.sg-frag-off .sg-frag { display:none }
    function reset(){for(const e of [...split,...slices,scan]){e.style.opacity='0';e.style.transform='';}img.style.filter='';img.style.transform='';if(clone)clone.style.transform='';}
    function schedule(now,first){nextAt=now+(state==='clean'?(first?sgRand(2600,4800):sgRand(2400,6200)):sgRand(4000,9000));}
    function dropPalette(){if(clone){clone.remove();clone=null;}img.style.opacity='1';state='clean';}
-   function showPalette(){
-    const f=pickFilter(),base=document.createElement('div'),im=document.createElement('img');
+   function showPalette(manual=false,sequential=false){
+    const f=sequential?GRADIENT_FILTERS[(GRADIENT_FILTERS.indexOf(last)+1)%GRADIENT_FILTERS.length]:pickFilter(),base=document.createElement('div'),im=document.createElement('img');
     base.className='tile photo';im.className='original-image';im.alt='';im.src=src;base.appendChild(im);
-    const c=buildPhotoDetailFilter({id:'sg-plate',src},base,f);
+    const c=buildPhotoDetailFilter({id:'sg-plate',src},base,f,manual);
     if(!c)return;
     dropPalette();last=f;
     visual.insertBefore(c,wrap);clone=c;img.style.opacity='0';state='degraded';
@@ -1096,8 +1111,8 @@ html.sg-frag-off .sg-frag { display:none }
    }
    return{
     open(source,lastFilter){
-     if(prefersLessMotion)return;
      open=true;src=source;last=lastFilter||0;hic=null;dropPalette();reset();
+     if(prefersLessMotion)return;
      const now=performance.now();decayAt=now+sgRand(8000,13000);schedule(now,true);
      if(!raf)raf=requestAnimationFrame(tick);
     },
@@ -1110,6 +1125,14 @@ html.sg-frag-off .sg-frag { display:none }
      reset();start(now,'burst');if(!wasDegraded)hic.switched=true;
      decayAt=now+sgRand(8000,13000);schedule(now+600,false);
      return true;
+    },
+    cycle(sequential=false){
+     if(!open||!src)return;
+     hic=null;reset();showPalette(true,sequential);
+     if(prefersLessMotion)return;
+     const now=performance.now();
+     start(now,'hiccup');schedule(now+hic.dur,false);
+     if(!raf)raf=requestAnimationFrame(tick);
     },
     get state(){return state;}
    };
@@ -1245,20 +1268,15 @@ html.sg-frag-off .sg-frag { display:none }
    if(prefersLessMotion)finish();
    else essayHideTimer=setTimeout(finish,1200);
   }
-  photoDetailVisual.addEventListener('click',e=>{
+  // Clicking the photograph advances to the next palette without closing.
+  photoDetailVisual.addEventListener('click',e=>{e.stopPropagation();if(photoDetailOpen&&!essayOpen)sgDetailPlate.cycle(true);});
+  if(sgCreditsVisual)sgCreditsVisual.addEventListener('click',e=>{
    e.stopPropagation();
-   if(essayOpen)return;
-   if(sgDetailPlate.hit())return; // SG: a decayed (or crackling) picture gets hit, not closed
-   if(photoDetailFilterTile){
-    revealPhotoDetailOriginal();
-    return;
-   }
-   closePhotoDetail();
-  });
-  if(sgCreditsVisual)sgCreditsVisual.addEventListener('click',e=>{ if(sgCreditsPlate&&sgCreditsPlate.hit())e.stopPropagation(); }); // SG
+   sgCreditsPlate?.cycle();
+  }); // Credits: each click selects a different palette without closing.
   photoDetailOverlay.addEventListener('click',e=>{
    if(essayOpen)return;
-   if(e.target.closest('#photoDetailFrame'))return;
+   if(e.target.closest('#photoDetailVisual, .sg-frag, button, .photo-capture-status'))return;
    closePhotoDetail();
   });
   photoDetailOverlay.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
@@ -1279,7 +1297,7 @@ html.sg-frag-off .sg-frag { display:none }
    essayTouchStart=null;
   },{passive:true});
   photoDetailOverlay.addEventListener('keydown',e=>{
-   if(e.key==='Tab'){e.preventDefault();photoDetailOverlay.focus({preventScroll:true});}
+   if(e.key==='Tab'){e.preventDefault();const buttons=[...photoDetailOverlay.querySelectorAll('button')].filter(b=>!b.disabled && b.getClientRects().length);if(!buttons.length)return;const n=buttons.indexOf(document.activeElement);buttons[(n<0?(e.shiftKey?buttons.length-1:0):(n+(e.shiftKey?-1:1)+buttons.length)%buttons.length)].focus({preventScroll:true});}
   });
   let creditsOpen=false,creditsHideTimer=null;
   let creditsTouchStart=null,creditsDidDrag=false;
@@ -1306,6 +1324,7 @@ html.sg-frag-off .sg-frag { display:none }
    creditsTouchStart=null;creditsDidDrag=false;
    if(creditsHideTimer!==null){clearTimeout(creditsHideTimer);creditsHideTimer=null;}
    creditsOpen=true;heldArrows.clear();
+   if(canHover && pointerIsInside)cursorCircle.classList.add('is-visible');
    viewport.inert=true;
    moreButton.setAttribute('aria-expanded','true');
    creditsOverlay.hidden=false;creditsOverlay.setAttribute('aria-hidden','false');
@@ -1316,6 +1335,7 @@ html.sg-frag-off .sg-frag { display:none }
    if(!creditsOpen)return;
    autoScrollResumeAt=0;
    creditsOpen=false;creditsOverlay.classList.remove('is-open');
+   if(essayOpen)cursorCircle.classList.remove('is-visible');
    if(sgCreditsPlate)sgCreditsPlate.close(); // SG
    creditsOverlay.setAttribute('aria-hidden','true');
    moreButton.setAttribute('aria-expanded','false');
@@ -1375,7 +1395,7 @@ html.sg-frag-off .sg-frag { display:none }
      },180);
     }
     cursorCircle.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0) translate(-50%,-50%)`;
-    cursorCircle.classList.toggle('is-visible',entered && introShell.hidden && !essayOpen);
+    cursorCircle.classList.toggle('is-visible',entered && introShell.hidden && (!essayOpen || creditsOpen));
    },{passive:true});
    document.addEventListener('pointerout',e=>{
     if(!e.relatedTarget){
@@ -1517,7 +1537,7 @@ html.sg-frag-off .sg-frag { display:none }
    try {
     rhizoma=window.SGRhizoma.grow(title, {
      face:'roses',seed:202,field:true,fixed:true,size:window.matchMedia('(max-width:760px)').matches ? .45 : .36,
-     climb:20,seconds:58,colour:'#ffffff',weight:'earthy',
+     climb:30,seconds:58,colour:'#ffffff',weight:'earthy',
      dpr:Math.min(1,devicePixelRatio||1)
     });
    } catch(err) {
@@ -3311,5 +3331,60 @@ window.ROSES_PULSE={"hz":10,"duration":205.85,"beat":{"period":0.5,"phase":0.03}
 })();
 
 </script>
+
+<script id="roses-photo-capture">
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const overlay=$('photoDetailOverlay'), visual=$('photoDetailVisual'), img=$('photoDetailImage');
+  const button=$('photoCaptureButton'), status=$('photoCaptureStatus');
+  if (!overlay || !visual || !img || !button) return;
+  let statusTimer=0;
+  function report(text){ clearTimeout(statusTimer); status.textContent=text;status.hidden=false; statusTimer=setTimeout(()=>{status.hidden=true;},2600); }
+  function surface(w,h){const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
+  function loadImage(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;});}
+  function drawCover(ctx,source,w,h){const sw=source.naturalWidth||source.width,sh=source.naturalHeight||source.height;if(!sw||!sh)throw Error('Image not loaded');const k=Math.max(w/sw,h/sh);ctx.drawImage(source,(w-sw*k)/2,(h-sh*k)/2,sw*k,sh*k);}
+  function blend(ctx,mode){ctx.globalCompositeOperation='source-over';if(mode && mode!=='normal')ctx.globalCompositeOperation=mode;}
+  function applyFilter(canvas,source,filter){
+    const ctx=canvas.getContext('2d'); const w=canvas.width,h=canvas.height;
+    if('filter' in ctx){ctx.filter=filter||'none';drawCover(ctx,source,w,h);ctx.filter='none';return;}
+    drawCover(ctx,source,w,h);
+    // Safari versions without CanvasRenderingContext2D.filter: reproduce the palette's CSS color operations.
+    const ops=Array.from((filter||'').matchAll(/([\w-]+)\(([-.\d]+)(?:deg)?\)/g));if(!ops.length)return;
+    const pixels=ctx.getImageData(0,0,w,h),d=pixels.data,clamp=n=>Math.max(0,Math.min(255,n));
+    for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],b=d[i+2];for(const [,kind,v] of ops){const k=Number(v);let a=r,c=g,e=b;
+      if(kind==='brightness'){r*=k;g*=k;b*=k;}
+      else if(kind==='contrast'){r=(r-127.5)*k+127.5;g=(g-127.5)*k+127.5;b=(b-127.5)*k+127.5;}
+      else if(kind==='saturate'){const l=.213*r+.715*g+.072*b;r=l+(r-l)*k;g=l+(g-l)*k;b=l+(b-l)*k;}
+      else if(kind==='sepia'){r=a*(1-.607*k)+c*.769*k+e*.189*k;g=a*.349*k+c*(1-.314*k)+e*.168*k;b=a*.272*k+c*.534*k+e*(1-.869*k);}
+      else if(kind==='hue-rotate'){const t=k*Math.PI/180,x=Math.cos(t),y=Math.sin(t);r=a*(.213+.787*x-.213*y)+c*(.715-.715*x-.715*y)+e*(.072-.072*x+.928*y);g=a*(.213-.213*x+.143*y)+c*(.715+.285*x+.140*y)+e*(.072-.072*x-.283*y);b=a*(.213-.213*x-.787*y)+c*(.715-.715*x+.715*y)+e*(.072+.928*x+.072*y);}
+      r=clamp(r);g=clamp(g);b=clamp(b);
+    }d[i]=r;d[i+1]=g;d[i+2]=b;}ctx.putImageData(pixels,0,0);
+  }
+  function readPalette(){const tile=visual.querySelector('.photo-detail-filter-tile');if(!tile)return null;const layer=tile.querySelector('.photo-filter-layer');if(!layer)return null;const cs=getComputedStyle(tile),prop=n=>cs.getPropertyValue(n).trim();const before=getComputedStyle(layer,'::before');
+    return {filter:prop('--fx-filter'),gradient:prop('--fx-gradient'),solid:prop('--fx-solid'),blend1:prop('--fx-blend1'),blend2:prop('--fx-blend2'),under:Number(prop('--fx-under-opacity')||.82),over:Number(prop('--fx-opacity')||.9),grainSize:parseFloat(prop('--fx-grain-size'))||64,grainBlend:prop('--fx-grain-blend'),grain:before.backgroundImage.match(/url\(["']?(data:[^"')]+)["']?\)/)?.[1]};}
+  async function renderPhoto(source,w,h,palette,scale){const c=surface(w,h),x=c.getContext('2d');if(!palette){drawCover(x,source,w,h);return c;}
+    applyFilter(c,source,palette.filter);
+    const g=surface(w,h),gx=g.getContext('2d');const m=palette.gradient.match(/linear-gradient\(([-.\d]+)deg,(.*)\)/);if(m){const a=Number(m[1])*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a),r=(Math.abs(dx)*w+Math.abs(dy)*h)/2;const grad=gx.createLinearGradient(w/2-dx*r,h/2-dy*r,w/2+dx*r,h/2+dy*r);for(const [,color,pos] of m[2].matchAll(/(#[0-9a-f]{3,8})\s+([\d.]+)%/gi))grad.addColorStop(Number(pos)/100,color);gx.fillStyle=grad;gx.fillRect(0,0,w,h);}
+    if(palette.grain){try{const texture=await loadImage(palette.grain),t=surface(palette.grainSize*scale,palette.grainSize*scale);t.getContext('2d').drawImage(texture,0,0,t.width,t.height);blend(gx,palette.grainBlend);gx.fillStyle=gx.createPattern(t,'repeat');gx.fillRect(0,0,w,h);}catch(e){console.warn('ROSES capture grain',e);}}
+    blend(x,palette.blend1);x.globalAlpha=palette.under;x.drawImage(g,0,0);blend(x,palette.blend2);x.globalAlpha=palette.over;if(palette.solid){x.fillStyle=palette.solid;x.fillRect(0,0,w,h);}x.globalAlpha=1;blend(x,'normal');return c;
+  }
+  function drawCaption(ctx,cap,scale){if(!cap)return;const {text,rect,font,color,lineHeight}=cap;ctx.save();ctx.scale(scale,scale);ctx.font=font;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;const max=rect.width-18,lines=[];let line='';for(const char of text){if(char==='\n'||(line&&ctx.measureText(line+char).width>max)){lines.push(line.trim());line=char==='\n'?'':char;}else line+=char;}if(line)lines.push(line.trim());lines.forEach((l,i)=>ctx.fillText(l,rect.x+rect.width/2,rect.y+rect.height/2+(i-(lines.length-1)/2)*lineHeight));ctx.restore();}
+  async function capture(){if(button.disabled||!overlay.classList.contains('is-open'))return;button.disabled=true;
+    try{
+      const src=img.currentSrc||img.src;if(!src||!img.naturalWidth)throw Error('Photo not ready');
+      const rect=visual.getBoundingClientRect(),vp=overlay.getBoundingClientRect(),scale=Math.min(2,2500/Math.max(vp.width,vp.height));const w=Math.max(1,Math.round(rect.width*scale)),h=Math.max(1,Math.round(rect.height*scale));
+      const palette=readPalette(),capEl=$('sgFrag');let cap=null;
+      if(capEl&&!capEl.hidden&&capEl.classList.contains('is-on')){const cs=getComputedStyle(capEl),r=capEl.getBoundingClientRect();cap={text:capEl.textContent,rect:{x:r.x-vp.x,y:r.y-vp.y,width:r.width,height:r.height},font:cs.fontSize+' '+cs.fontFamily,color:cs.color,lineHeight:parseFloat(cs.lineHeight)||18};}
+      const output=surface(vp.width*scale,vp.height*scale),ctx=output.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,output.width,output.height);
+      const photo=await renderPhoto(img,w,h,palette,scale);ctx.drawImage(photo,Math.round((rect.x-vp.x)*scale),Math.round((rect.y-vp.y)*scale));drawCaption(ctx,cap,scale);
+      const blob=await new Promise(resolve=>output.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG generation failed');
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ROSES-'+(src.split('/').pop()||'photo').replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_-]/g,'')+'-'+Date.now()+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);report('PNG saved');
+    }catch(error){console.warn('ROSES screenshot',error);report('Could not save PNG. Try the published site.');}finally{button.disabled=false;}
+  }
+  button.addEventListener('click',e=>{e.stopPropagation();capture();});
+})();
+</script>
+
 </body>
 </html>
