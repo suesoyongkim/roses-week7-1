@@ -429,7 +429,8 @@
   canvas.sg-arrive-px { position:absolute; inset:0; z-index:4; width:100%; height:100%; image-rendering:pixelated; image-rendering:crisp-edges; pointer-events:none }
   .credits-visual { position:relative; display:block; width:fit-content; max-width:100%; margin:0 auto; line-height:0; pointer-events:auto; isolation:isolate; cursor:pointer }
   .credits-visual { top:-27px }
-  .credits-visual .credits-rose { top:0; width:auto; max-width:min(100%,360px) }
+  .credits-visual .credits-rose { top:0; width:auto; max-width:min(100%,360px); pointer-events:auto; touch-action:manipulation }
+  .credits-visual { -webkit-tap-highlight-color:transparent; touch-action:manipulation }
   .credits-overlay.is-open .credits-visual { animation:roses-credits-arrival .65s ease-out both }
   .credits-overlay.is-open .credits-visual .credits-rose { animation:none }
   @media (max-width:760px) { .credits-visual { top:-19px } .credits-visual .credits-rose { max-width:min(80vw,320px) } }
@@ -526,6 +527,24 @@ html.sg-frag-off .sg-frag { display:none }
 </style>
 
 <style id="roses-photo-capture-style">
+
+  @media (max-width:760px) and (pointer:coarse) {
+    .tile,.photo-detail-visual,#creditsVisual,.social-links button,.social-links a,.music-button,.entry-hit { touch-action:manipulation; }
+    /* Gallery still handles horizontal drag and upward essay gesture via the viewport. */
+    .tile { touch-action:pinch-zoom; }
+    .photo-detail-overlay { transition-duration:.15s,.15s,.68s; }
+    .photo-detail-frame { transition-duration:.14s,.16s; }
+    .credits-overlay { transition-duration:.20s,.20s; }
+  }
+  .roses-share-preview { position:absolute; inset:0; z-index:25; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding: max(18px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom)); background:#080808; color:#fff; font:12px/1.5 Arial,"Gothic A1",sans-serif; touch-action:manipulation; }
+  .roses-share-preview[hidden] { display:none!important; }
+  .roses-share-preview img { display:block; width:auto; height:auto; max-width:min(88vw,480px); max-height:62vh; max-height:62dvh; object-fit:contain; min-height:0; border:1px solid #252525; }
+  .roses-share-preview .share-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  .roses-share-preview button { min-height:44px; padding:10px 19px; border:1px solid #bcbcbc; background:#111; color:#fff; font:12px Arial,sans-serif; letter-spacing:.07em; touch-action:manipulation; }
+  .roses-share-preview button:active { background:#333; }
+  .roses-share-preview .share-close { position:absolute; top:calc(env(safe-area-inset-top,0px) + 8px); right:calc(env(safe-area-inset-right,0px) + 8px); width:44px; height:44px; border:0; background:transparent; padding:0; font:25px Arial,sans-serif; }
+  .roses-share-preview .share-message { margin:0; color:#aaa; text-align:center; min-height:18px; }
+
   .photo-capture-button { position:absolute; z-index:5; right:calc(env(safe-area-inset-right,0px) + 16px); top:calc(env(safe-area-inset-top,0px) + 16px); width:44px; height:44px; display:grid; place-items:center; padding:0; border:0; background:none; color:#fff; opacity:.78; cursor:pointer!important; touch-action:manipulation; }
   .photo-capture-button svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round; pointer-events:none; }
   .photo-capture-button:hover,.photo-capture-button:focus-visible { opacity:1; }
@@ -534,6 +553,19 @@ html.sg-frag-off .sg-frag { display:none }
   @media(max-width:760px) { .photo-capture-button { right:calc(env(safe-area-inset-right,0px) + 12px); top:calc(env(safe-area-inset-top,0px) + 12px); } .mobile-photo-close svg { width:24px; height:24px; } }
 </style>
 
+<style id="essay-square-scrollbar">
+  /* A clear outlined rail and solid, square-ended white thumb. */
+  .essay-prose,.essay-scroll { scrollbar-width:none!important; }
+  .essay-prose::-webkit-scrollbar,.essay-scroll::-webkit-scrollbar { display:none!important; width:0!important; height:0!important; }
+  .essay-square-scrollbar { position:absolute; z-index:100; width:20px; right:20px; top:6vh; bottom:10vh; display:none; border:2px solid #fff; border-radius:0; background:transparent; padding:0; touch-action:none; user-select:none; -webkit-user-select:none; cursor:pointer!important; }
+  .essay-overlay.is-open > .essay-square-scrollbar { display:block!important; }
+  .essay-square-scrollbar-thumb { position:absolute; top:0; left:0; right:0; height:75%; border-radius:0; background:#fff; pointer-events:none; }
+  .essay-square-scrollbar:focus-visible { outline:1px solid #fff; outline-offset:4px; }
+  @media(max-width:760px) {
+    .essay-grid { width:calc(100% - 52px); margin-left:16px; margin-right:auto; }
+    .essay-square-scrollbar { width:16px; right:calc(env(safe-area-inset-right,0px) + 6px); top:calc(env(safe-area-inset-top,0px) + 66px); bottom:calc(env(safe-area-inset-bottom,0px) + 48px); }
+  }
+</style>
 </head>
 <body>
   <div class="intro-shell" id="introShell">
@@ -619,10 +651,16 @@ html.sg-frag-off .sg-frag { display:none }
       aria-label="Close photograph">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19 M19 5 5 19"/></svg>
     </button>
-    <button class="photo-capture-button" id="photoCaptureButton" type="button" aria-label="Save screenshot" title="Save screenshot (PNG)">
+    <button class="photo-capture-button" id="photoCaptureButton" type="button" aria-label="Capture or share photograph" title="Capture or share photograph">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
     </button>
     <span class="photo-capture-status" id="photoCaptureStatus" role="status" aria-live="polite" hidden></span>
+    <section class="roses-share-preview" id="rosesSharePreview" role="group" aria-label="Share captured photograph" hidden>
+      <button class="share-close" id="rosesShareClose" type="button" aria-label="Close share preview">×</button>
+      <img id="rosesShareImage" alt="Captured ROSES photograph">
+      <div class="share-actions"><button id="rosesNativeShare" type="button">SHARE</button><button id="rosesSavePNG" type="button">SAVE PNG</button></div>
+      <p class="share-message" id="rosesShareMessage" role="status" aria-live="polite"></p>
+    </section>
     <div class="photo-detail-frame" id="photoDetailFrame">
       <div class="photo-detail-visual" id="photoDetailVisual">
         <img id="photoDetailImage" alt="Enlarged photograph">
@@ -680,8 +718,11 @@ html.sg-frag-off .sg-frag { display:none }
         </article>
       </div>
     </div>
+    <div id="essaySquareScrollbar" class="essay-square-scrollbar" role="scrollbar" aria-label="Essay scroll position" aria-controls="essayProse" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <div class="essay-square-scrollbar-thumb" aria-hidden="true"></div>
+    </div>
   </section>
-  <audio id="soundtrack" src="assets/audio/roses.mp3" preload="metadata" loop></audio>
+  <audio id="soundtrack" src="assets/audio/roses.mp3" preload="auto" loop></audio>
   <div class="cursor-circle" id="cursorCircle" aria-hidden="true"></div>
   <script>
  (() => {
@@ -824,6 +865,7 @@ html.sg-frag-off .sg-frag { display:none }
    essayOverlay.style.opacity=essayCloseAnimation
     ? String(Math.min(1,essayReveal*2.8)) : '1';
    const canRead=essayRevealTarget>=.999 && essayReveal>.985;
+   if(essayOverlay.dataset.scrollReady!==String(canRead))essayOverlay.dataset.scrollReady=String(canRead);
    essayProse.style.overflowY=canRead?'auto':'hidden';
    essayScroll.style.overflowY=essayMobile.matches&&canRead?'auto':'hidden';
    if(!canRead && essayReadingScroll().scrollTop>0)essayReadingScroll().scrollTop=0;
@@ -1064,13 +1106,18 @@ html.sg-frag-off .sg-frag { display:none }
    const mk=c=>{const e=document.createElement('div');e.className=c;wrap.appendChild(e);return e;};
    const split=[mk('sg-tv-split v'),mk('sg-tv-split c')],slices=[0,1,2].map(()=>mk('sg-tv-slice')),scan=mk('sg-tv-scan');
    visual.appendChild(wrap);
-   let open=false,state='clean',hic=null,nextAt=0,decayAt=0,last=0,clone=null,src='',raf=0;
+   let open=false,state='clean',hic=null,nextAt=0,decayAt=0,last=0,clone=null,src='',raf=0,idleTimer=0,lastPaint=0;
+    const lightTV=()=>!canHover && innerWidth<=760;
+    function stopClock(){if(raf)cancelAnimationFrame(raf);raf=0;clearTimeout(idleTimer);idleTimer=0;}
+    function wake(){clearTimeout(idleTimer);idleTimer=0;if(!raf&&open)raf=requestAnimationFrame(tick);}
    const pickFilter=()=>{const c=GRADIENT_FILTERS.filter(f=>f!==last);return c[Math.floor(Math.random()*c.length)];};
    function reset(){for(const e of [...split,...slices,scan]){e.style.opacity='0';e.style.transform='';}img.style.filter='';img.style.transform='';if(clone)clone.style.transform='';}
    function schedule(now,first){nextAt=now+(state==='clean'?(first?sgRand(2600,4800):sgRand(2400,6200)):sgRand(4000,9000));}
    function dropPalette(){if(clone){clone.remove();clone=null;}img.style.opacity='1';state='clean';}
    function showPalette(manual=false,sequential=false){
-    const f=sequential?GRADIENT_FILTERS[(GRADIENT_FILTERS.indexOf(last)+1)%GRADIENT_FILTERS.length]:pickFilter(),base=document.createElement('div'),im=document.createElement('img');
+     const f=sequential?GRADIENT_FILTERS[(GRADIENT_FILTERS.indexOf(last)+1)%GRADIENT_FILTERS.length]:pickFilter();
+     if(clone){last=f;clone.dataset.filter=String(f);applyPhotoFilter(clone,f);state='degraded';return;}
+     const base=document.createElement('div'),im=document.createElement('img');
     base.className='tile photo';im.className='original-image';im.alt='';im.src=src;base.appendChild(im);
     const c=buildPhotoDetailFilter({id:'sg-plate',src},base,f,manual);
     if(!c)return;
@@ -1084,8 +1131,11 @@ html.sg-frag-off .sg-frag { display:none }
     wrap.style.setProperty('--tv-src',`url("${src}")`);
    }
    function tick(now){
-    raf=0;if(!open)return;
-    if(!hic&&now>=nextAt){start(now,state==='clean'&&now>=decayAt?'take':'hiccup');schedule(now+hic.dur,false);}
+     raf=0;if(!open)return;
+     if(lightTV() && !hic && now<nextAt){idleTimer=setTimeout(wake,Math.max(0,nextAt-now));return;}
+     if(lightTV() && hic && now-lastPaint<30){raf=requestAnimationFrame(tick);return;}
+     lastPaint=now;
+     if(!hic&&now>=nextAt){start(now,state==='clean'&&now>=decayAt?'take':'hiccup');schedule(now+hic.dur,false);}
     if(hic){
      const t=(now-hic.t0)/hic.dur;
      if(t>=1){hic=null;reset();}
@@ -1114,9 +1164,9 @@ html.sg-frag-off .sg-frag { display:none }
      open=true;src=source;last=lastFilter||0;hic=null;dropPalette();reset();
      if(prefersLessMotion)return;
      const now=performance.now();decayAt=now+sgRand(8000,13000);schedule(now,true);
-     if(!raf)raf=requestAnimationFrame(tick);
-    },
-    close(){open=false;hic=null;if(raf){cancelAnimationFrame(raf);raf=0;}reset();dropPalette();jolt.classList.remove('sg-thump');},
+      wake();
+     },
+     close(){open=false;hic=null;stopClock();reset();dropPalette();jolt.classList.remove('sg-thump');},
     hit(){
      if(!open||(state!=='degraded'&&!hic))return false;
      const now=performance.now(),wasDegraded=state==='degraded';
@@ -1131,8 +1181,8 @@ html.sg-frag-off .sg-frag { display:none }
      hic=null;reset();showPalette(true,sequential);
      if(prefersLessMotion)return;
      const now=performance.now();
-     start(now,'hiccup');schedule(now+hic.dur,false);
-     if(!raf)raf=requestAnimationFrame(tick);
+      start(now,'hiccup');schedule(now+hic.dur,false);
+      wake();
     },
     get state(){return state;}
    };
@@ -1253,10 +1303,7 @@ html.sg-frag-off .sg-frag { display:none }
    experience.classList.remove('is-essay-behind');
    if(essayAudioPauseTimer!==null){clearTimeout(essayAudioPauseTimer);essayAudioPauseTimer=null;}
    musicVolumeTarget=musicEnabled ? MUSIC_VOLUME : 0;
-   if(musicEnabled && essayAudioWasPlaying){
-    if(audioContext?.state==='suspended')audioContext.resume().catch(()=>{});
-    if(soundtrack.paused)soundtrack.play().catch(()=>{});
-   }
+   if(musicEnabled && (essayAudioWasPlaying || soundtrack.paused))startSoundtrack();
    essayAudioWasPlaying=false;
    viewport.inert=false;
    viewport.focus({preventScroll:true});
@@ -1270,13 +1317,16 @@ html.sg-frag-off .sg-frag { display:none }
   }
   // Clicking the photograph advances to the next palette without closing.
   photoDetailVisual.addEventListener('click',e=>{e.stopPropagation();if(photoDetailOpen&&!essayOpen)sgDetailPlate.cycle(true);});
+  // A deliberate touch is handled on touchend; mouse and keyboard clicks stay separate.
+  let creditsLastTap=-Infinity;
   if(sgCreditsVisual)sgCreditsVisual.addEventListener('click',e=>{
    e.stopPropagation();
-   sgCreditsPlate?.cycle();
-  }); // Credits: each click selects a different palette without closing.
+   if(!creditsOpen || performance.now()-creditsLastTap<500)return;
+   sgCreditsPlate?.cycle(true);
+  });
   photoDetailOverlay.addEventListener('click',e=>{
    if(essayOpen)return;
-   if(e.target.closest('#photoDetailVisual, .sg-frag, button, .photo-capture-status'))return;
+   if(e.target.closest('#photoDetailVisual, .sg-frag, button, .photo-capture-status, #rosesSharePreview'))return;
    closePhotoDetail();
   });
   photoDetailOverlay.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
@@ -1303,18 +1353,29 @@ html.sg-frag-off .sg-frag { display:none }
   let creditsTouchStart=null,creditsDidDrag=false;
   creditsOverlay.addEventListener('wheel',e=>{if(creditsOpen)e.preventDefault();},{passive:false});
   creditsOverlay.addEventListener('touchstart',e=>{
-   creditsTouchStart=e.touches.length===1?e.touches[0].clientY:null;
+   const t=e.touches[0];
+   creditsTouchStart=e.touches.length===1?{id:t.identifier,x:t.clientX,y:t.clientY,onPhoto:!!e.target.closest('#creditsVisual')}:null;
    creditsDidDrag=false;
   },{passive:true});
   creditsOverlay.addEventListener('touchmove',e=>{
    if(!creditsOpen)return;
    e.preventDefault();
-   if(creditsTouchStart!==null && e.touches.length===1 && Math.abs(e.touches[0].clientY-creditsTouchStart)>8)creditsDidDrag=true;
+   if(creditsTouchStart!==null && e.touches.length===1 && Math.hypot(e.touches[0].clientX-creditsTouchStart.x,e.touches[0].clientY-creditsTouchStart.y)>8)creditsDidDrag=true;
   },{passive:false});
-  creditsOverlay.addEventListener('touchend',()=>{creditsTouchStart=null;},{passive:true});
+  creditsOverlay.addEventListener('touchend',e=>{
+   const start=creditsTouchStart;creditsTouchStart=null;
+   if(!creditsOpen || !start?.onPhoto || creditsDidDrag || e.touches.length)return;
+   const t=Array.from(e.changedTouches).find(t=>t.identifier===start.id);
+   if(!t || Math.hypot(t.clientX-start.x,t.clientY-start.y)>10)return;
+   const r=sgCreditsVisual.getBoundingClientRect();
+   if(t.clientX<r.left || t.clientX>r.right || t.clientY<r.top || t.clientY>r.bottom)return;
+   if(e.cancelable)e.preventDefault();
+   e.stopPropagation();creditsLastTap=performance.now();
+   sgCreditsPlate?.cycle(true);
+  },{passive:false});
   creditsOverlay.addEventListener('touchcancel',()=>{creditsTouchStart=null;},{passive:true});
   creditsOverlay.addEventListener('click',e=>{
-   if(!creditsDidDrag)return;
+   if(!creditsDidDrag && performance.now()-creditsLastTap>=500)return;
    e.preventDefault();e.stopImmediatePropagation();creditsDidDrag=false;
   },true);
   function openCredits(){
@@ -1412,12 +1473,31 @@ html.sg-frag-off .sg-frag { display:none }
    });
   }
   const MUSIC_VOLUME = 0.72;
-  let musicEnabled=true,manualPauseTimer=null;
+  let musicEnabled=true,manualPauseTimer=null,audioRetryNeeded=false,audioAttempt=0;
+  function updateMusicButton(){
+   musicButton.setAttribute('aria-pressed',String(musicEnabled));
+   musicButton.setAttribute('aria-label',musicEnabled?(audioRetryNeeded?'Retry playing music':'Turn music off'):'Turn music on');
+   musicButton.title=musicEnabled?(audioRetryNeeded?'Tap to retry audio':'Music on'):'Music off';
+  }
+  function startSoundtrack(){
+   if(!musicEnabled || essayOpen)return;
+   const attempt=++audioAttempt;
+   soundtrack.muted=false;
+   if(audioContext?.state==='suspended')audioContext.resume().catch(()=>{});
+   audioRetryNeeded=false;updateMusicButton();
+   soundtrack.play().then(()=>{
+    if(attempt!==audioAttempt || !musicEnabled)return;
+    audioRetryNeeded=false;updateMusicButton();
+   }).catch(err=>{
+    if(attempt!==audioAttempt || !musicEnabled || essayOpen)return;
+    console.info('ROSES audio playback needs another gesture:',err);
+    audioRetryNeeded=true;updateMusicButton();
+   });
+  }
   function setMusicEnabled(enabled){
    musicEnabled=enabled;
-   musicButton.setAttribute('aria-pressed',String(enabled));
-   musicButton.setAttribute('aria-label',enabled?'Turn music off':'Turn music on');
-   musicButton.title=enabled?'Music on':'Music off';
+   if(!enabled){audioAttempt++;audioRetryNeeded=false;}
+   updateMusicButton();
    if(manualPauseTimer!==null){clearTimeout(manualPauseTimer);manualPauseTimer=null;}
    if(essayOpen){
     essayAudioWasPlaying=enabled;
@@ -1427,14 +1507,7 @@ html.sg-frag-off .sg-frag { display:none }
    }
    if(enabled){
     prepareAudioGain();
-    if(audioContext?.state==='suspended')audioContext.resume().catch(()=>{});
-    if(entered && soundtrack.paused)soundtrack.play().catch(err=>{
-     console.info('ROSES audio playback was blocked:',err);
-     musicEnabled=false;musicVolumeTarget=0;
-     musicButton.setAttribute('aria-pressed','false');
-     musicButton.setAttribute('aria-label','Retry playing music');
-     musicButton.title='Tap again to retry audio';
-    });
+    if(entered)startSoundtrack();
     musicVolumeTarget=MUSIC_VOLUME;
    }else{
     musicVolumeTarget=0;
@@ -1444,13 +1517,21 @@ html.sg-frag-off .sg-frag { display:none }
     },1400);
    }
   }
-  musicButton.addEventListener('click',()=>setMusicEnabled(!musicEnabled));
+  musicButton.addEventListener('click',()=>{
+   if(musicEnabled && audioRetryNeeded && !essayOpen){startSoundtrack();return;}
+   setMusicEnabled(!musicEnabled);
+  });
+  // Retry on a real user gesture if a mobile browser refused the first play request.
+  function retryMusicOnGesture(e){
+   if(!entered || !musicEnabled || essayOpen || e.target?.closest?.('#musicButton'))return;
+   if(audioRetryNeeded || soundtrack.paused || audioContext?.state==='suspended')startSoundtrack();
+  }
+  document.addEventListener('click',retryMusicOnGesture,true);
+  document.addEventListener('touchend',retryMusicOnGesture,{capture:true,passive:true});
   soundtrack.addEventListener('error',()=>{
    console.warn('ROSES soundtrack unavailable: check assets/audio/roses.mp3');
-   musicEnabled=false;musicVolumeTarget=0;
-   musicButton.setAttribute('aria-pressed','false');
-   musicButton.setAttribute('aria-label','Retry playing music');
-   musicButton.title='Audio unavailable — check assets/audio/roses.mp3';
+   audioRetryNeeded=musicEnabled;updateMusicButton();
+   if(musicEnabled)musicButton.title='Audio unavailable — check assets/audio/roses.mp3';
   });
   const iOSAudio=/iPad|iPhone|iPod/.test(navigator.userAgent) ||
    (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
@@ -1831,7 +1912,8 @@ html.sg-frag-off .sg-frag { display:none }
    placementQueued=true;
    const flush=()=>requestAnimationFrame(()=>{
     placementQueued=false;
-    if(!document.hidden)placeVisible();
+    if(!document.hidden && !(innerWidth<=760 && (photoDetailOpen||creditsOpen))){placeVisible();}
+    else lastPlacementCamera=NaN;
    });
    if(!entered)setTimeout(flush,100);else flush();
   }
@@ -2345,7 +2427,8 @@ html.sg-frag-off .sg-frag { display:none }
    if(!layer){tile.classList.remove('is-hovered');return;}
    // SG: out the way it came in. The palette breaks back up into the photograph in the same hard frames,
    // backwards and with a kind of its own, and cuts to the clean picture: no fade.
-   const out=sgGlitchIn(tile,true);
+   const lightweight=!canHover && innerWidth<=760;
+   const out=lightweight?null:sgGlitchIn(tile,true);
    if(out){
     const clock=out.animate([{opacity:1},{opacity:1}],{duration:SG_GLITCH[SG_GLITCH.length-1]});
     tile._rosesExitAnimation=clock;
@@ -2362,7 +2445,7 @@ html.sg-frag-off .sg-frag { display:none }
     {opacity:.85,offset:.32},
     {opacity:.4,offset:.73},
     {opacity:0,offset:1}
-   ],{duration:470,easing:'ease-in-out',fill:'forwards'});
+   ],{duration:lightweight?150:470,easing:lightweight?'steps(3,end)':'ease-in-out',fill:'forwards'});
    tile._rosesExitAnimation=animation;
    animation.onfinish=()=>{
     if(tile._rosesExitAnimation!==animation)return;
@@ -2404,7 +2487,10 @@ html.sg-frag-off .sg-frag { display:none }
    }
    tile.classList.add('is-hovered');
    applyPhotoFilter(tile,filter);
-   if(!prefersLessMotion)sgGlitchIn(tile); // SG
+   if(!prefersLessMotion){
+    if(!canHover && innerWidth<=760 && auto){triggerRefilterGlitch(tile,filter);}
+    else sgGlitchIn(tile); // SG: full glitch on manual interaction
+   }
    if(!auto)burst.timer=setTimeout(()=>{
     if(photoFilterStates.get(item.id)!==burst)return;
     burst.expired=true;
@@ -2417,8 +2503,10 @@ html.sg-frag-off .sg-frag { display:none }
     if(burst.hasExited)photoFilterStates.delete(item.id);
    },hold);
   }
+  let lastTouchPhotoScan=-Infinity;
   function highlightTouchPhoto(x,y){
    if(canHover||!entered||essayOpen||creditsOpen||photoDetailOpen)return;
+   const now=performance.now();if(now-lastTouchPhotoScan<65)return;lastTouchPhotoScan=now;
    let best=null,bestD=Infinity;
    const worldX=x+camera,worldY=y;
    for(const el of visible.values()){
@@ -2436,7 +2524,7 @@ html.sg-frag-off .sg-frag { display:none }
    lastTouchHoverId=nextId;
    if(newEncounter && nextId!==null)highlightPhoto(best,best._rosesItem);
   }
-  const MOBILE_BAND_SCAN_MS=120;
+  const MOBILE_BAND_SCAN_MS=180;
   const mobileBandInView=new Set();
   let mobileBandLastScan=0;
   function stopMobileBandFilter(id){
@@ -2641,14 +2729,16 @@ html.sg-frag-off .sg-frag { display:none }
    edgeSpeedFactor=roseQuietZone ? 1 :
     edgeSpeedFactor+(desiredEdgeSpeed-edgeSpeedFactor)*(1-Math.exp(-frameMs/155));
    if(entered && !document.documentElement.classList.contains('sg-sharing') && !motionPaused && t>=autoScrollResumeAt &&
-     !photoDetailOpen &&
-     !pressed?.drag && heldArrows.size===0 && !document.hidden){
+      !photoDetailOpen && !(innerWidth<=760 && creditsOpen) &&
+      !pressed?.drag && heldArrows.size===0 && !document.hidden){
     const speed=essayOpen ? ESSAY_AUTO_SCROLL_PX_PER_SECOND
      : innerWidth<=760 ? AUTO_SCROLL_MOBILE_PX_PER_SECOND
      : AUTO_SCROLL_PX_PER_SECOND*edgeSpeedFactor;
     move(speed*frameMs/1000);
    }
-   camera+=(target-camera)*(1-Math.pow(.83,dt));
+    const mobileFast=innerWidth<=760 && !canHover;
+    const mobileOverlay=mobileFast && (photoDetailOpen||creditsOpen);
+    if(!mobileOverlay)camera+=(target-camera)*(1-Math.pow(mobileFast && pressed?.drag ? .52 : .83,dt));
    if(entered && heldArrows.size){
     const forward=heldArrows.has('ArrowRight') || heldArrows.has('ArrowDown');
     const backward=heldArrows.has('ArrowLeft') || heldArrows.has('ArrowUp');
@@ -2658,8 +2748,8 @@ html.sg-frag-off .sg-frag { display:none }
    const translation=`translate3d(${-camera}px,0,0)`;
    if(stage.style.transform!==translation)stage.style.transform=translation;
    const axisSize=innerWidth;
-   if(entered && (Number.isNaN(lastPlacementCamera) ||
-     Math.abs(camera-lastPlacementCamera)>Math.min(170,axisSize*.12)))placeVisible();
+    if(entered && !mobileOverlay && (Number.isNaN(lastPlacementCamera) ||
+      Math.abs(camera-lastPlacementCamera)>Math.min(170,axisSize*(mobileFast?.19:.12))))placeVisible();
    updateMobileBandFilters(t);
    const elapsedMs=Math.min(80,Math.max(0,t-(audioLastTime||t)));
    audioLastTime=t;
@@ -2956,7 +3046,9 @@ html.sg-frag-off .sg-frag { display:none }
    enter.disabled=true;
    musicVolumeTarget=0;
    prepareAudioGain();
+   soundtrack.muted=false;
    soundtrack.volume=audioGain ? 1 : 0;
+   startSoundtrack(); // Invoke play synchronously inside the original entry gesture.
    startEntryHiss();
    // SG: the roots start withdrawing with the hiss and finish as the strike lands, instead of holding still for two seconds
    let sgReleasing=false;
@@ -2966,13 +3058,7 @@ html.sg-frag-off .sg-frag { display:none }
    }catch(err){console.warn('ROSES intro release:',err);}
    introTuningGlitch.classList.remove('is-active');
    if(!prefersLessMotion)introShell.classList.add('is-hissing');
-   soundtrack.play().catch(err=>{
-    console.info('ROSES audio did not start:',err);
-    musicEnabled=false;musicVolumeTarget=0;
-    musicButton.setAttribute('aria-pressed','false');
-    musicButton.setAttribute('aria-label','Retry playing music');
-    musicButton.title='Tap speaker to retry audio';
-   });
+
    let strikeFallback=null;
    function finishEntry(){
     if(entered)return;
@@ -3340,6 +3426,22 @@ window.ROSES_PULSE={"hz":10,"duration":205.85,"beat":{"period":0.5,"phase":0.03}
   const button=$('photoCaptureButton'), status=$('photoCaptureStatus');
   if (!overlay || !visual || !img || !button) return;
   let statusTimer=0;
+  const panel=$('rosesSharePreview'), preview=$('rosesShareImage'), share=$('rosesNativeShare'), save=$('rosesSavePNG'), close=$('rosesShareClose'), message=$('rosesShareMessage');
+  let prepared=null,previewURL='',captureVersion=0;
+  const mobile=()=>matchMedia('(pointer:coarse)').matches || innerWidth<=760;
+  function canShareFile(file){try{return !!navigator.share && !!navigator.canShare && navigator.canShare({files:[file]});}catch{return false;}}
+  function clearPreview(){captureVersion++;panel.hidden=true;prepared=null;preview.removeAttribute('src');if(previewURL)URL.revokeObjectURL(previewURL);previewURL='';}
+  function download(file){const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+  function showPreview(file){prepared=file;previewURL=URL.createObjectURL(file);preview.src=previewURL;share.hidden=!canShareFile(file);message.textContent=share.hidden?'Save the image, then share from your photos.':'';panel.hidden=false; (share.hidden?save:share).focus({preventScroll:true});}
+  panel.addEventListener('click',e=>e.stopPropagation());
+  close.addEventListener('click',()=>{clearPreview();button.focus({preventScroll:true});});
+  save.addEventListener('click',()=>{if(prepared){download(prepared);message.textContent='PNG download requested';}});
+  share.addEventListener('click',()=>{const file=prepared;if(!file||!canShareFile(file))return;
+    // Call native share directly in the second tap, before awaiting anything (iOS user activation).
+    share.disabled=true;try{navigator.share({files:[file]}).then(()=>{if(prepared===file)message.textContent='';}).catch(error=>{if(error.name!=='AbortError'&&prepared===file)message.textContent='Sharing unavailable. Use SAVE PNG.';}).finally(()=>{share.disabled=false;});}catch(error){share.disabled=false;message.textContent='Sharing unavailable. Use SAVE PNG.';}
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopImmediatePropagation();clearPreview();button.focus({preventScroll:true});}},true);
+  new MutationObserver(()=>{if(!overlay.classList.contains('is-open'))clearPreview();}).observe(overlay,{attributes:true,attributeFilter:['class']});
   function report(text){ clearTimeout(statusTimer); status.textContent=text;status.hidden=false; statusTimer=setTimeout(()=>{status.hidden=true;},2600); }
   function surface(w,h){const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
   function loadImage(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;});}
@@ -3370,21 +3472,89 @@ window.ROSES_PULSE={"hz":10,"duration":205.85,"beat":{"period":0.5,"phase":0.03}
     blend(x,palette.blend1);x.globalAlpha=palette.under;x.drawImage(g,0,0);blend(x,palette.blend2);x.globalAlpha=palette.over;if(palette.solid){x.fillStyle=palette.solid;x.fillRect(0,0,w,h);}x.globalAlpha=1;blend(x,'normal');return c;
   }
   function drawCaption(ctx,cap,scale){if(!cap)return;const {text,rect,font,color,lineHeight}=cap;ctx.save();ctx.scale(scale,scale);ctx.font=font;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;const max=rect.width-18,lines=[];let line='';for(const char of text){if(char==='\n'||(line&&ctx.measureText(line+char).width>max)){lines.push(line.trim());line=char==='\n'?'':char;}else line+=char;}if(line)lines.push(line.trim());lines.forEach((l,i)=>ctx.fillText(l,rect.x+rect.width/2,rect.y+rect.height/2+(i-(lines.length-1)/2)*lineHeight));ctx.restore();}
-  async function capture(){if(button.disabled||!overlay.classList.contains('is-open'))return;button.disabled=true;
+  async function capture(){if(button.disabled||!overlay.classList.contains('is-open'))return;clearPreview();const version=captureVersion;button.disabled=true;report('Preparing PNG…');
     try{
       const src=img.currentSrc||img.src;if(!src||!img.naturalWidth)throw Error('Photo not ready');
-      const rect=visual.getBoundingClientRect(),vp=overlay.getBoundingClientRect(),scale=Math.min(2,2500/Math.max(vp.width,vp.height));const w=Math.max(1,Math.round(rect.width*scale)),h=Math.max(1,Math.round(rect.height*scale));
+      const rect=visual.getBoundingClientRect(),vp=overlay.getBoundingClientRect(),scale=Math.min(2,(mobile()?1920:2500)/Math.max(vp.width,vp.height));const w=Math.max(1,Math.round(rect.width*scale)),h=Math.max(1,Math.round(rect.height*scale));
       const palette=readPalette(),capEl=$('sgFrag');let cap=null;
       if(capEl&&!capEl.hidden&&capEl.classList.contains('is-on')){const cs=getComputedStyle(capEl),r=capEl.getBoundingClientRect();cap={text:capEl.textContent,rect:{x:r.x-vp.x,y:r.y-vp.y,width:r.width,height:r.height},font:cs.fontSize+' '+cs.fontFamily,color:cs.color,lineHeight:parseFloat(cs.lineHeight)||18};}
       const output=surface(vp.width*scale,vp.height*scale),ctx=output.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,output.width,output.height);
       const photo=await renderPhoto(img,w,h,palette,scale);ctx.drawImage(photo,Math.round((rect.x-vp.x)*scale),Math.round((rect.y-vp.y)*scale));drawCaption(ctx,cap,scale);
       const blob=await new Promise(resolve=>output.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG generation failed');
-      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='ROSES-'+(src.split('/').pop()||'photo').replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_-]/g,'')+'-'+Date.now()+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);report('PNG saved');
+      if(version!==captureVersion||!overlay.classList.contains('is-open'))return;
+      const name='ROSES-'+(src.split('/').pop()||'photo').replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_-]/g,'')+'-'+Date.now()+'.png';
+      const file=new File([blob],name,{type:'image/png'});
+      clearTimeout(statusTimer);status.hidden=true;
+      if(mobile())showPreview(file);else{download(file);report('PNG download requested');}
     }catch(error){console.warn('ROSES screenshot',error);report('Could not save PNG. Try the published site.');}finally{button.disabled=false;}
   }
   button.addEventListener('click',e=>{e.stopPropagation();capture();});
 })();
 </script>
 
+<script id="essay-square-scrollbar-script">
+(() => {
+  const overlay=document.getElementById('essayOverlay');
+  const prose=document.getElementById('essayProse');
+  const page=document.getElementById('essayScroll');
+  const article=overlay.querySelector('.essay-article');
+  const grid=overlay.querySelector('.essay-grid');
+  const rail=document.getElementById('essaySquareScrollbar');
+  const thumb=rail.firstElementChild;
+  const mobile=matchMedia('(max-width:760px)');
+  const target=()=>mobile.matches?page:prose;
+  let pending=0,drag=null;
+  function update(){
+    pending=0;
+    const scroller=target(), max=Math.max(0,scroller.scrollHeight-scroller.clientHeight);
+    if(!overlay.classList.contains('is-open') || overlay.hidden)return;
+    if(mobile.matches){rail.style.left='';rail.style.right='';rail.style.top='';rail.style.bottom='';rail.style.height='';}
+    else {
+      const bounds=overlay.getBoundingClientRect(), box=prose.getBoundingClientRect();
+      rail.style.left=Math.min(box.right-bounds.left+8,bounds.width-rail.offsetWidth-6)+'px';
+      rail.style.right='auto';
+      rail.style.top=(box.top-bounds.top)+'px';
+      rail.style.bottom='auto';
+      rail.style.height=Math.max(40,box.height)+'px';
+    }
+    const height=rail.clientHeight;
+    const handle=Math.min(height,Math.max(28,height*.75*scroller.clientHeight/Math.max(1,scroller.scrollHeight)));
+    const ratio=max>0?Math.max(0,Math.min(1,scroller.scrollTop/max)):0;
+    thumb.style.height=handle+'px';
+    thumb.style.transform=`translateY(${(height-handle)*ratio}px)`;
+    rail.setAttribute('aria-disabled',String(max<=0));
+    rail.setAttribute('aria-controls',scroller.id);
+    rail.setAttribute('aria-valuenow',String(Math.round(ratio*100)));
+  }
+  function schedule(){if(!pending)pending=requestAnimationFrame(update);}
+  function move(clientY){
+    const scroller=target(), box=rail.getBoundingClientRect();
+    const travel=rail.clientHeight-thumb.offsetHeight;
+    if(travel<=0)return;
+    const y=clientY-box.top-rail.clientTop-(drag?drag.offset:thumb.offsetHeight/2);
+    scroller.scrollTop=Math.max(0,Math.min(1,y/travel))*(scroller.scrollHeight-scroller.clientHeight);
+    schedule();
+  }
+  rail.addEventListener('pointerdown',e=>{
+    if(e.button!==0||drag)return;
+    e.preventDefault();e.stopPropagation();
+    const rect=thumb.getBoundingClientRect();
+    drag={id:e.pointerId,offset:e.clientY>=rect.top&&e.clientY<=rect.bottom?e.clientY-rect.top:rect.height/2};
+    rail.setPointerCapture(e.pointerId);move(e.clientY);
+  });
+  rail.addEventListener('pointermove',e=>{if(drag?.id===e.pointerId){e.preventDefault();move(e.clientY);}});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])rail.addEventListener(type,e=>{if(drag?.id===e.pointerId)drag=null;});
+  for(const scroller of [prose,page])scroller.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  overlay.addEventListener('roses:language',schedule);
+  new MutationObserver(schedule).observe(overlay,{attributes:true,attributeFilter:['class','hidden','data-scroll-ready']});
+  if(typeof ResizeObserver!=='undefined'){
+    const observer=new ResizeObserver(schedule);
+    for(const el of [overlay,grid,article,prose,page,document.getElementById('essayTextKo'),document.getElementById('essayTextEn')])if(el)observer.observe(el);
+  }
+  document.fonts?.ready.then(schedule);
+  schedule();
+})();
+</script>
 </body>
 </html>
