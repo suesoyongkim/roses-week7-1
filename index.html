@@ -136,9 +136,17 @@
           rgba(255,0,140,.18) 51%,rgba(255,255,255,0) 74%,rgba(0,255,255,.18)); filter:contrast(1.12) saturate(.9); }
   .tile.photo[data-filter="3"] .filter-activation-sheen { background:linear-gradient(115deg,transparent 12%,rgba(170,72,66,.06) 30%,
         rgba(220,166,153,.25) 47%,rgba(100,42,55,.08) 63%,transparent 85%); }
-  .tile.photo[data-filter="1"] { --fx-layer-saturation:.74; --fx-filter:contrast(1.58) saturate(1.22) brightness(.93); --fx-gradient:linear-gradient(118deg,#0a344b 0%,#f2efec 48%,#0c4b62 100%); --fx-solid:#6FE7E7; --fx-blend1:exclusion; --fx-blend2:difference; --fx-under-opacity:.86; --fx-opacity:.93; }
-  .tile.photo[data-filter="3"] { --fx-filter:contrast(2.06) saturate(.84) brightness(.76) sepia(.16); --fx-gradient:linear-gradient(92deg,#44232a 0%,#b69e9f 46%,#123748 100%); --fx-solid:#A24D3D; --fx-blend1:exclusion; --fx-blend2:hard-light; --fx-under-opacity:.92; --fx-opacity:.77; }
-  .tile.photo[data-filter="5"] { --fx-layer-saturation:.64; --fx-filter:contrast(2.12) saturate(1.96) brightness(.89); --fx-gradient:linear-gradient(130deg,#13294f 0%,#a5edff 43%,#6c283b 100%); --fx-solid:#45CBE8; --fx-blend1:difference; --fx-blend2:difference; --fx-under-opacity:.98; --fx-opacity:1; }
+  /* SG: the ten week-6 palettes are back, as in v2, each with its grain and without the extra desaturation. */
+  .tile.photo[data-filter="1"] { --fx-layer-saturation:1; --fx-filter:contrast(1.58) saturate(1.22) brightness(.93); --fx-gradient:linear-gradient(118deg,#0a344b 0%,#f2efec 48%,#0c4b62 100%); --fx-solid:#6FE7E7; --fx-blend1:exclusion; --fx-blend2:difference; --fx-under-opacity:.86; --fx-opacity:.93; --fx-grain-size:64px; --fx-grain-blend:overlay; } /* cyan reversal */
+  .tile.photo[data-filter="2"] { --fx-layer-saturation:1; --fx-filter:contrast(1.28) saturate(1.78) brightness(1.16); --fx-gradient:linear-gradient(154deg,#153653 0%,#d0f6fb 35%,#558ea2 100%); --fx-solid:#74D7F2; --fx-blend1:screen; --fx-blend2:difference; --fx-under-opacity:.58; --fx-opacity:.84; --fx-grain-size:48px; --fx-grain-blend:soft-light; } /* ice-blue high key */
+  .tile.photo[data-filter="3"] { --fx-layer-saturation:1; --fx-filter:contrast(2.06) saturate(.84) brightness(.76) sepia(.16); --fx-gradient:linear-gradient(92deg,#44232a 0%,#b69e9f 46%,#123748 100%); --fx-solid:#A24D3D; --fx-blend1:exclusion; --fx-blend2:hard-light; --fx-under-opacity:.92; --fx-opacity:.77; --fx-grain-size:86px; --fx-grain-blend:multiply; } /* oxide-red dense */
+  .tile.photo[data-filter="4"] { --fx-layer-saturation:1; --fx-filter:contrast(1.44) saturate(1.35) brightness(.95) hue-rotate(11deg); --fx-gradient:linear-gradient(170deg,#08343d 0%,#71a7a6 44%,#2b343b 100%); --fx-solid:#46B9B4; --fx-blend1:overlay; --fx-blend2:exclusion; --fx-under-opacity:.77; --fx-opacity:.93; --fx-grain-size:57px; --fx-grain-blend:overlay; } /* petrol green */
+  .tile.photo[data-filter="5"] { --fx-layer-saturation:1; --fx-filter:contrast(2.12) saturate(1.96) brightness(.89); --fx-gradient:linear-gradient(130deg,#13294f 0%,#a5edff 43%,#6c283b 100%); --fx-solid:#45CBE8; --fx-blend1:difference; --fx-blend2:difference; --fx-under-opacity:.98; --fx-opacity:1; --fx-grain-size:76px; --fx-grain-blend:hard-light; } /* electric blue contrast */
+  .tile.photo[data-filter="6"] { --fx-layer-saturation:1; --fx-filter:contrast(1.14) saturate(.73) brightness(1.17) sepia(.08); --fx-gradient:linear-gradient(102deg,#577583 0%,#e4eae4 60%,#35556b 100%); --fx-solid:#B4E6E8; --fx-blend1:soft-light; --fx-blend2:exclusion; --fx-under-opacity:.47; --fx-opacity:.66; --fx-grain-size:98px; --fx-grain-blend:soft-light; } /* mist low contrast */
+  .tile.photo[data-filter="7"] { --fx-layer-saturation:1; --fx-filter:contrast(2.34) saturate(1.16) brightness(.66) hue-rotate(-9deg); --fx-gradient:linear-gradient(145deg,#231a31 0%,#8a7475 40%,#601e28 100%); --fx-solid:#77302B; --fx-blend1:exclusion; --fx-blend2:difference; --fx-under-opacity:1; --fx-opacity:.98; --fx-grain-size:52px; --fx-grain-blend:hard-light; } /* dark crimson */
+  .tile.photo[data-filter="8"] { --fx-layer-saturation:1; --fx-filter:contrast(1.50) saturate(1.84) brightness(1.05); --fx-gradient:linear-gradient(75deg,#0a4c58 0%,#b5e5db 50%,#463e53 100%); --fx-solid:#58D9C9; --fx-blend1:hard-light; --fx-blend2:exclusion; --fx-under-opacity:.75; --fx-opacity:.73; --fx-grain-size:42px; --fx-grain-blend:overlay; } /* turquoise film */
+  .tile.photo[data-filter="9"] { --fx-layer-saturation:1; --fx-filter:contrast(1.72) saturate(.95) brightness(.86) sepia(.32); --fx-gradient:linear-gradient(149deg,#50252b 0%,#9dbfc6 37%,#25415b 100%); --fx-solid:#B65F50; --fx-blend1:difference; --fx-blend2:soft-light; --fx-under-opacity:.89; --fx-opacity:1; --fx-grain-size:110px; --fx-grain-blend:multiply; } /* muted rust duplex */
+  .tile.photo[data-filter="10"] { --fx-layer-saturation:1; --fx-filter:contrast(1.89) saturate(1.48) brightness(1.02) hue-rotate(21deg); --fx-gradient:linear-gradient(128deg,#193954 0%,#99edec 47%,#573147 100%); --fx-solid:#7DCAED; --fx-blend1:exclusion; --fx-blend2:difference; --fx-under-opacity:.66; --fx-opacity:.87; --fx-grain-size:70px; --fx-grain-blend:screen; } /* glacial purple-blue */
   .tile.photo[data-filter="11"] { --fx-filter:contrast(1.28) saturate(.86); }
   .tile.photo[data-filter="11"] .photo-filter-layer img.fx-image { image-rendering:crisp-edges; image-rendering:pixelated; }
   .tile.photo[data-filter="11"] .photo-filter-layer::before,
@@ -153,7 +161,7 @@
     .tile.photo[data-filter="16"] .photo-filter-layer img.fx-image { image-rendering:auto; filter:var(--fx-filter,none); }
   .tile.photo .photo-filter-layer::before,
     .tile.photo .photo-filter-layer::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:1; transition:none; }
-  .tile.photo .photo-filter-layer::before { z-index:2; background-image:var(--fx-gradient,linear-gradient(118deg,#122d43 0%,#f1edf0 49%,#18394d 100%)); background-size:100% 100%; background-repeat:no-repeat; mix-blend-mode:var(--fx-blend1,exclusion); }
+  .tile.photo .photo-filter-layer::before { z-index:2; background-image:url("data:image/png;base64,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"),var(--fx-gradient,linear-gradient(118deg,#122d43 0%,#f1edf0 49%,#18394d 100%)); background-size:var(--fx-grain-size,64px) var(--fx-grain-size,64px),100% 100%; background-repeat:repeat,no-repeat; background-blend-mode:var(--fx-grain-blend,overlay),normal; mix-blend-mode:var(--fx-blend1,exclusion); }
   .tile.photo .photo-filter-layer::after { z-index:3; background:var(--fx-solid,#6FE7E7); mix-blend-mode:var(--fx-blend2,difference); }
   .tile.photo .photo-filter-layer::before { opacity:var(--fx-under-opacity,.82) }
   .tile.photo .photo-filter-layer::after { opacity:var(--fx-opacity,.9) }
@@ -327,25 +335,6 @@
   .tile.photo .photo-filter-layer canvas.roses-miko-rebuild.on { opacity:1 }
   .essay-overlay.is-open { z-index:10000; }
 </style>
-  <style id="roses-v2-fragments-original">
-  .photo-detail-overlay.has-frag { flex-direction:column }
-  .photo-detail-overlay.has-frag .photo-detail-frame img { max-height:calc(84vh - var(--frag-h,0px)); max-height:calc(84dvh - var(--frag-h,0px)) }
-  @media (max-width:760px) {
-    .photo-detail-overlay.has-frag .photo-detail-frame img { max-height:calc(80vh - var(--frag-h,0px)); max-height:calc(80dvh - var(--frag-h,0px)) }
-  }
-  .sg-frag { position:relative; margin:clamp(12px,2vh,20px) auto 0; padding:.45em 1.2em .5em; width:max-content; max-width:min(34rem,88vw); text-align:center; color:#EBE6D7; font:16px/1.6 "Gothic A1",sans-serif; letter-spacing:.02em; word-break:keep-all; overflow-wrap:break-word; text-wrap:balance; -webkit-font-smoothing:none; font-smooth:never; pointer-events:none; overflow:hidden; isolation:isolate; transform-origin:50% 50%; background:radial-gradient(ellipse at 50% 50%,rgba(10,8,7,.45) 30%,rgba(10,8,7,0) 72%) }
-  .sg-frag[hidden] { display:none }
-  @media (max-width:760px) {
-    .sg-frag { max-width:90vw; padding:.4em .7em .45em }
-  }
-  html.sg-frag-phosphor .sg-frag > span { text-shadow:-1px 0 rgba(233,57,62,.28), 1px 0 rgba(147,215,243,.28), 0 0 5px rgba(147,215,243,.12) }
-  html.sg-frag-phosphor .sg-frag::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none; background:repeating-linear-gradient(to bottom,rgba(10,8,7,0) 0 2px,rgba(10,8,7,.12) 2px 3px) }
-  html.sg-frag-phosphor .sg-frag { opacity:1; animation:none; transition:none; }
-  html.sg-frag-phosphor .sg-frag > span { animation:none; transition:none; }
-  @media (prefers-reduced-motion: reduce) {
-    .sg-frag, .sg-frag *, .sg-frag::before { animation:none!important }
-  }
-</style>
 <style id="guestbook-independent-scroll">
   .essay-media { display:flex; flex-direction:column; overflow:hidden; scrollbar-width:none; }
   .essay-media::-webkit-scrollbar { display:none; }
@@ -418,6 +407,122 @@
     .guestbook-section { order:3; overflow:visible; margin:0; padding-right:0; }
   }
 </style>
+<style id="sg-variant">
+  /* SG variant: Sativus Gourd's changes on top of Soyong's week 7. */
+  /* The palette arrives under the prelude's last frame instead of cutting to it. */
+  .tile.photo .sg-glitch { position:absolute; inset:0; z-index:9; overflow:hidden; pointer-events:none }
+  .tile.photo .sg-glitch-img, .tile.photo .sg-glitch-px { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; pointer-events:none }
+  .tile.photo .sg-glitch-px { image-rendering:crisp-edges; image-rendering:pixelated }
+
+  .tile.photo .photo-filter-layer canvas.roses-miko-rebuild { transition:opacity .28s ease-out }
+  /* Photo as TV: the static that comes and goes, the palette it decays into, the jolt when it is hit. */
+  .sg-tv { position:absolute; inset:0; z-index:3; pointer-events:none }
+  .sg-tv-split, .sg-tv-slice, .sg-tv-scan { position:absolute; inset:0; opacity:0 }
+  .sg-tv-split { background-image:var(--tv-src); background-size:100% 100%; background-repeat:no-repeat; background-blend-mode:multiply; mix-blend-mode:screen }
+  .sg-tv-split.v { background-color:#6c64c8 }
+  .sg-tv-split.c { background-color:#93d7f3 }
+  .sg-tv-slice { z-index:2; background-image:var(--tv-src); background-size:100% 100%; background-repeat:no-repeat; clip-path:inset(var(--t,40%) 0 var(--b,55%) 0) }
+  .sg-tv-scan { z-index:3; background:repeating-linear-gradient(to bottom,rgba(10,8,7,0) 0 2px,rgba(10,8,7,.5) 2px 3px) }
+  .sg-thump { animation:sgThump .24s steps(1) both!important }
+  @keyframes sgThump { 0% { transform:translate3d(-4px,1px,0) } 30% { transform:translate3d(3px,0,0) } 60% { transform:translate3d(-1px,0,0) } 100% { transform:none } }
+  canvas.sg-arrive-px { position:absolute; inset:0; z-index:4; width:100%; height:100%; image-rendering:pixelated; image-rendering:crisp-edges; pointer-events:none }
+  .credits-visual { position:relative; display:block; width:fit-content; max-width:100%; margin:0 auto; line-height:0; pointer-events:auto; isolation:isolate; cursor:default }
+  .credits-visual { top:-27px }
+  .credits-visual .credits-rose { top:0; width:auto; max-width:min(100%,360px) }
+  .credits-overlay.is-open .credits-visual { animation:roses-credits-arrival .65s ease-out both }
+  .credits-overlay.is-open .credits-visual .credits-rose { animation:none }
+  @media (max-width:760px) { .credits-visual { top:-19px } .credits-visual .credits-rose { max-width:min(80vw,320px) } }
+  @media (prefers-reduced-motion:reduce) { .credits-overlay.is-open .credits-visual { animation:none } }
+  .credits-visual>.photo-detail-filter-tile.tile.photo { position:absolute; inset:0; z-index:2; display:block; width:100%; height:100%; margin:0; padding:0; transform:none!important; transition:none!important; pointer-events:none; overflow:hidden }
+  .credits-visual .photo-detail-filter-tile.tile.photo img.original-image,
+  .credits-visual .photo-detail-filter-tile.tile.photo .photo-filter-layer img.fx-image { max-width:none; max-height:none; width:100%; height:100%; object-fit:cover }
+  /* The flash: pieces of a white line at one height, switched by JS for about a second. */
+  .sg-flash { position:absolute; inset:0; z-index:4; overflow:hidden; pointer-events:none; mix-blend-mode:screen }
+  .sg-flash i { position:absolute; display:block; opacity:0; background:#ebe6d7; box-shadow:0 0 5px rgba(235,230,215,.45); will-change:transform,opacity }
+  .sg-flash i.c { background:#93d7f3; box-shadow:0 0 6px rgba(147,215,243,.5) }
+  .sg-flash i.r { background:#e9393e; box-shadow:none }
+  .sg-flash b { position:absolute; left:0; right:0; display:block; opacity:0; background:linear-gradient(to bottom,rgba(235,230,215,0),rgba(235,230,215,.6) 50%,rgba(235,230,215,0)) }
+  @media (prefers-reduced-motion:reduce) { .sg-flash, .sg-tv { display:none } }
+</style>
+  <!-- SG: the caption from v2, the nameless guestbook and the share cards -->
+
+<style id="sg-caption-css">
+/* ROSES fragments: an interview line in Korean under the enlarged photograph, shown as an old CRT caption.
+   Variants on html: sg-frag-phosphor (default), sg-frag-teletext, sg-frag-off. */
+
+   /* Galmuri11 subset to the characters the fragments use, 10 KB */
+
+/* The overlay stacks photo then caption; the photo gives up the caption's height. */
+.photo-detail-overlay.has-frag { flex-direction:column }
+.photo-detail-overlay.has-frag #photoDetailImage {
+  max-height:calc(84vh - var(--frag-h,0px)); max-height:calc(84dvh - var(--frag-h,0px)) }
+@media (max-width:760px) {
+  .photo-detail-overlay.has-frag #photoDetailImage {
+    max-height:calc(80vh - var(--frag-h,0px)); max-height:calc(80dvh - var(--frag-h,0px)) }
+}
+
+.sg-frag { position:relative; margin:clamp(12px,2vh,20px) auto 0; padding:.45em 1.2em .5em;
+  width:max-content; max-width:min(34rem,88vw); text-align:center; color:#EBE6D7;
+  font:12px/1.6 "Galmuri11 Roses","Galmuri11","Gothic A1",ui-monospace,monospace; letter-spacing:.02em;
+  word-break:keep-all; overflow-wrap:break-word; text-wrap:balance;
+  -webkit-font-smoothing:none; font-smooth:never;
+  pointer-events:none; overflow:hidden; isolation:isolate; transform-origin:50% 50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(10,8,7,.78) 30%,rgba(10,8,7,0) 72%) }
+.sg-frag[hidden] { display:none }
+@media (max-width:760px) { .sg-frag { max-width:90vw; padding:.4em .7em .45em } }
+
+/* ---------------------------------------------------------------- phosphor (default) */
+/* Misregistration runs the site's one way: red left, cyan right. Static shadows, never animated. */
+html.sg-frag-phosphor .sg-frag > span {
+  text-shadow:-1px 0 rgba(233,57,62,.6), 1px 0 rgba(147,215,243,.6), 0 0 8px rgba(147,215,243,.25) }
+/* Scanlines over the caption only, plus a faint hum bar rolling down through it. */
+html.sg-frag-phosphor .sg-frag::after { content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(10,8,7,0) 0 2px,rgba(10,8,7,.3) 2px 3px) }
+html.sg-frag-phosphor .sg-frag::before { content:""; position:absolute; left:0; right:0; top:-60%; height:60%;
+  z-index:1; pointer-events:none; opacity:0;
+  background:linear-gradient(to bottom,rgba(235,230,215,0),rgba(235,230,215,.09) 50%,rgba(235,230,215,0)) }
+html.sg-frag-phosphor .sg-frag.is-on::before { animation:sg-frag-hum 6.5s linear 1.2s infinite }
+@keyframes sg-frag-hum { 0% { opacity:1; transform:translate3d(0,0,0) }
+  100% { opacity:1; transform:translate3d(0,270%,0) } }
+
+/* Power-on: a bright line opens into the caption after the photo has projected in.
+   Only transform, opacity and a short filter on a small box. */
+html.sg-frag-phosphor .sg-frag { opacity:0 }
+html.sg-frag-phosphor .sg-frag.is-on { animation:sg-frag-on .36s cubic-bezier(.2,.7,.2,1) both }
+html.sg-frag-phosphor .sg-frag.is-on > span { display:inline-block;
+  animation:sg-frag-flicker 9s steps(1,end) 2.4s infinite }
+@keyframes sg-frag-on {
+  0% { opacity:1; transform:scale(.55,.03); filter:brightness(3.2) }
+  34% { transform:scale(1.02,.04); filter:brightness(2.4) }
+  58% { transform:scale(1,1.06); filter:brightness(1.5) }
+  76% { transform:scale(1,.98); opacity:.82 }
+  100% { opacity:1; transform:none; filter:none } }
+/* Two single-frame dips in nine seconds: an old set catching, not a strobe. */
+@keyframes sg-frag-flicker { 0%,100% { opacity:1 } 41% { opacity:.62 } 41.4% { opacity:1 }
+  77% { opacity:.8; transform:translate3d(1px,0,0) } 77.3% { opacity:1; transform:none } }
+/* An optional off-beat slip, added by JS for one frame when the song is loud. */
+html.sg-frag-phosphor .sg-frag.sg-blip > span { transform:translate3d(-2px,0,0); opacity:.7 }
+
+/* ---------------------------------------------------------------- teletext */
+/* Broadcast subtitle: a black box behind each line, flat white, appears whole. */
+html.sg-frag-teletext .sg-frag { padding:0; overflow:visible; background:none; opacity:0 }
+html.sg-frag-teletext .sg-frag > span { background:#000; color:#fff; padding:.1em .4em;
+  -webkit-box-decoration-break:clone; box-decoration-break:clone }
+html.sg-frag-teletext .sg-frag.is-on { opacity:1 }
+
+/* ---------------------------------------------------------------- off */
+html.sg-frag-off .sg-frag { display:none }
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-frag, .sg-frag *, .sg-frag::before { animation:none!important }
+  html.sg-frag-phosphor .sg-frag.is-on { opacity:1; transition:opacity .2s ease }
+}
+
+</style>
+<style id="sg-integration">
+/* Integration only: keep the existing essay layout and isolate the sharing overlay. */
+.guestbook-when { display:block; margin-top:8px; color:rgba(235,230,215,.55); font:11px/1.5 "Gothic A1",sans-serif; }
+</style>
 </head>
 <body>
   <div class="intro-shell" id="introShell">
@@ -488,7 +593,7 @@
   <section class="credits-overlay" id="creditsOverlay" role="dialog" aria-modal="true"
     aria-label="ROSES credits" aria-hidden="true" tabindex="-1" hidden>
     <div class="credits-content" id="creditsContent">
-      <img class="credits-rose" src="assets/images/Frame-119.jpeg" alt="Red roses" decoding="async">
+      <div class="credits-visual" id="creditsVisual"><img class="credits-rose" src="assets/images/Frame-119.jpeg" alt="Red roses" decoding="async"></div>
       <p class="credits-copyright">© 2026 Dan Relief. All rights reserved.</p>
       <img class="credits-signature" id="creditsSignature" src="credit/sign1.png"
         alt="Sativus Gourd Atelier signature" decoding="async">
@@ -523,7 +628,8 @@
     <div class="guestbook-panel" id="guestbookPanel">
       <p class="guestbook-intro" id="guestbookQuestion">서울이 사람이라면 어떤 사람일 것 같으신가요?</p>
       <form id="guestbookForm" class="guestbook-form" autocomplete="off">
-        <input id="guestbookName" name="name" aria-label="이름" maxlength="40" placeholder="이름을 입력해주세요" required>
+        <!-- SG: no name. Every answer is left anonymously, as faceless as the city in the video. -->
+        <input type="hidden" id="guestbookName" name="name" value="익명">
         <textarea id="guestbookMessage" name="message" aria-label="답변" maxlength="800"
           placeholder="자유롭게 답변을 작성해 주세요." required></textarea>
         <div class="guestbook-honeypot" aria-hidden="true">
@@ -859,10 +965,17 @@
    Object.entries(photoCaptions).map(([number,text])=>[`Frame-${number}.jpeg`,text]));
   function sizePhotoDetail(){
    const img=photoDetailImage;
-   if(innerWidth<=760 || !img.naturalWidth || !img.naturalHeight){
+   if(!img.naturalWidth || !img.naturalHeight){
     img.style.width='';return;
    }
-   const w=img.naturalWidth,h=img.naturalHeight;
+   // SG: a few frames are stored at half resolution (Frame-54 to 58), and they opened at half the size of
+   // the rest. Every photograph is now sized as if its long side were 640 px, on phones too.
+   const k=640/Math.max(img.naturalWidth,img.naturalHeight);
+   const w=img.naturalWidth*k,h=img.naturalHeight*k;
+   if(innerWidth<=760){
+    const fit=Math.min(1,innerWidth*.94/w,Math.min(innerHeight*.78,innerHeight-142)/h);
+    img.style.width=`${Math.round(w*fit)}px`;return;
+   }
    const originalScale=Math.min(1, Math.min(innerWidth*.88,1400)/w,
     innerHeight*.84/h);
    const newScale=Math.min(originalScale*1.3,innerWidth*.96/w,
@@ -925,6 +1038,102 @@
     }
    };
   }
+  // SG: photo as TV, from our v2. The open photograph arrives clean and catches a little static now and
+  // then. Left alone for a while it decays into one of the ten palettes under a moment of static. Clicking
+  // it then is hitting an old set: a jolt, a burst of static, the clean picture comes back, and the next
+  // time it goes it goes to a different palette. A click on a clean picture still closes it. The credits
+  // roses behave the same way.
+  const sgRand=(a,b)=>a+Math.random()*(b-a);
+  function sgPlate(visual,img,jolt){
+   const wrap=document.createElement('div');wrap.className='sg-tv';wrap.setAttribute('aria-hidden','true');
+   const mk=c=>{const e=document.createElement('div');e.className=c;wrap.appendChild(e);return e;};
+   const split=[mk('sg-tv-split v'),mk('sg-tv-split c')],slices=[0,1,2].map(()=>mk('sg-tv-slice')),scan=mk('sg-tv-scan');
+   visual.appendChild(wrap);
+   let open=false,state='clean',hic=null,nextAt=0,decayAt=0,last=0,clone=null,src='',raf=0;
+   const pickFilter=()=>{const c=GRADIENT_FILTERS.filter(f=>f!==last);return c[Math.floor(Math.random()*c.length)];};
+   function reset(){for(const e of [...split,...slices,scan]){e.style.opacity='0';e.style.transform='';}img.style.filter='';img.style.transform='';if(clone)clone.style.transform='';}
+   function schedule(now,first){nextAt=now+(state==='clean'?(first?sgRand(2600,4800):sgRand(2400,6200)):sgRand(4000,9000));}
+   function dropPalette(){if(clone){clone.remove();clone=null;}img.style.opacity='1';state='clean';}
+   function showPalette(){
+    const f=pickFilter(),base=document.createElement('div'),im=document.createElement('img');
+    base.className='tile photo';im.className='original-image';im.alt='';im.src=src;base.appendChild(im);
+    const c=buildPhotoDetailFilter({id:'sg-plate',src},base,f);
+    if(!c)return;
+    dropPalette();last=f;
+    visual.insertBefore(c,wrap);clone=c;img.style.opacity='0';state='degraded';
+   }
+   function start(now,kind){
+    const take=kind==='take',burst=kind==='burst';
+    hic={kind,t0:now,dur:take?sgRand(620,760):burst?sgRand(170,240):sgRand(140,280),k:take||burst?1:sgRand(.45,.8),switched:false,dir:Math.random()<.5?1:-1,
+     bands:slices.map(()=>{const top=sgRand(4,86);return{top,h:sgRand(2.5,take?11:7),dx:sgRand(6,take?26:16)*(Math.random()<.5?1:-1)};})};
+    wrap.style.setProperty('--tv-src',`url("${src}")`);
+   }
+   function tick(now){
+    raf=0;if(!open)return;
+    if(!hic&&now>=nextAt){start(now,state==='clean'&&now>=decayAt?'take':'hiccup');schedule(now+hic.dur,false);}
+    if(hic){
+     const t=(now-hic.t0)/hic.dur;
+     if(t>=1){hic=null;reset();}
+     else{
+      let env=t<.15?t/.15:t>.6?(1-t)/.4:1;
+      if(Math.random()<.18)env*=.45;
+      env*=hic.k;
+      if(hic.kind==='take'&&!hic.switched&&t>.42){hic.switched=true;showPalette();}
+      if(hic.kind==='burst'&&!hic.switched&&t>.35){hic.switched=true;dropPalette();}
+      const off=2+env*5;
+      split[0].style.opacity=split[1].style.opacity=(env*.3).toFixed(3);
+      split[0].style.transform=`translate3d(${(-off).toFixed(1)}px,0,0)`;
+      split[1].style.transform=`translate3d(${off.toFixed(1)}px,0,0)`;
+      hic.bands.forEach((b,i)=>{const el=slices[i],on=env>.2&&(i===0||t>.2*i);el.style.opacity=on?'1':'0';
+       el.style.setProperty('--t',b.top+'%');el.style.setProperty('--b',Math.max(0,100-b.top-b.h)+'%');
+       el.style.transform=`translate3d(${(b.dx*env*(Math.random()<.3?-.5:1)).toFixed(1)}px,0,0)`;});
+      scan.style.opacity=(env*.45).toFixed(3);
+      img.style.filter=`brightness(${(1+env*.1).toFixed(3)})`;
+      const jx=`translate3d(${(hic.dir*env*2).toFixed(1)}px,0,0)`;img.style.transform=jx;if(clone)clone.style.transform=jx;
+     }
+    }
+    raf=requestAnimationFrame(tick);
+   }
+   return{
+    open(source,lastFilter){
+     if(prefersLessMotion)return;
+     open=true;src=source;last=lastFilter||0;hic=null;dropPalette();reset();
+     const now=performance.now();decayAt=now+sgRand(8000,13000);schedule(now,true);
+     if(!raf)raf=requestAnimationFrame(tick);
+    },
+    close(){open=false;hic=null;if(raf){cancelAnimationFrame(raf);raf=0;}reset();dropPalette();jolt.classList.remove('sg-thump');},
+    hit(){
+     if(!open||(state!=='degraded'&&!hic))return false;
+     const now=performance.now(),wasDegraded=state==='degraded';
+     jolt.classList.remove('sg-thump');void jolt.offsetWidth;jolt.classList.add('sg-thump');
+     setTimeout(()=>jolt.classList.remove('sg-thump'),260);
+     reset();start(now,'burst');if(!wasDegraded)hic.switched=true;
+     decayAt=now+sgRand(8000,13000);schedule(now+600,false);
+     return true;
+    },
+    get state(){return state;}
+   };
+  }
+  const sgDetailPlate=sgPlate(photoDetailVisual,photoDetailImage,photoDetailFrame);
+  const sgCreditsVisual=document.getElementById('creditsVisual');
+  const sgCreditsPlate=sgCreditsVisual?sgPlate(sgCreditsVisual,sgCreditsVisual.querySelector('img'),sgCreditsVisual):null;
+  // SG: the 'pixel' arrival builds the clean photograph up from coarse blocks (26, 13, 7, 3.5 px).
+  function sgPixelArrive(){
+   if(prefersLessMotion)return;
+   const img=photoDetailImage,run=()=>{
+    if(!photoDetailOpen||!img.naturalWidth)return;
+    const c=document.createElement('canvas');c.className='sg-arrive-px';c.setAttribute('aria-hidden','true');
+    photoDetailVisual.appendChild(c);
+    const x=c.getContext('2d'),w=img.clientWidth||img.naturalWidth,h=img.clientHeight||img.naturalHeight,steps=[26,13,7,3.5];
+    let n=0;const step=()=>{
+     if(n===steps.length||!photoDetailOpen){c.remove();return;}
+     const b=steps[n++];c.width=Math.max(2,Math.round(w/b));c.height=Math.max(2,Math.round(h/b));
+     try{x.drawImage(img,0,0,c.width,c.height);}catch{c.remove();return;}
+     setTimeout(step,n===1?60:45);
+    };step();
+   };
+   if(img.complete&&img.naturalWidth)run();else img.addEventListener('load',run,{once:true});
+  }
   function openPhotoDetail(item){
    if(!entered || creditsOpen || photoDetailOpen)return;
    resetMobileTapSelection();
@@ -943,8 +1152,10 @@
    photoDetailOverlay.setAttribute('aria-hidden','false');
    photoDetailOpen=true;
    photoDetailOverlay.dataset.arrival=['pixel','joi','projector'][Math.floor(Math.random()*3)];
-   const hasDetailFilter=showPhotoDetailFilter(item,sourceTile,detailFilter);
-   if(!hasDetailFilter)photoDetailImage.style.opacity='1';
+   // SG: arrive clean, then behave like a set (see sgPlate)
+   clearPhotoDetailFilter();photoDetailImage.style.opacity='1';
+   if(photoDetailOverlay.dataset.arrival==='pixel')sgPixelArrive();
+   sgDetailPlate.open(item.src,detailFilter);
    void photoDetailOverlay.offsetWidth;
    photoDetailOverlay.classList.add('is-open');
    photoDetailOverlay.focus({preventScroll:true});
@@ -954,6 +1165,7 @@
    if(essayOpen){closeEssay();return;}
    scheduleGalleryResume(prefersLessMotion ? 0 : 235);
    photoDetailOpen=false;
+   sgDetailPlate.close(); // SG
    clearPhotoDetailFilter();
    photoDetailOverlay.classList.remove('is-open');
    photoDetailOverlay.setAttribute('aria-hidden','true');
@@ -969,7 +1181,7 @@
    else photoDetailHideTimer=setTimeout(hide,235);
   }
   function openEssay(initialReveal=1){
-   if(!entered || essayOpen || photoDetailOpen || creditsOpen)return;
+   if(document.documentElement.classList.contains('sg-sharing') || !entered || essayOpen || photoDetailOpen || creditsOpen)return;
    if(essayHideTimer!==null){clearTimeout(essayHideTimer);essayHideTimer=null;}
    resetMobileTapSelection();
    autoScrollResumeAt=0;
@@ -1036,12 +1248,14 @@
   photoDetailVisual.addEventListener('click',e=>{
    e.stopPropagation();
    if(essayOpen)return;
+   if(sgDetailPlate.hit())return; // SG: a decayed (or crackling) picture gets hit, not closed
    if(photoDetailFilterTile){
     revealPhotoDetailOriginal();
     return;
    }
    closePhotoDetail();
   });
+  if(sgCreditsVisual)sgCreditsVisual.addEventListener('click',e=>{ if(sgCreditsPlate&&sgCreditsPlate.hit())e.stopPropagation(); }); // SG
   photoDetailOverlay.addEventListener('click',e=>{
    if(essayOpen)return;
    if(e.target.closest('#photoDetailFrame'))return;
@@ -1096,11 +1310,13 @@
    moreButton.setAttribute('aria-expanded','true');
    creditsOverlay.hidden=false;creditsOverlay.setAttribute('aria-hidden','false');
    requestAnimationFrame(()=>{creditsOverlay.classList.add('is-open');creditsOverlay.focus({preventScroll:true});});
+   if(sgCreditsPlate){const r=sgCreditsVisual.querySelector('img');sgCreditsPlate.open(r.currentSrc||r.src,0);} // SG
   }
   function closeCredits(){
    if(!creditsOpen)return;
    autoScrollResumeAt=0;
    creditsOpen=false;creditsOverlay.classList.remove('is-open');
+   if(sgCreditsPlate)sgCreditsPlate.close(); // SG
    creditsOverlay.setAttribute('aria-hidden','true');
    moreButton.setAttribute('aria-expanded','false');
    viewport.inert=essayOpen;moreButton.focus({preventScroll:true});
@@ -1670,7 +1886,7 @@
     el.remove();visible.delete(id);
    }
   }
-  const GRADIENT_FILTERS=[1,3,5];
+  const GRADIENT_FILTERS=[1,2,3,4,5,6,7,8,9,10]; // SG: all ten week-6 palettes
   const ACTIVE_FILTERS=[...GRADIENT_FILTERS,11,15,16];
   const TRANSITION_FILTERS=[11,15,16];
   const filterForSource=src=>{
@@ -1679,12 +1895,32 @@
    return GRADIENT_FILTERS[(hash>>>0)%GRADIENT_FILTERS.length];
   };
   const lastPhotoFilter=new Map();
+  // SG: a sweep of the mouse should scatter the palettes, not paint one stroke, so none of the last three
+  // handed out anywhere on the page comes up again straight away.
+  const sgRecentFilters=[];
   function nextPhotoFilter(src){
    const last=lastPhotoFilter.get(src)??filterForSource(src);
-   const candidates=GRADIENT_FILTERS.filter(filter=>filter!==last);
+   let candidates=GRADIENT_FILTERS.filter(filter=>filter!==last && !sgRecentFilters.includes(filter));
+   if(!candidates.length)candidates=GRADIENT_FILTERS.filter(filter=>filter!==last);
    const next=candidates[Math.floor(Math.random()*candidates.length)];
    lastPhotoFilter.set(src,next);
+   sgRecentFilters.push(next);if(sgRecentFilters.length>3)sgRecentFilters.shift();
    return next;
+  }
+  // SG: and each hover turns the palette's gradient to its own angle and moves its light band a little, so the
+  // bands across neighbouring photographs never line up into one diagonal. The colours stay Soyong's.
+  function sgTurnPalette(tile,special){
+   tile.style.removeProperty('--fx-gradient');
+   if(special)return;
+   const g=getComputedStyle(tile).getPropertyValue('--fx-gradient').trim();
+   const m=g.match(/^linear-gradient\(\s*-?[\d.]+deg\s*,([\s\S]*)\)$/);
+   if(!m)return;
+   const stops=m[1].split(/,(?![^(]*\))/).map(v=>v.trim());
+   if(stops.length===3){
+    const mid=stops[1].match(/^(\S+)\s+([\d.]+)%$/);
+    if(mid)stops[1]=`${mid[1]} ${Math.min(76,Math.max(24,Number(mid[2])+(Math.random()*28-14))).toFixed(0)}%`;
+   }
+   tile.style.setProperty('--fx-gradient',`linear-gradient(${Math.floor(Math.random()*360)}deg,${stops.join(',')})`);
   }
   function cancelFilterPrelude(state){
    if(state?.preludeTimer!==null && state?.preludeTimer!==undefined){
@@ -1704,7 +1940,139 @@
    applyPhotoFilter(tile,state.filter);
    tile.querySelectorAll('.filter-refilter-glitch,.filter-activation-sheen').forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
   }
+  // SG: no buffer before the palette. The hover takes its palette at once and a stepped glitch, about a
+  // fifth of a second, cuts the photograph into it, a few hard frames instead of a fade.
+  const SG_GLITCH=[0,45,95,150,210];
+  let sgRun=null,sgOut=false;
+  function sgFrames(el,values){
+   // SG: on the way out the same frames run backwards, the last one held until the cut to the clean photograph
+   if(sgOut)values=[values[3],values[2],values[1],values[0],values[0]];
+   const end=SG_GLITCH[SG_GLITCH.length-1];
+   const a=el.animate(values.map((v,i)=>({...v,offset:SG_GLITCH[i]/end,easing:'steps(1,end)'})),{duration:end,fill:'forwards'});
+   if(sgRun)sgRun.push(a.finished.catch(()=>{}));
+   return a;
+  }
+  function sgClone(src,css){
+   const im=document.createElement('img');
+   im.src=src.currentSrc||src.src;im.alt='';im.decoding='sync';im.className='sg-glitch-img';
+   if(css)im.style.cssText+=css;
+   return im;
+  }
+  const sgR=(a,b)=>a+Math.random()*(b-a);
+  const sgSide=()=>Math.random()<.5?-1:1;
+  // SG: seven kinds, one picked at random (never the same twice in a row), each a few hard frames:
+  // torn bands, pixel blocks, interlaced fields, a vertical roll, colour channels converging, torn columns,
+  // and a single tear. No bars of light: everything comes out of the photograph and its palette.
+  const SG_KINDS=['bands','pixels','fields','roll','channels','columns','tear'];
+  let sgLastKind='';
+  function sgGlitchIn(tile,out=false){
+   const src=tile.querySelector('img.original-image');
+   if(!src||!src.naturalWidth||!tile.isConnected)return null;
+   tile.querySelectorAll('.sg-glitch').forEach(el=>el.remove());
+   const box=document.createElement('div');box.className='sg-glitch'+(out?' is-out':'');
+   sgOut=out;
+   tile.appendChild(box);
+   sgRun=[];
+   const layer=tile.querySelector('.photo-filter-layer');
+   const hide={opacity:0};
+   const pool=SG_KINDS.filter(k=>k!==sgLastKind),kind=pool[Math.floor(Math.random()*pool.length)];
+   sgLastKind=kind;
+   const w=Math.max(1,tile.clientWidth),h=Math.max(1,tile.clientHeight);
+   let knock=[{transform:'translateX(3px)',b:1.35},{transform:'translateX(-2px)',b:1},{transform:'translateX(1px)',b:1.15},{transform:'none',b:1},{transform:'none',b:1}];
+   if(kind==='pixels'){
+    // the clean photograph in big blocks, then smaller, then only in a torn row, then gone
+    [22,11,5].forEach((blk,i)=>{
+     const c=document.createElement('canvas');c.className='sg-glitch-px';
+     c.width=Math.max(2,Math.round(w/blk));c.height=Math.max(2,Math.round(h/blk));
+     const x=c.getContext('2d');x.imageSmoothingEnabled=true;
+     const r=Math.max(c.width/src.naturalWidth,c.height/src.naturalHeight),dw=src.naturalWidth*r,dh=src.naturalHeight*r;
+     x.drawImage(src,(c.width-dw)/2,(c.height-dh)/2,dw,dh);
+     box.appendChild(c);
+     const top=sgR(0,55),seen=[hide,hide,hide,hide,hide];
+     seen[i]={opacity:1,clipPath:i===0?'inset(0 0 0 0)':i===1?`inset(0 0 ${sgR(30,55).toFixed(1)}% 0)`:`inset(${top.toFixed(1)}% 0 ${Math.max(0,100-top-sgR(18,40)).toFixed(1)}% 0)`};
+     sgFrames(c,seen);
+    });
+   }else if(kind==='fields'){
+    // interlaced fields: every other line still the clean photograph, slipping sideways, then thinning out
+    const odd=sgClone(src,'-webkit-mask-image:repeating-linear-gradient(to bottom,#000 0 2px,transparent 2px 4px);mask-image:repeating-linear-gradient(to bottom,#000 0 2px,transparent 2px 4px)');
+    const even=sgClone(src,'-webkit-mask-image:repeating-linear-gradient(to bottom,transparent 0 2px,#000 2px 4px);mask-image:repeating-linear-gradient(to bottom,transparent 0 2px,#000 2px 4px)');
+    box.append(odd,even);
+    const d=sgSide();
+    sgFrames(odd,[{opacity:1,transform:`translateX(${d*6}px)`},{opacity:1,transform:`translateX(${-d*3}px)`},{opacity:.6,transform:`translateX(${d*2}px)`},hide,hide]);
+    sgFrames(even,[{opacity:1,transform:`translateX(${-d*4}px)`},hide,hide,hide,hide]);
+   }else if(kind==='roll'){
+    // the vertical hold slips: the frame rolls up, overshoots and catches
+    const clean=sgClone(src);box.appendChild(clean);
+    sgFrames(clean,[{opacity:1,transform:`translateY(${(-sgR(14,24)).toFixed(1)}%)`},hide,hide,hide,hide]);
+    knock=[{transform:'translateY(-12%)',b:1.3},{transform:'translateY(6%)',b:1.1},{transform:'translateY(-2%)',b:1},{transform:'none',b:1},{transform:'none',b:1}];
+   }else if(kind==='channels'){
+    // red and cyan come apart and snap back together over the palette
+    const red=sgClone(src,'filter:sepia(1) saturate(7) hue-rotate(-48deg);mix-blend-mode:screen');
+    const cyan=sgClone(src,'filter:sepia(1) saturate(7) hue-rotate(148deg);mix-blend-mode:screen');
+    box.append(red,cyan);
+    const k=sgR(10,16);
+    sgFrames(red,[{opacity:.7,transform:`translateX(${-k}px)`},{opacity:.5,transform:`translateX(${-k/2}px)`},{opacity:.3,transform:'translateX(-2px)'},hide,hide]);
+    sgFrames(cyan,[{opacity:.7,transform:`translateX(${k}px)`},{opacity:.5,transform:`translateX(${k/2}px)`},{opacity:.3,transform:'translateX(2px)'},hide,hide]);
+    knock=[{transform:'none',b:1.2},{transform:'none',b:1.05},{transform:'none',b:1},{transform:'none',b:1},{transform:'none',b:1}];
+   }else if(kind==='columns'){
+    // the clean photograph cut into upright strips that drop and lift out of step
+    for(let k=0;k<5;k++){
+     const left=sgR(0,86),ww=sgR(5,16),strip=sgClone(src,`clip-path:inset(0 ${Math.max(0,100-left-ww).toFixed(1)}% 0 ${left.toFixed(1)}%)`);
+     box.appendChild(strip);
+     const d=sgSide();
+     sgFrames(strip,[{opacity:1,transform:`translateY(${(d*sgR(6,16)).toFixed(0)}px)`},
+      k<3?{opacity:1,transform:`translateY(${(-d*sgR(3,8)).toFixed(0)}px)`}:hide,
+      k<1?{opacity:1,transform:`translateY(${(d*sgR(2,4)).toFixed(0)}px)`}:hide,hide,hide]);
+    }
+   }else if(kind==='tear'){
+    // one tear across the frame: the clean halves slide apart and the palette shows through the gap
+    const y=sgR(30,70),top=sgClone(src,`clip-path:inset(0 0 ${(100-y).toFixed(1)}% 0)`),bot=sgClone(src,`clip-path:inset(${(y+2).toFixed(1)}% 0 0 0)`);
+    box.append(top,bot);
+    const d=sgSide(),k=sgR(10,22);
+    sgFrames(top,[{opacity:1,transform:`translateX(${d*k}px)`},{opacity:1,transform:`translateX(${-d*k/3}px)`},hide,hide,hide]);
+    sgFrames(bot,[{opacity:1,transform:`translateX(${-d*k*.7}px)`},hide,hide,hide,hide]);
+   }else{
+    // torn bands, red a little left and cyan a little right
+    const red=sgClone(src,'filter:sepia(1) saturate(7) hue-rotate(-48deg);mix-blend-mode:screen');
+    const cyan=sgClone(src,'filter:sepia(1) saturate(7) hue-rotate(148deg);mix-blend-mode:screen');
+    box.append(red,cyan);
+    sgFrames(red,[{opacity:.55,transform:'translateX(-5px)'},{opacity:.3,transform:'translateX(-2px)'},hide,hide,hide]);
+    sgFrames(cyan,[{opacity:.55,transform:'translateX(5px)'},{opacity:.3,transform:'translateX(3px)'},hide,hide,hide]);
+    for(let k=0;k<5;k++){
+     const top=sgR(0,88),hh=sgR(4,16),strip=sgClone(src,`clip-path:inset(${top.toFixed(1)}% 0 ${Math.max(0,100-top-hh).toFixed(1)}% 0)`);
+     box.appendChild(strip);
+     const d=sgSide();
+     sgFrames(strip,[{opacity:1,transform:`translateX(${(d*sgR(6,18)).toFixed(0)}px)`},
+      k<3?{opacity:1,transform:`translateX(${(-d*sgR(3,9)).toFixed(0)}px)`}:hide,
+      k<1?{opacity:1,transform:`translateX(${(d*sgR(2,5)).toFixed(0)}px)`}:hide,hide,hide]);
+    }
+   }
+   // the palette itself gets knocked and settles (on the way out it is knocked harder until it gives)
+   let a=null;
+   if(layer){
+    const base=getComputedStyle(layer).filter,f=b=>`${base&&base!=='none'?base+' ':''}brightness(${b})`;
+    a=sgFrames(layer,knock.map(k=>({transform:k.transform,filter:f(k.b)})));
+    if(!out)a.onfinish=()=>a.cancel();
+   }
+   box.dataset.kind=kind;
+   box._sgKnock=a;
+   sgOut=false;
+   // gone when its last frame has played; on the way out the exit removes it at the cut
+   if(!out)Promise.all(sgRun).then(()=>box.remove());
+   sgRun=null;
+   return box;
+  }
+  function sgEndOut(tile){
+   tile?.querySelectorAll('.sg-glitch.is-out').forEach(box=>{
+    box._sgKnock?.cancel();
+    box.getAnimations({subtree:true}).forEach(a=>a.cancel());
+    box.remove();
+   });
+  }
   const HOVER_FILTER_MS=4000;
+  // SG: each photograph keeps its palette for its own while (2.4 to 5.6 s, still 4 s on average), so a sweep
+  // falls apart at random instead of going out in the order the mouse passed
+  const sgHold=()=>2400+Math.random()*3200;
   const photoFilterStates=new Map();
   let lastTouchHoverId=null;
   function clearHoverPhoto(){
@@ -1823,6 +2191,7 @@
    if(!fx||!source)return;
    tile._rosesAppliedFilter=filter;
    const special=filter===11||filter===15||filter===16;
+   sgTurnPalette(tile,special); // SG
    const token=(fx._textureToken||0)+1;
    fx._textureToken=token;
    if(!special){
@@ -1946,6 +2315,7 @@
    tile._rosesExitAnimation=null;
    animation.onfinish=null;
    animation.cancel();
+   sgEndOut(tile); // SG
   }
   function fadePhotoFilter(tile){
    if(!tile || !tile.classList.contains('is-hovered'))return;
@@ -1953,6 +2323,20 @@
    if(prefersLessMotion){tile.classList.remove('is-hovered');return;}
    const layer=tile.querySelector('.photo-filter-layer');
    if(!layer){tile.classList.remove('is-hovered');return;}
+   // SG: out the way it came in. The palette breaks back up into the photograph in the same hard frames,
+   // backwards and with a kind of its own, and cuts to the clean picture: no fade.
+   const out=sgGlitchIn(tile,true);
+   if(out){
+    const clock=out.animate([{opacity:1},{opacity:1}],{duration:SG_GLITCH[SG_GLITCH.length-1]});
+    tile._rosesExitAnimation=clock;
+    clock.onfinish=()=>{
+     if(tile._rosesExitAnimation!==clock)return;
+     tile._rosesExitAnimation=null;
+     tile.classList.remove('is-hovered');
+     sgEndOut(tile);
+    };
+    return;
+   }
    const animation=layer.animate([
     {opacity:1,offset:0},
     {opacity:.85,offset:.32},
@@ -1974,15 +2358,16 @@
    const previouslyFiltered=lastPhotoFilter.has(item.src);
    const filter=nextPhotoFilter(item.src);
    let burst=photoFilterStates.get(item.id);
+   const hold=sgHold(); // SG
    if(burst){
     cancelFilterPrelude(burst);
     clearTimeout(burst.timer);
-    burst.expiresAt=performance.now()+HOVER_FILTER_MS;
+    burst.expiresAt=performance.now()+hold;
     burst.expired=false;
     burst.hasExited=false;
     burst.filter=filter;
    }else{
-    burst={expiresAt:performance.now()+HOVER_FILTER_MS,expired:false,
+    burst={expiresAt:performance.now()+hold,expired:false,
      hasExited:false,timer:null,filter};
     photoFilterStates.set(item.id,burst);
    }
@@ -1992,23 +2377,14 @@
     burst.timer=null;
    }
    const prelude=TRANSITION_FILTERS[Math.floor(Math.random()*TRANSITION_FILTERS.length)];
-   burst.prelude=prelude;burst.preludeUntil=performance.now()+480;
-   tile.dataset.filter=String(prefersLessMotion ? filter : prelude);
+   tile.dataset.filter=String(filter); // SG: the palette at once; the prelude is now a short glitch over it
    if(previouslyFiltered){
     const rebuild=tile.querySelector('canvas.roses-miko-rebuild');
     if(rebuild){rebuild._rosesToken=null;rebuild.classList.remove('on');}
    }
    tile.classList.add('is-hovered');
-   if(prefersLessMotion){
-    applyPhotoFilter(tile,filter);
-   }else{
-    applyPhotoFilter(tile,prelude);
-    tile.querySelectorAll('.filter-refilter-glitch,.filter-activation-sheen').forEach(el=>el.getAnimations().forEach(a=>a.cancel()));
-    if(prelude===11)ensureMikoPixelRebuild(tile);
-    else if(prelude===15)triggerRefilterGlitch(tile,prelude);
-    else animatePhotoFilterSheen(tile,prelude);
-    burst.preludeTimer=setTimeout(()=>commitGradientFilter(tile,item,burst),480);
-   }
+   applyPhotoFilter(tile,filter);
+   if(!prefersLessMotion)sgGlitchIn(tile); // SG
    if(!auto)burst.timer=setTimeout(()=>{
     if(photoFilterStates.get(item.id)!==burst)return;
     burst.expired=true;
@@ -2019,7 +2395,7 @@
     }
     fadePhotoFilter(visible.get(item.id));
     if(burst.hasExited)photoFilterStates.delete(item.id);
-   },HOVER_FILTER_MS);
+   },hold);
   }
   function highlightTouchPhoto(x,y){
    if(canHover||!entered||essayOpen||creditsOpen||photoDetailOpen)return;
@@ -2182,12 +2558,44 @@
   }
   const ambientTuningGlitch=get('ambientTuningGlitch');
   const introTuningGlitch=get('introTuningGlitch');
+  // SG: inside the collage the tuning band is a broken white line at a random height, switched on and off
+  // for about a second and gone, on no clock you can learn (often seven to thirty seconds apart, sometimes
+  // a minute, sometimes twice in a row). The intro keeps Soyong's band.
+  function sgFlash(){
+   const host=ambientTuningGlitch.parentNode;if(!host)return;
+   const box=document.createElement('div');box.className='sg-flash';box.setAttribute('aria-hidden','true');
+   host.insertBefore(box,ambientTuningGlitch);
+   const W=innerWidth,y=sgRand(.08,.92)*innerHeight,sizes=[1,2,2,3,3,4,6,9,13],base=sizes[Math.floor(Math.random()*sizes.length)];
+   const bits=[];
+   for(let i=0,n=Math.round(sgRand(3,9));i<n;i++){
+    const w=(i===0&&Math.random()<.3?sgRand(.55,1):sgRand(.02,.38))*W,x=sgRand(-.08,1)*W-w*.25;
+    const e=document.createElement('i');
+    if(Math.random()<.1)e.className='c';else if(Math.random()<.025)e.className='r';
+    e.style.cssText=`left:${x.toFixed(0)}px;top:${(y+Math.round(sgRand(-7,7)*(Math.random()<.6?.3:1))).toFixed(0)}px;width:${w.toFixed(0)}px;height:${Math.max(1,Math.round(base*sgRand(.5,1.7)))}px`;
+    box.appendChild(e);bits.push(e);
+   }
+   const bloom=document.createElement('b');bloom.style.cssText=`top:${(y-30-base*4).toFixed(0)}px;height:${60+base*8}px`;box.appendChild(bloom);
+   let t=0;const steps=Math.round(sgRand(6,13));
+   for(let k=0;k<steps;k++){
+    const lastStep=k===steps-1;
+    setTimeout(()=>{
+     const jump=Math.random()<.25?sgRand(-12,12):0;
+     for(const e of bits){const on=!lastStep&&Math.random()<.6;e.style.opacity=on?sgRand(.28,.95).toFixed(2):'0';
+      e.style.transform=`translate3d(${sgRand(-34,34).toFixed(1)}px,${jump.toFixed(1)}px,0) scaleX(${sgRand(.55,1.3).toFixed(2)})`;}
+     bloom.style.opacity=!lastStep&&Math.random()<.4?sgRand(.05,.18).toFixed(2):'0';
+    },t);
+    t+=sgRand(34,140);
+   }
+   setTimeout(()=>box.remove(),t+40);
+  }
   function scheduleAmbientTuning(){
+   const wait=entered?Math.min(75000,7000-Math.log(1-Math.random())*20000):5000+Math.random()*7000;
    setTimeout(()=>{
     const active=entered ? ambientTuningGlitch : introTuningGlitch;
     const canTune=!document.hidden && !prefersLessMotion && (!entering || entered) &&
      (!entered || (!essayOpen && !photoDetailOpen && !creditsOpen));
-    if(canTune){
+    if(canTune&&entered){sgFlash();if(Math.random()<.22)setTimeout(sgFlash,sgRand(160,900));}
+    else if(canTune){
      const bandHeight=entered ? 18 : 12.5;
      active.style.setProperty('--tune-y',`${(Math.random()*(100-bandHeight)).toFixed(2)}%`);
      active.classList.remove('is-active');
@@ -2195,7 +2603,7 @@
      active.classList.add('is-active');
     }
     scheduleAmbientTuning();
-   },5000+Math.random()*7000);
+   },wait);
   }
   scheduleAmbientTuning();
   function tick(t) {
@@ -2212,7 +2620,7 @@
     : 1;
    edgeSpeedFactor=roseQuietZone ? 1 :
     edgeSpeedFactor+(desiredEdgeSpeed-edgeSpeedFactor)*(1-Math.exp(-frameMs/155));
-   if(entered && !motionPaused && t>=autoScrollResumeAt &&
+   if(entered && !document.documentElement.classList.contains('sg-sharing') && !motionPaused && t>=autoScrollResumeAt &&
      !photoDetailOpen &&
      !pressed?.drag && heldArrows.size===0 && !document.hidden){
     const speed=essayOpen ? ESSAY_AUTO_SCROLL_PX_PER_SECOND
@@ -2252,7 +2660,7 @@
   function move(delta){target+=delta;}
   let wheelSettleTimer=null;
   window.addEventListener('wheel',e=>{
-   if(!entered || photoDetailOpen || creditsOpen)return;
+   if(document.documentElement.classList.contains('sg-sharing') || !entered || photoDetailOpen || creditsOpen)return;
    if(e.ctrlKey || e.metaKey || e.altKey)return;
    if(e.target?.closest?.('.social-links,.music-button'))return;
    const scale=e.deltaMode===1 ? 16 : e.deltaMode===2 ? innerHeight : 1;
@@ -2405,6 +2813,7 @@
    if(pressed){pressed=null;viewport.classList.remove('dragging');target=camera;autoScrollResumeAt=0;}
   });
   document.addEventListener('keydown',e=>{
+   if(document.documentElement.classList.contains('sg-sharing'))return;
    const isEntryKey=(e.key==='Enter'||e.code==='Space'||e.key===' ');
    if(!entered){
     if(isEntryKey && !e.repeat && !e.altKey && !e.ctrlKey && !e.metaKey){
@@ -2451,6 +2860,7 @@
    if(!photoDetailOpen && !creditsOpen && !essayOpen)autoScrollResumeAt=0;
   },true);
   document.addEventListener('keydown',e=>{
+   if(document.documentElement.classList.contains('sg-sharing'))return;
    if(e.key==='Escape'){
     heldArrows.clear();
     if(creditsOpen){e.preventDefault();closeCredits();return;}
@@ -2479,7 +2889,7 @@
    soundtrack.play().catch(err=>console.info('Soundtrack repeat blocked:',err));
   });
   soundtrack.volume=MUSIC_VOLUME;
-  const ENTRY_WAIT_MS=2000, ENTRY_SWEEP_MS=440;
+  const ENTRY_WAIT_MS=1100, ENTRY_SWEEP_MS=440; // SG: 2000 to 1100, so the roots, the hiss and the strike are one gesture
   let entryHiss=null,entryArrivalAt=-Infinity;
   function startEntryHiss(){
    const Context=window.AudioContext || window.webkitAudioContext;
@@ -2498,11 +2908,12 @@
     const gain=ctx.createGain();
     source.connect(hp);hp.connect(peak);peak.connect(lp);lp.connect(gain);gain.connect(ctx.destination);
     const start=ctx.currentTime;
+    // SG: as in v2, the hiss crackles for as long as the roots are withdrawing, swells into the strike and cuts.
     gain.gain.setValueAtTime(0,start);
-    gain.gain.linearRampToValueAtTime(.18,start+.025);
-    gain.gain.linearRampToValueAtTime(.10,start+.16);
-    gain.gain.setValueAtTime(.10,start+Math.max(.16,duration-.55));
-    gain.gain.linearRampToValueAtTime(.135,start+duration-.25);
+    gain.gain.linearRampToValueAtTime(.16,start+.03);
+    for(let at=start+.07;at<start+duration-.32;at+=.04+Math.random()*.035)gain.gain.setValueAtTime(.055+Math.random()*.085,at);
+    gain.gain.setValueAtTime(.1,start+duration-.3);
+    gain.gain.linearRampToValueAtTime(.17,start+duration-.07);
     gain.gain.linearRampToValueAtTime(0,start+duration);
     entryHiss={ctx,source,gain};
     source.onended=()=>{if(entryHiss?.source===source)entryHiss=null;if(ctx.state!=='closed')ctx.close().catch(()=>{});};
@@ -2527,6 +2938,12 @@
    prepareAudioGain();
    soundtrack.volume=audioGain ? 1 : 0;
    startEntryHiss();
+   // SG: the roots start withdrawing with the hiss and finish as the strike lands, instead of holding still for two seconds
+   let sgReleasing=false;
+   if(!prefersLessMotion)try{
+    rhizoma?.stop?.();
+    if(typeof rhizoma?.release==='function'){sgReleasing=true;Promise.resolve(rhizoma.release({seconds:(ENTRY_WAIT_MS+ENTRY_SWEEP_MS*.6)/1000})).catch(err=>console.warn('ROSES intro release:',err));}
+   }catch(err){console.warn('ROSES intro release:',err);}
    introTuningGlitch.classList.remove('is-active');
    if(!prefersLessMotion)introShell.classList.add('is-hissing');
    soundtrack.play().catch(err=>{
@@ -2568,7 +2985,7 @@
     introTuningGlitch.addEventListener('animationend',onStrikeEnd);
     introTuningGlitch.classList.add('is-entry-strike');
     strikeFallback=setTimeout(finishEntry,ENTRY_SWEEP_MS+60);
-    try{
+    if(!sgReleasing)try{
      rhizoma?.stop?.();
      if(typeof rhizoma?.release==='function')
       Promise.resolve(rhizoma.release({seconds:ENTRY_SWEEP_MS/1000})).catch(err=>console.warn('ROSES intro release:',err));
@@ -2593,53 +3010,6 @@
   });
   layout();
  })();
-</script>
-  <script id="roses-v2-fragments-original">
- document.addEventListener('DOMContentLoaded', () => {
-/* Caption implementation adapted from Sativus Gourd (miko). */
-(() => {
- 'use strict';
- const DATA = window.ROSES_FRAGMENTS || {};
- const overlay = document.getElementById('photoDetailOverlay');
- const img = document.getElementById('photoDetailImage');
- if (!overlay || !img) return;
- document.documentElement.classList.add('sg-frag-phosphor');
- if (document.fonts && document.fonts.load) {
-  document.fonts.load('400 16px "Gothic A1"', '서울 한국어 에세이 원문 준비 중입니다.').catch(() => {});
-  document.fonts.load('400 16px "Gothic A1"', 'ROSES Essay Leave a response').catch(() => {});
- }
- const cap = document.createElement('p');
- cap.className = 'sg-frag'; cap.id = 'sgFrag'; cap.lang = 'ko'; cap.hidden = true;
- const line = cap.appendChild(document.createElement('span'));
- overlay.appendChild(cap);
- const fileOf = (src) => { try { return decodeURIComponent(new URL(src, location.href).pathname.split('/').pop()); } catch { return ''; } };
- let open = false;
- function measure() {
-  const cs = getComputedStyle(cap);
-  overlay.style.setProperty('--frag-h', `${Math.ceil(cap.offsetHeight + parseFloat(cs.marginTop))}px`);
- }
- function show() {
-  const text = DATA[fileOf(img.getAttribute('src') || img.currentSrc || '')];
-  if (!text) {
-   cap.hidden = true; line.textContent = '';
-   overlay.classList.remove('has-frag'); overlay.removeAttribute('aria-describedby'); return;
-  }
-  line.textContent = text;
-  cap.hidden = false;
-  overlay.classList.add('has-frag');
-  overlay.setAttribute('aria-describedby', 'sgFrag');
-  measure();
-  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (open && !cap.hidden) measure(); });
- }
- new MutationObserver(() => {
-  const now = overlay.classList.contains('is-open');
-  if (now && !open) { open = true; show(); }
-  else if (!now && open) { open = false; }
- }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
- new MutationObserver(() => { if (overlay.hidden) { overlay.classList.remove('has-frag'); cap.hidden = true; } })
-  .observe(overlay, { attributes: true, attributeFilter: ['hidden'] });
-})();
- }, {once:true});
 </script>
   <script id="roses-guestbook-appscript">
  (() => {
@@ -2670,8 +3040,8 @@
   let busy=false,seq=0,pendingRead=null,readGeneration=0;
   const section=el('guestbookSection');
   const copy={
-   ko:{question:'서울이 사람이라면 어떤 사람일 것 같으신가요?',name:'이름을 입력해주세요',nameLabel:'이름',message:'자유롭게 답변을 작성해 주세요.',messageLabel:'답변',submit:'답변 남기기',section:'ROSES 방명록',list:'최근 답변',honeypot:'이 항목은 비워 주세요.',empty:'아직 등록된 답변이 없습니다. 첫 답변을 남겨 주세요.',anonymous:'익명',readError:'답변을 불러오지 못했습니다. ',retry:'다시 시도',loading:'답변을 불러오는 중입니다.',required:'이름과 답변을 입력해 주세요.',sending:'답변을 등록하는 중입니다.',success:'답변이 등록되었습니다. 감사합니다!',unconfirmed:'답변을 전송했지만 등록 여부를 확인하지 못했습니다. 다시 등록하기 전에 확인해 주세요.',sendError:'답변 등록을 확인하지 못했습니다. 연결 상태를 확인해 주세요.'},
-   en:{question:'If Seoul were a person, what kind of person do you think it would be?',name:'Enter your name',nameLabel:'Name',message:'Feel free to share your thoughts.',messageLabel:'Response',submit:'Leave a response',section:'ROSES guestbook',list:'Recent responses',honeypot:'Please leave this field blank.',empty:'No responses yet. Be the first to leave one.',anonymous:'Anonymous',readError:'Could not load responses. ',retry:'Try again',loading:'Loading responses…',required:'Please enter your name and response.',sending:'Submitting your response…',success:'Your response has been posted. Thank you!',unconfirmed:'Your response was sent, but we could not confirm it was posted. Please check before submitting again.',sendError:'Could not confirm your response. Please check your connection.'}
+   ko:{question:'서울이 사람이라면 어떤 사람일 것 같으신가요?',name:'이름을 입력해주세요',nameLabel:'이름',message:'자유롭게 답변을 작성해 주세요.',messageLabel:'답변',submit:'답변 남기기',section:'ROSES 방명록',list:'최근 답변',honeypot:'이 항목은 비워 주세요.',empty:'아직 등록된 답변이 없습니다. 첫 답변을 남겨 주세요.',anonymous:'익명',readError:'답변을 불러오지 못했습니다. ',retry:'다시 시도',loading:'답변을 불러오는 중입니다.',required:'답변을 입력해 주세요.',sending:'답변을 등록하는 중입니다.',success:'답변이 등록되었습니다. 감사합니다!',unconfirmed:'답변을 전송했지만 등록 여부를 확인하지 못했습니다. 다시 등록하기 전에 확인해 주세요.',sendError:'답변 등록을 확인하지 못했습니다. 연결 상태를 확인해 주세요.'},
+   en:{question:'If Seoul were a person, what kind of person do you think it would be?',name:'Enter your name',nameLabel:'Name',message:'Feel free to share your thoughts.',messageLabel:'Response',submit:'Leave a response',section:'ROSES guestbook',list:'Recent responses',honeypot:'Please leave this field blank.',empty:'No responses yet. Be the first to leave one.',anonymous:'Anonymous',readError:'Could not load responses. ',retry:'Try again',loading:'Loading responses…',required:'Please write a response.',sending:'Submitting your response…',success:'Your response has been posted. Thank you!',unconfirmed:'Your response was sent, but we could not confirm it was posted. Please check before submitting again.',sendError:'Could not confirm your response. Please check your connection.'}
   };
   let lang='ko',statusKey='',renderedEntries=null;
   const t=key=>copy[lang][key]||'';
@@ -2721,12 +3091,11 @@
    }
    for(const item of entries){
     const article=document.createElement('article');article.className='guestbook-entry';
-    const meta=document.createElement('div');meta.className='guestbook-meta';
-    const name=document.createElement('span');name.textContent=String(item.name||t('anonymous')).slice(0,40);
-    const date=document.createElement('time');
+    // SG: no names, only the answer and when it was left
+    const date=document.createElement('time');date.className='guestbook-when';
     date.textContent=formatDate(item.timestamp);
     const message=document.createElement('p');message.textContent=String(item.message||'').slice(0,800);
-    meta.append(name,date);article.append(meta,message);list.append(article);
+    article.append(message,date);list.append(article);
    }
   }
   const cacheKey="roses-guestbook-entries-v1";
@@ -2828,6 +3197,119 @@
    finally{busy=false;submit.disabled=false;}
   });
  })();
+</script>
+<script id="sg-pulse">
+/* ROSES soundtrack map for the cyber layer: loudness ("energy") and transients ("hit")
+   at 10 values per second, base36 0..35, plus the beat grid. Generated from assets/audio/roses.mp3. */
+window.ROSES_PULSE={"hz":10,"duration":205.85,"beat":{"period":0.5,"phase":0.03},"energy":"122233334443333222221111222334456789abcdfgijkmnoppqqrrrrrrrrrrqqppoonmmllkkkkkllmmnoooppooonnmmmllmmmmmnnnnnmmmllkkkkkkllmnoopqqrrrrrrrqqqqpppoonnmmllkkjjjjjjkkllmnnnnnnnmlkjjihgggfffffffggggggggggggghhhhiiijjjjjkkkkjjjjjiiihhhggfeedccbaa999999aaabbccdddddddddddddddddddddddddddddddddeefgghhhhiiiihhhhhhhhhhhhhhhhhgggggffffffeeeeedddccbbaaaa999aaabbccddeeefffggggghhhggggffeeedddccccccddddddccccccccccccccdddeeeefffffgggggghhhhhggggghhhhhhhhhhiiiihhhggffeedddddddddeeeeeeeeeeedddddcccccccddeeffghijklmnpqrsstuuvvwwwwwwwwwwwwwwwvvvvvvuuuuuttttttttttssssssrrrrrrrrrrrrssssssssssssssssssssssrrrqpponnmllllkllllmmmnnnnnnmmmlllllllllllllllllkkkkkkkkkkkkkkkkjjjiiihhhhhhhhhhhiijjkkllmmnnnnnnnnnmlkkjihgffeddccbbbbbaaaa9998887777777777777777777778899abccdeghijjklmmnnnnnnnmmllkkjiihgfeddcbaa9888777777777788899aaabbbcccccbbbbbbcccddeffghiijjkkllllllllllllkkjjihhgffeeddddccccccccccccccdddddeeeeeffffeeeeeeeeeeeffgghijjkllmmnnnnnooooooopppppppppoonmmlkkjiihhggfffeeeedddddddddcccccccbbbccccdddeefffggghhhiiijjjkkklllmmmmmmmlllllllkkkkkjjjjiiijjjjkklmnnopppqqppponnmmllkkkjjjjjjjjjjiiiiihhhggffeeeddcccbbbbbbbbbbccccdddeeefffgghhhiijjjkkkkkkkkkkkkkkkkkkjjjjjjjiiiiiiiiiiiihhggffeeddcccbbaa9876654322111000000000000000000000000000000111111222334456678899aabbbcccddeefffggffeedcba876543221110000001111001111122334566789abcdefghiijkllmnnooooooonnnmmmlllkkkkkkjjjjjjjjjiijjjjjjjjjjiihhggggggggghhhiijjjjjjjjjjkkkllmmnnnnoonnnnmmmlllkkkkjjjjjiiiiiiiiiiiiijjjjjjjiiihhggffeeeddddddddeeeffghhijkklmnnooppppppppppoooonnnnmmllkkjjiihhhhhhhhhiiiiiiiiihhhhhhhiiijjjjjjjjjjjiiiijjkklmnopqrrsssssssssrrrrrrrrrrrqqqqppponnmmllkjjiihhggfeeddccccccccccddeeffgghhhhhhhhggffeeddccccccccdddeeffffffffeeeddddcccbbbbaaaaa99999999999999aaabcdefghjkmnoqrsttuvvvvwwwwwwwwwwwwwvvvvvvvuuuuuuuuuuuuuuuuvvvuuuutttssssssrrrrrrqqppoonmmlllllmnnopqrstuuvvwwwwwwwwwwwwwwwwwvvvuuuuuuuuuuuuuvvvvvvvvvuuuutttssssrrrrqqqqqqqqqrrrsssttuuuuuuuuuuuutttttttsssssssstttttttttuuuuuttttttsssssrrrrrrqqqqqqqqqqqqqrrrsttuuvvwwxxxyyyyyyyyxxxxxxxxxxxxxxxxwwwwwvvvuuutttsssssstttuuvwwxyyzzzzzyxwvtsqnljheca875432110","hit":"00000z0000z0000t00001000080010z0010z0020d400qn0030s9330n10000d10o20200z0010o003do0092k00g7d0000s0000m70e70a800x0008m000c9i0a0mb060t0170k00200a90960040y0300x000uf01f0o0000w0000z000031040210a0z0030i20c001410u005bp0061l1007130d4b0035n0020t000180000z0000x000db100720102800i6h0010t00z000120y0027q0000m0600400m43a000w0010q000090000y0000s0010x00031400136024w0030z00t002p70y00e0v0000y1001541d384000f0030y0001422e0u0000l0097q00416950129200y0010u00h0i0h40le055q0000u0046083b50e030w0000q3004140f0n1000z00550dh00192030i30p05000y00q000320b6070e5000j300030000m0300m1010w000030000n4000t0000l200040000a4100t0000q006224000qc020z0030p40003107063300n1000m008d00341h5050v3000t4002060710750c0w001k90je0d30966901100d004000130302900202000000000000065000100004000000000242006b00382047e80030h20430c01500000400024000000000800000002090031092000010022105320e0h400p60r4033707d660aa0709900007020c3020z0022e90200d060mh000z1000lc0002607503740j7ia050b2k400d80u0450f841380d687000750043f2702d004150200z000ec0526g030090e1081090z003fe0u4074101w0t30t03a8m0f00700n90f90u00800y0640d10b0cb0ng005j57000740hg20x104p0530q01m060020y0800y0400z00214071060030t0110o1080ba1a0o5000s0000y00d09abd800020v00a0o30s012la5008006200k306f00003100100000000000000002040000000000000000006000000001072306010d30500630e60c900a570401000000000200000000091000000000000000a010g80z0305w0j603609mf0300v0110l0100642349200u00240t000cp0007q00ls50000t0000900a100k00q0000z00n241090q0800x0230q010053305c0340r2000q000r01440u0000y0000z01008042080040q0040t00t057040p10b0e7200s010019304d003790000z000x30005r0060q1000z0010920e7309b0x0002m20j0sb060n00a0b2043ee000070if00280n0310i021050041l0200z0000u000033000h3009060401e100506201d02000021640422724211050304210203001110303000010101000000001010010100q0900f0db0e00l0h8070d8090h00k0140f0h0570i0380q00d0k00d0j30a0d0380f36f0b3003i0810f00v0o0100p6040l15g0e00n7c01c0i0091c30i0c00i0o00e0j80e0e00c26c040n40h04c0b6k0222g04e0j0i04ia004ec080r00k809030hk000ke067a20o3ne0c0lg0b5b10n0m90e0o70f0g500no003ct00t7l8000ng0a0l70j8i10q0mf0g0h50b6k33a0l03g1ke0i0m1090s004qk0m32d060ac0j3ag0i29h00dl00r00200000000000"};
+
+</script>
+<script id="sg-caption">
+/* ROSES fragments: puts the Korean interview line for the open photograph under it.
+   Reads window.ROSES_FRAGMENTS (assets/fragments.js), keyed by file name. Only observes Soyong's
+   overlay, like the cyber layer: no edits to her code. Variant: ?fx=frag:phosphor|teletext|off,
+   also switchable live from the ?lab panel. The caption is content, so it runs with ?cyber=off too. */
+(() => {
+  'use strict';
+  const DATA = window.ROSES_FRAGMENTS || {};
+  const overlay = document.getElementById('photoDetailOverlay');
+  const img = document.getElementById('photoDetailImage');
+  if (!overlay || !img) return;
+
+  const html = document.documentElement;
+  const MODES = /(?:^|\s)sg-frag-(phosphor|teletext|off)(?=\s|$)/;
+  // The cyber layer sets the class from ?fx or the lab; without it (?cyber=off) read ?fx here.
+  if (!MODES.test(html.className)) {
+    const fx = new URLSearchParams(location.search).get('fx') || '';
+    const pick = (fx.match(/(?:^|,)frag:(phosphor|teletext|off)/) || [])[1] || 'phosphor';
+    html.classList.add(`sg-frag-${pick}`);
+  }
+  const mode = () => (html.className.match(MODES) || [])[1] || 'phosphor';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Fetch the pixel face early so the first caption is measured in it, not in the fallback.
+  if (document.fonts && document.fonts.load) document.fonts.load('12px "Galmuri11 Roses"', '서울').catch(() => {});
+
+  const cap = document.createElement('p');
+  cap.className = 'sg-frag'; cap.id = 'sgFrag'; cap.lang = 'ko'; cap.hidden = true;
+  const line = cap.appendChild(document.createElement('span'));
+  overlay.appendChild(cap);
+
+  // The src attribute is set before is-open, so it always names the photo being opened.
+  const fileOf = (src) => { try { return decodeURIComponent(new URL(src, location.href).pathname.split('/').pop()); } catch { return ''; } };
+  // The caption waits for the photo to finish arriving: projector ~0.5 s, joi ~0.8 s, fade ~0.25 s.
+  const delay = () => {
+    if (reduced.matches) return 0;
+    if (overlay.dataset.arrival === 'joi' || html.classList.contains('sg-detail-joi')) return 820;
+    if (overlay.dataset.arrival === 'pixel') return 320;
+    if (overlay.dataset.arrival === 'projector' || html.classList.contains('sg-detail-projector') || html.classList.contains('sg-detail-voxel')) return 520;
+    return 240;
+  };
+
+  let onTimer = 0, blipTimer = 0, open = false;
+  function measure() {
+    const cs = getComputedStyle(cap);
+    overlay.style.setProperty('--frag-h', `${Math.ceil(cap.offsetHeight + parseFloat(cs.marginTop))}px`);
+  }
+  function show(wait = delay()) {
+    const text = DATA[fileOf(img.getAttribute('src') || img.currentSrc || '')];
+    clearTimeout(onTimer); clearTimeout(blipTimer); cap.classList.remove('is-on', 'sg-blip');
+    if (!text || mode() === 'off') {
+      cap.hidden = true; line.textContent = '';
+      overlay.classList.remove('has-frag'); overlay.removeAttribute('aria-describedby'); return;
+    }
+    line.textContent = text;
+    cap.hidden = false;
+    overlay.classList.add('has-frag');
+    overlay.setAttribute('aria-describedby', 'sgFrag');
+    // One layout read per open: the photo shrinks by exactly the caption's height.
+    measure();
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (open && !cap.hidden) measure(); });
+    onTimer = setTimeout(() => { if (open) { cap.classList.add('is-on'); scheduleBlip(); } }, wait);
+  }
+  function hide() {
+    clearTimeout(onTimer); clearTimeout(blipTimer);
+    cap.classList.remove('is-on', 'sg-blip');
+  }
+
+  // Optional: on loud passages, a one-frame slip on the off-beat (half beat plus 20 to 60 ms),
+  // the same artefact timing as the rest of the cyber layer.
+  const song = document.getElementById('soundtrack');
+  const P = window.ROSES_PULSE;
+  function loudness(t) {
+    if (!P || !P.energy) return 0;
+    const c = P.energy[Math.min(P.energy.length - 1, Math.max(0, Math.floor(t * P.hz)))];
+    return parseInt(c, 36) / 35;
+  }
+  function scheduleBlip() {
+    clearTimeout(blipTimer);
+    if (!open || reduced.matches || mode() !== 'phosphor' || !P || !song) return;
+    blipTimer = setTimeout(() => {
+      if (!open) return;
+      const t = song.currentTime, { period, phase } = P.beat;
+      const toHalf = ((phase + period / 2 - t) % period + period) % period;
+      blipTimer = setTimeout(() => {
+        if (open && !song.paused && loudness(song.currentTime) > 0.55) {
+          cap.classList.add('sg-blip');
+          requestAnimationFrame(() => requestAnimationFrame(() => cap.classList.remove('sg-blip')));
+        }
+        scheduleBlip();
+      }, toHalf * 1000 + 20 + Math.random() * 40);
+    }, 2200 + Math.random() * 2600);
+  }
+
+  new MutationObserver(() => {
+    const now = overlay.classList.contains('is-open');
+    if (now && !open) { open = true; show(); }
+    else if (!now && open) { open = false; hide(); }
+  }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+  // Keep the photo's room for the caption until the overlay is fully hidden, so closing doesn't jump.
+  new MutationObserver(() => { if (overlay.hidden) { overlay.classList.remove('has-frag'); cap.hidden = true; } })
+    .observe(overlay, { attributes: true, attributeFilter: ['hidden'] });
+  // A variant switched in the lab while a photo is open applies at once.
+  document.addEventListener('sg:variant', e => { if (e.detail && e.detail.key === 'frag' && open) show(0); });
+})();
+
 </script>
 </body>
 </html>
