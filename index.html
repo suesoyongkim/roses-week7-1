@@ -536,21 +536,7 @@ html.sg-frag-off .sg-frag { display:none }
     .photo-detail-frame { transition-duration:.14s,.16s; }
     .credits-overlay { transition-duration:.20s,.20s; }
   }
-  .roses-share-preview { position:absolute; inset:0; z-index:25; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding: max(18px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom)); background:#080808; color:#fff; font:12px/1.5 Arial,"Gothic A1",sans-serif; touch-action:manipulation; }
-  .roses-share-preview[hidden] { display:none!important; }
-  .roses-share-preview img { display:block; width:auto; height:auto; max-width:min(88vw,480px); max-height:62vh; max-height:62dvh; object-fit:contain; min-height:0; border:1px solid #252525; }
-  .roses-share-preview .share-actions { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
-  .roses-share-preview button { min-height:44px; padding:10px 19px; border:1px solid #bcbcbc; background:#111; color:#fff; font:12px Arial,sans-serif; letter-spacing:.07em; touch-action:manipulation; }
-  .roses-share-preview button:active { background:#333; }
-  .roses-share-preview .share-close { position:absolute; top:calc(env(safe-area-inset-top,0px) + 8px); right:calc(env(safe-area-inset-right,0px) + 8px); width:44px; height:44px; border:0; background:transparent; padding:0; font:25px Arial,sans-serif; }
-  .roses-share-preview .share-message { margin:0; color:#aaa; text-align:center; min-height:18px; }
-
-  .photo-capture-button { position:absolute; z-index:5; right:calc(env(safe-area-inset-right,0px) + 16px); top:calc(env(safe-area-inset-top,0px) + 16px); width:44px; height:44px; display:grid; place-items:center; padding:0; border:0; background:none; color:#fff; opacity:.78; cursor:pointer!important; touch-action:manipulation; }
-  .photo-capture-button svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; stroke-linecap:round; pointer-events:none; }
-  .photo-capture-button:hover,.photo-capture-button:focus-visible { opacity:1; }
-  .photo-capture-button:disabled { opacity:.35; }
-  .photo-capture-status { position:absolute; z-index:5; right:calc(env(safe-area-inset-right,0px) + 18px); top:calc(env(safe-area-inset-top,0px) + 62px); color:#fff; font:11px/1.4 "Gothic A1",sans-serif; pointer-events:none; }
-  @media(max-width:760px) { .photo-capture-button { right:calc(env(safe-area-inset-right,0px) + 12px); top:calc(env(safe-area-inset-top,0px) + 12px); } .mobile-photo-close svg { width:24px; height:24px; } }
+  @media(max-width:760px) { .mobile-photo-close svg { width:24px; height:24px; } }
 </style>
 
 <style id="essay-square-scrollbar">
@@ -565,6 +551,249 @@ html.sg-frag-off .sg-frag { display:none }
     .essay-grid { width:calc(100% - 52px); margin-left:16px; margin-right:auto; }
     .essay-square-scrollbar { width:16px; right:calc(env(safe-area-inset-right,0px) + 6px); top:calc(env(safe-area-inset-top,0px) + 66px); bottom:calc(env(safe-area-inset-bottom,0px) + 48px); }
   }
+</style>
+<style id="sg-share-css">
+/* ROSES share (v3): a viewfinder that keeps a photograph, a three frame buffer beside the sound, and the
+   cards up close. No words on screen: the brackets lock when a photograph is kept, the buffer fills, and at
+   three it locks too. Needs only this file, roses-share.js and fonts/galmuri11-roses.woff2. */
+
+/* the face the cards print the line and the address in (Galmuri11 subset, the same file as the captions) */
+@font-face { font-family:"Galmuri11 Roses"; src:url("assets/sg/fonts/galmuri11-roses.woff2?v=3.1") format("woff2"), url("assets/cyber/fonts/galmuri11-roses.woff2") format("woff2");
+  font-display:swap; }
+
+/* ROSES keep: viewfinder reticle on the photo + 3-cell buffer by the sound. Class hooks unchanged. */
+:root { --sg-split:drop-shadow(-1px 0 rgba(233,57,62,.6)) drop-shadow(1px 0 rgba(147,215,243,.6));
+  --sg-split2:drop-shadow(-2px 0 rgba(233,57,62,.8)) drop-shadow(2px 0 rgba(147,215,243,.8));
+  --sg-redge:drop-shadow(-1.5px 0 rgba(233,57,62,.85)) }
+.sg-keep svg, .sg-bouquet svg { display:block; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.6;
+  stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
+.sg-keep rect, .sg-bouquet rect { fill:currentColor; stroke:none; transform-box:fill-box; transform-origin:center }
+
+/* keep */
+.sg-keep { position:absolute; left:0; top:0; z-index:4; display:grid; place-items:center; width:38px; height:36px;
+  margin:0; padding:0; border:0; background:none; color:#fff; opacity:0; cursor:pointer;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation; transition:opacity .18s steps(3) }
+.sg-keep svg { width:22px; height:22px }
+.sg-keep.is-on { opacity:.56 }
+.sg-keep.is-on:hover, .sg-keep.is-on:focus-visible, .sg-keep.is-on[aria-pressed="true"] { opacity:.92 }
+.sg-keep :is(.k-lock,.k-cell), .sg-keep[aria-pressed="true"] :is(.k-open,.k-cross) { opacity:0 }
+.sg-keep[aria-pressed="true"] :is(.k-lock,.k-cell) { opacity:1 }
+
+/* keep: lock (60 ms frames: open, lock torn wide, blank, lock + cell, settle) */
+.sg-keep.sg-got svg    { animation:sg-got-s .42s steps(1) both }
+.sg-keep.sg-got :is(.k-open,.k-cross) { animation:sg-got-o .42s steps(1) both }
+.sg-keep.sg-got .k-lock { animation:sg-got-l .42s steps(1) both }
+.sg-keep.sg-got .k-cell { animation:sg-got-c .42s steps(1) both }
+@keyframes sg-got-s { 0% { filter:none } 14% { filter:var(--sg-split2) } 43% { filter:var(--sg-split) } 71%,100% { filter:none } }
+@keyframes sg-got-o { 0% { opacity:1 } 14%,100% { opacity:0 } }
+@keyframes sg-got-l { 0% { opacity:0 } 14% { opacity:1 } 29% { opacity:0 } 43%,100% { opacity:1 } }
+@keyframes sg-got-c { 0%,29% { opacity:0 } 43%,100% { opacity:1 } }
+
+/* keep: refused at 4 = focus hunt, brackets can't lock */
+.sg-keep.sg-no svg     { animation:sg-no-s .42s steps(1) both }
+.sg-keep.sg-no .k-open { animation:sg-no-o .42s steps(1) both }
+.sg-keep.sg-no .k-lock { animation:sg-no-l .42s steps(1) both }
+@keyframes sg-no-s { 0%,29%,57%,86%,100% { transform:none; filter:none }
+  14%,71% { transform:translateX(1px); filter:var(--sg-redge) } }
+@keyframes sg-no-o { 0%,29%,57%,86%,100% { opacity:1 } 14%,43%,71% { opacity:0 } }
+@keyframes sg-no-l { 0%,29%,57%,86%,100% { opacity:0 } 14%,43%,71% { opacity:1 } }
+
+/* buffer */
+.sg-bouquet { position:fixed; z-index:6050; display:grid; place-items:center; width:40px; height:36px; margin:0; padding:0;
+  left:calc(clamp(18px,3vw,40px) + 46px + env(safe-area-inset-left,0px));
+  bottom:calc(clamp(18px,3vw,40px) - 12px + env(safe-area-inset-bottom,0px));
+  border:0; background:none; color:#fff; opacity:0; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation; transition:opacity .2s steps(3) }
+.sg-bouquet svg { width:30.4px; height:23px }
+.sg-bouquet.is-on { opacity:.72 }
+.sg-bouquet.is-on[data-n="0"] { opacity:.72 }
+.sg-bouquet[data-n="0"] rect { opacity:.4 }
+.sg-bouquet.sg-empty-hint::after { content:"Keep a photograph first"; position:absolute; bottom:100%; left:0; white-space:nowrap; color:#fff; background:#111; padding:5px 8px; font:11px/1.4 Arial,sans-serif; pointer-events:none; }
+
+.sg-bouquet.is-on[data-n="3"] { opacity:.92 }
+.sg-bouquet.is-on:hover, .sg-bouquet.is-on:focus-visible { opacity:1 }
+.sg-bouquet rect { opacity:.26 }
+.sg-bouquet[data-n="1"] .c1, .sg-bouquet[data-n="2"] :is(.c1,.c2), .sg-bouquet[data-n="3"] rect { opacity:1 }
+.sg-bouquet .b-lock, .sg-bouquet[data-n="3"] .b-open { opacity:0 }
+.sg-bouquet[data-n="3"] .b-lock { opacity:1 }
+.sg-bouquet[data-n="3"] svg { filter:var(--sg-split) }
+
+/* buffer: the newest cell powers on like a tube (line, overshoot, drop, on) */
+.sg-bouquet.sg-blip[data-n="1"] .c1, .sg-bouquet.sg-blip[data-n="2"] .c2 { animation:sg-cell .3s steps(1) both }
+.sg-bouquet.sg-blip svg { animation:sg-tick .3s steps(1) both }
+@keyframes sg-cell { 0% { opacity:1; transform:scale(1.7,.18) } 20% { opacity:1; transform:scale(1.15,1.3) }
+  40% { opacity:.26; transform:none } 60%,100% { opacity:1; transform:none } }
+@keyframes sg-tick { 0% { filter:var(--sg-split2) } 40%,100% { filter:none } }
+
+/* buffer: refused (a fifth) */
+.sg-bouquet.sg-full svg { animation:sg-full .36s steps(1) both }
+@keyframes sg-full { 0% { transform:translateX(2px); filter:drop-shadow(-2px 0 rgba(233,57,62,.85)) }
+  25% { transform:translateX(-2px) } 50% { transform:translateX(1px); filter:var(--sg-redge) }
+  75%,100% { transform:none; filter:var(--sg-split) } }
+
+/* buffer: full, one-off 1 s: the last cell powers on, write sweep L to R, roll, blank, brackets lock */
+.sg-bouquet.sg-max svg { animation:sg-max 1s steps(1) both }
+.sg-bouquet.sg-max .b-open { animation:sg-max-o 1s steps(1) both }
+.sg-bouquet.sg-max .b-lock { animation:sg-max-l 1s steps(1) both }
+.sg-bouquet.sg-max .c1 { animation:sg-sweep .4s steps(1) .3s }
+.sg-bouquet.sg-max .c2 { animation:sg-sweep .4s steps(1) .38s }
+.sg-bouquet.sg-max .c3 { animation:sg-cell .3s steps(1) both, sg-sweep .4s steps(1) .46s }
+@keyframes sg-sweep { 0% { opacity:.26 } 17.5%,100% { opacity:1 } }
+@keyframes sg-max { 0%,59% { filter:none; transform:none } 60% { filter:var(--sg-split2); transform:translateY(-2px) }
+  66% { filter:var(--sg-split2); transform:translateY(1px) } 72% { filter:none; transform:none; opacity:.15 }
+  78% { opacity:1; filter:var(--sg-split2) } 90%,100% { filter:var(--sg-split); transform:none; opacity:1 } }
+@keyframes sg-max-o { 0%,71% { opacity:1 } 72%,100% { opacity:0 } }
+@keyframes sg-max-l { 0%,77% { opacity:0 } 78%,100% { opacity:1 } }
+
+/* buffer: full, idle. Three coprime loops, one frame each: never reads as a beat. */
+.sg-bouquet[data-n="3"]:not(.sg-max,.sg-full) svg { animation:sg-idle-s 7.3s steps(1) var(--sg-d,0s) infinite }
+.sg-bouquet[data-n="3"]:not(.sg-max,.sg-full) .c2 { animation:sg-idle-c 11.9s steps(1) var(--sg-d,0s) infinite }
+.sg-bouquet[data-n="3"]:not(.sg-max,.sg-full) .b-lock { animation:sg-idle-b 17.3s steps(1) var(--sg-d,0s) infinite }
+@keyframes sg-idle-s { 0%,83% { filter:var(--sg-split); transform:none } 83.9% { filter:var(--sg-split2); transform:translateX(1px) }
+  84.8%,100% { filter:var(--sg-split); transform:none } }
+@keyframes sg-idle-c { 0%,61% { opacity:1 } 61.5% { opacity:.26 } 62%,100% { opacity:1 } }
+@keyframes sg-idle-b { 0%,22% { opacity:1 } 22.4% { opacity:0 } 22.8%,100% { opacity:1 } }
+
+/* the cell that travels from the photo to the strip */
+.sg-fly { position:fixed; z-index:8100; width:6px; height:4.5px; margin:0; pointer-events:none; background:#fff;
+  box-shadow:-1px 0 rgba(233,57,62,.6),1px 0 rgba(147,215,243,.6); will-change:transform }
+
+@media (max-width:760px) {
+  .sg-keep { width:44px; height:44px }
+  .sg-keep svg { width:24px; height:24px }
+  .sg-bouquet { width:44px; height:48px; left:calc(env(safe-area-inset-left,0px) + 58px);
+    bottom:calc(env(safe-area-inset-bottom,0px) + 12px) }
+  .sg-bouquet svg { width:32px; height:24px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sg-keep, .sg-keep *, .sg-bouquet, .sg-bouquet * { animation:none!important; transition:none!important }
+  .sg-fly { display:none }
+  .sg-keep.sg-no svg, .sg-bouquet.sg-full svg { filter:var(--sg-redge) }  /* refusal without motion */
+}
+.sg-keep[hidden], .sg-bouquet[hidden] { display:none }
+.sg-keep:focus-visible, .sg-bouquet:focus-visible { outline:1px dotted rgba(235,230,215,.85); outline-offset:-3px }
+.sg-keep.on-photo { background:radial-gradient(closest-side,rgba(10,8,7,.55),rgba(10,8,7,0)) }
+
+/* The cards up close, over the site the way the credits sit over it: the same dark veil and blur */
+.sg-share { position:fixed; inset:0; z-index:8000; display:flex; align-items:center; justify-content:center;
+  color:#ebe6d7; background:rgba(0,0,0,.77); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  opacity:0; transition:opacity .22s steps(4); overscroll-behavior:contain;
+  --face:min(62vh,620px); --gap:56px }
+.sg-share[hidden] { display:none }
+.sg-share.is-open { opacity:1 }
+.sg-share-frame { display:flex; flex-direction:column; gap:30px; width:calc(var(--face) * 1.3625 + var(--gap)); max-width:100%;
+  max-height:100%; padding:calc(20px + env(safe-area-inset-top,0px)) 0 calc(16px + env(safe-area-inset-bottom,0px)) }
+.sg-share-head { display:flex; align-items:flex-start; gap:16px; padding-top:30px }
+.sg-share-picks { display:flex; flex-wrap:wrap; gap:18px; margin:0; padding:0; list-style:none }
+.sg-share-picks li { position:relative }
+.sg-pick { display:block; width:96px; height:72px; margin:0; padding:0; border:0; background:#0b0a09; cursor:pointer }
+.sg-share-picks li.is-lead .sg-pick { cursor:default; box-shadow:0 0 0 1px rgba(235,230,215,.7) }
+.sg-pick img { display:block; width:100%; height:100%; object-fit:cover; pointer-events:none }
+.sg-pick-out { position:absolute; right:-9px; top:-34px; display:grid; place-items:center; width:38px; height:36px; margin:0;
+  padding:0; border:0; background:none; color:#fff; cursor:pointer; opacity:.8 }
+.sg-pick-out:hover { opacity:1 }
+.sg-pick-out svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
+.sg-pick-out rect { fill:currentColor; stroke:none }
+.sg-pick-out :is(.k-open,.k-cross) { opacity:0 }
+.sg-pick-out:hover :is(.k-open,.k-cross) { opacity:1 }
+.sg-pick-out:hover :is(.k-lock,.k-cell) { opacity:0 }
+.sg-pix { display:block; image-rendering:crisp-edges; image-rendering:pixelated; pointer-events:none }
+.sg-pick:focus-visible, .sg-pick-out:focus-visible, .sg-share-close:focus-visible, .sg-card-go:focus-visible {
+  outline:1px dotted rgba(235,230,215,.85); outline-offset:2px }
+/* the colour: as filmed (the camcorder's viewfinder around the frame) or on the CRT (a little set with its
+   antennas, scanlines and the caption's red and cyan edges). Pressing the CRT again changes channel. */
+.sg-looks { display:flex; align-items:flex-end; gap:14px; margin-left:auto }
+.sg-look { flex:none; display:block; margin:0; padding:0; border:0; background:none; cursor:pointer; opacity:.45;
+  transition:opacity .15s steps(2) }
+.sg-look:hover { opacity:.8 }
+.sg-look[aria-checked="true"] { opacity:1 }
+.sg-look canvas { display:block; width:48px; height:36px; pointer-events:none }
+.sg-look-cam { position:relative; display:block; padding:5px }
+.sg-look-brackets { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; stroke:#ebe6d7;
+  stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; pointer-events:none }
+.sg-look-tv { position:relative; display:block; margin-top:9px; padding:3px; border:1.5px solid #ebe6d7; border-radius:7px;
+  filter:drop-shadow(-1px 0 rgba(233,57,62,.6)) drop-shadow(1px 0 rgba(147,215,243,.6)) }
+.sg-look-tv canvas { border-radius:4px / 6px }
+.sg-look-tv::after { content:""; position:absolute; inset:3px; border-radius:4px / 6px; pointer-events:none;
+  background:repeating-linear-gradient(to bottom,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.32) 2px 3px) }
+.sg-look-ant { position:absolute; left:50%; top:-10px; width:24px; height:8px; margin-left:-12px; overflow:visible;
+  fill:none; stroke:#ebe6d7; stroke-width:1.5; stroke-linecap:round }
+.sg-look.is-knock canvas { animation:sg-knock .34s steps(4) }
+@keyframes sg-knock { 0% { transform:translate(3px,0); filter:brightness(2.2) } 25% { transform:translate(-2px,1px) }
+  50% { transform:translate(1px,-1px); filter:brightness(1.3) } 100% { transform:none; filter:none } }
+.sg-look:focus-visible { outline:1px dotted rgba(235,230,215,.85); outline-offset:3px }
+/* on the card, the other photographs can be touched to bring them to the front */
+.sg-card-spots { position:absolute; inset:0; z-index:2 }
+.sg-card-spot { position:absolute; margin:0; padding:0; border:0; background:none; cursor:pointer }
+.sg-card-spot:hover, .sg-card-spot:focus-visible { outline:none; box-shadow:inset 0 0 0 1px rgba(235,230,215,.75) }
+.sg-share-close { flex:none; margin:-13px -13px 0 18px; width:44px; height:44px; padding:13px; border:0;
+  background:none; cursor:pointer; opacity:.72 }
+.sg-share-close:hover { opacity:1 }
+.sg-share-cards { display:flex; align-items:flex-start; justify-content:center; gap:var(--gap); min-height:0 }
+.sg-card { flex:none; display:flex; flex-direction:column; align-items:center; gap:12px; margin:0 }
+.sg-card-face { position:relative; overflow:hidden; background:#0b0a09; box-shadow:0 0 0 1px rgba(235,230,215,.2) }
+.sg-card-face::before { content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(to bottom,rgba(235,230,215,0) 0 2px,rgba(235,230,215,.035) 2px 3px);
+  animation:sg-card-wait 1.1s steps(1) infinite }
+@keyframes sg-card-wait { 0% { transform:translate3d(0,0,0) } 33% { transform:translate3d(0,1px,0) } 66% { transform:translate3d(0,2px,0) } }
+.sg-card[data-format="story"] .sg-card-face { height:var(--face); aspect-ratio:9 / 16 }
+.sg-card[data-format="post"] .sg-card-face { height:var(--face); aspect-ratio:4 / 5 }
+.sg-card-face img { position:relative; z-index:1; display:block; width:100%; height:100%; object-fit:cover;
+  opacity:0; -webkit-touch-callout:default }
+.sg-card.is-ready .sg-card-face::before { animation:none; opacity:0 }
+.sg-card.is-ready .sg-card-face img { opacity:1; animation:sg-card-on .38s cubic-bezier(.2,.7,.2,1) both }
+@keyframes sg-card-on { 0% { transform:scale(1,.02); filter:brightness(3) } 45% { transform:scale(1,1.02); filter:brightness(1.4) }
+  100% { transform:none; filter:none } }
+.sg-card.is-failed { display:none }
+.sg-card-acts { display:flex; gap:6px }
+.sg-card-go[hidden] { display:none }
+.sg-card-go { display:grid; place-items:center; width:44px; height:44px; margin:0; padding:0; border:0; background:none;
+  cursor:pointer; opacity:.78; transition:opacity .12s steps(2) }
+.sg-card-go:hover { opacity:1 }
+.sg-card-go:disabled { opacity:.18; cursor:default }
+
+@media (max-width:760px) {
+  .sg-share { --face:min(60vh,150vw); --gap:20px }
+  .sg-share-frame { width:100%; gap:22px }
+  .sg-share-head { padding:30px 16px 0 }
+  .sg-share-cards { justify-content:flex-start; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain;
+    padding:0 16px 8px; scroll-snap-type:x mandatory; scrollbar-width:none }
+  .sg-share-cards::-webkit-scrollbar { display:none }
+  .sg-card { scroll-snap-align:center }
+  .sg-card[data-format="post"] .sg-card-face { height:auto; width:min(calc(var(--face) * .8),calc(100vw - 32px)) }
+  .sg-pick { width:64px; height:48px }
+  .sg-share-picks { gap:14px }
+  .sg-share-head { flex-wrap:wrap; row-gap:14px }
+  .sg-look canvas { width:40px; height:30px }
+  .sg-look-cam { padding:4px }
+  /* the close stays in the top right corner instead of wrapping under the first photograph */
+  .sg-share-close { position:absolute; top:calc(env(safe-area-inset-top,0px) + 4px); right:4px; margin:0 }
+  .sg-share-head { gap:8px }
+  .sg-share-picks { gap:10px }
+  .sg-looks { gap:10px }
+}
+@media (max-height:620px) {
+  .sg-share { --face:min(56vh,560px) }
+  .sg-pick { width:64px; height:48px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sg-share { transition:none }
+  .sg-card-face::before, .sg-card.is-ready .sg-card-face img, .sg-look.is-knock canvas { animation:none }
+}
+
+/* ROSES integration: preserve the original composer; keep touch targets and errors visible. */
+.sg-share { z-index:10040; }
+.sg-share, .sg-share * { cursor:auto!important; }
+.sg-share button,.sg-keep,.sg-bouquet { cursor:pointer!important; }
+.sg-keep svg { width:26px;height:26px; }
+.sg-keep { touch-action:manipulation; }
+.sg-share[hidden],.sg-keep[hidden],.sg-bouquet[hidden] {display:none!important;}
+.sg-card.is-failed {display:flex;}
+.sg-card-error {position:absolute;inset:0;z-index:3;display:grid;place-content:center;gap:12px;padding:12px;text-align:center;font:12px/1.5 Arial,sans-serif;color:#ebe6d7;}
+.sg-card-error button {margin:auto;color:inherit;background:none;border:1px solid currentColor;padding:8px 16px;}
+.sg-card:not(.is-failed) .sg-card-error {display:none;}
+@media(max-width:760px){.sg-keep svg {width:28px;height:28px;}.sg-share {overflow-y:auto;align-items:safe center;}.sg-share-cards {flex-shrink:0;touch-action:pan-x pan-y;}.sg-share-frame {min-height:0;max-height:none;}.sg-share-head {padding-right:48px;}.sg-looks {margin-left:0;} }
+
 </style>
 </head>
 <body>
@@ -651,16 +880,6 @@ html.sg-frag-off .sg-frag { display:none }
       aria-label="Close photograph">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19 M19 5 5 19"/></svg>
     </button>
-    <button class="photo-capture-button" id="photoCaptureButton" type="button" aria-label="Capture or share photograph" title="Capture or share photograph">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>
-    </button>
-    <span class="photo-capture-status" id="photoCaptureStatus" role="status" aria-live="polite" hidden></span>
-    <section class="roses-share-preview" id="rosesSharePreview" role="group" aria-label="Share captured photograph" hidden>
-      <button class="share-close" id="rosesShareClose" type="button" aria-label="Close share preview">×</button>
-      <img id="rosesShareImage" alt="Captured ROSES photograph">
-      <div class="share-actions"><button id="rosesNativeShare" type="button">SHARE</button><button id="rosesSavePNG" type="button">SAVE PNG</button></div>
-      <p class="share-message" id="rosesShareMessage" role="status" aria-live="polite"></p>
-    </section>
     <div class="photo-detail-frame" id="photoDetailFrame">
       <div class="photo-detail-visual" id="photoDetailVisual">
         <img id="photoDetailImage" alt="Enlarged photograph">
@@ -1326,7 +1545,7 @@ html.sg-frag-off .sg-frag { display:none }
   });
   photoDetailOverlay.addEventListener('click',e=>{
    if(essayOpen)return;
-   if(e.target.closest('#photoDetailVisual, .sg-frag, button, .photo-capture-status, #rosesSharePreview'))return;
+   if(e.target.closest('#photoDetailVisual, .sg-frag, button'))return;
    closePhotoDetail();
   });
   photoDetailOverlay.addEventListener('wheel',e=>e.preventDefault(),{passive:false});
@@ -1434,7 +1653,7 @@ html.sg-frag-off .sg-frag { display:none }
     if(e.pointerType!=='mouse' && e.pointerType!=='pen')return;
     pointerIsInside=true;
     pointerX=e.clientX;
-    pointerOnNavigation=!!e.target?.closest?.('.social-links,.music-button');
+    pointerOnNavigation=!!e.target?.closest?.('.social-links,.music-button,.sg-bouquet,.sg-share');
     pointerNearMusic=entered && e.clientX<128 && e.clientY>innerHeight-135;
     const overEssayEdge=e.clientY>=innerHeight-28 &&
      e.clientY<=innerHeight && e.clientX>=innerWidth*.35 &&
@@ -2772,7 +2991,7 @@ html.sg-frag-off .sg-frag { display:none }
   window.addEventListener('wheel',e=>{
    if(document.documentElement.classList.contains('sg-sharing') || !entered || photoDetailOpen || creditsOpen)return;
    if(e.ctrlKey || e.metaKey || e.altKey)return;
-   if(e.target?.closest?.('.social-links,.music-button'))return;
+   if(e.target?.closest?.('.social-links,.music-button,.sg-bouquet,.sg-share'))return;
    const scale=e.deltaMode===1 ? 16 : e.deltaMode===2 ? innerHeight : 1;
    const horizontal=e.deltaX*scale;
    const delta=e.deltaY*scale;
@@ -3418,79 +3637,7 @@ window.ROSES_PULSE={"hz":10,"duration":205.85,"beat":{"period":0.5,"phase":0.03}
 
 </script>
 
-<script id="roses-photo-capture">
-(() => {
-  'use strict';
-  const $ = id => document.getElementById(id);
-  const overlay=$('photoDetailOverlay'), visual=$('photoDetailVisual'), img=$('photoDetailImage');
-  const button=$('photoCaptureButton'), status=$('photoCaptureStatus');
-  if (!overlay || !visual || !img || !button) return;
-  let statusTimer=0;
-  const panel=$('rosesSharePreview'), preview=$('rosesShareImage'), share=$('rosesNativeShare'), save=$('rosesSavePNG'), close=$('rosesShareClose'), message=$('rosesShareMessage');
-  let prepared=null,previewURL='',captureVersion=0;
-  const mobile=()=>matchMedia('(pointer:coarse)').matches || innerWidth<=760;
-  function canShareFile(file){try{return !!navigator.share && !!navigator.canShare && navigator.canShare({files:[file]});}catch{return false;}}
-  function clearPreview(){captureVersion++;panel.hidden=true;prepared=null;preview.removeAttribute('src');if(previewURL)URL.revokeObjectURL(previewURL);previewURL='';}
-  function download(file){const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
-  function showPreview(file){prepared=file;previewURL=URL.createObjectURL(file);preview.src=previewURL;share.hidden=!canShareFile(file);message.textContent=share.hidden?'Save the image, then share from your photos.':'';panel.hidden=false; (share.hidden?save:share).focus({preventScroll:true});}
-  panel.addEventListener('click',e=>e.stopPropagation());
-  close.addEventListener('click',()=>{clearPreview();button.focus({preventScroll:true});});
-  save.addEventListener('click',()=>{if(prepared){download(prepared);message.textContent='PNG download requested';}});
-  share.addEventListener('click',()=>{const file=prepared;if(!file||!canShareFile(file))return;
-    // Call native share directly in the second tap, before awaiting anything (iOS user activation).
-    share.disabled=true;try{navigator.share({files:[file]}).then(()=>{if(prepared===file)message.textContent='';}).catch(error=>{if(error.name!=='AbortError'&&prepared===file)message.textContent='Sharing unavailable. Use SAVE PNG.';}).finally(()=>{share.disabled=false;});}catch(error){share.disabled=false;message.textContent='Sharing unavailable. Use SAVE PNG.';}
-  });
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopImmediatePropagation();clearPreview();button.focus({preventScroll:true});}},true);
-  new MutationObserver(()=>{if(!overlay.classList.contains('is-open'))clearPreview();}).observe(overlay,{attributes:true,attributeFilter:['class']});
-  function report(text){ clearTimeout(statusTimer); status.textContent=text;status.hidden=false; statusTimer=setTimeout(()=>{status.hidden=true;},2600); }
-  function surface(w,h){const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;}
-  function loadImage(src){return new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src;});}
-  function drawCover(ctx,source,w,h){const sw=source.naturalWidth||source.width,sh=source.naturalHeight||source.height;if(!sw||!sh)throw Error('Image not loaded');const k=Math.max(w/sw,h/sh);ctx.drawImage(source,(w-sw*k)/2,(h-sh*k)/2,sw*k,sh*k);}
-  function blend(ctx,mode){ctx.globalCompositeOperation='source-over';if(mode && mode!=='normal')ctx.globalCompositeOperation=mode;}
-  function applyFilter(canvas,source,filter){
-    const ctx=canvas.getContext('2d'); const w=canvas.width,h=canvas.height;
-    if('filter' in ctx){ctx.filter=filter||'none';drawCover(ctx,source,w,h);ctx.filter='none';return;}
-    drawCover(ctx,source,w,h);
-    // Safari versions without CanvasRenderingContext2D.filter: reproduce the palette's CSS color operations.
-    const ops=Array.from((filter||'').matchAll(/([\w-]+)\(([-.\d]+)(?:deg)?\)/g));if(!ops.length)return;
-    const pixels=ctx.getImageData(0,0,w,h),d=pixels.data,clamp=n=>Math.max(0,Math.min(255,n));
-    for(let i=0;i<d.length;i+=4){let r=d[i],g=d[i+1],b=d[i+2];for(const [,kind,v] of ops){const k=Number(v);let a=r,c=g,e=b;
-      if(kind==='brightness'){r*=k;g*=k;b*=k;}
-      else if(kind==='contrast'){r=(r-127.5)*k+127.5;g=(g-127.5)*k+127.5;b=(b-127.5)*k+127.5;}
-      else if(kind==='saturate'){const l=.213*r+.715*g+.072*b;r=l+(r-l)*k;g=l+(g-l)*k;b=l+(b-l)*k;}
-      else if(kind==='sepia'){r=a*(1-.607*k)+c*.769*k+e*.189*k;g=a*.349*k+c*(1-.314*k)+e*.168*k;b=a*.272*k+c*.534*k+e*(1-.869*k);}
-      else if(kind==='hue-rotate'){const t=k*Math.PI/180,x=Math.cos(t),y=Math.sin(t);r=a*(.213+.787*x-.213*y)+c*(.715-.715*x-.715*y)+e*(.072-.072*x+.928*y);g=a*(.213-.213*x+.143*y)+c*(.715+.285*x+.140*y)+e*(.072-.072*x-.283*y);b=a*(.213-.213*x-.787*y)+c*(.715-.715*x+.715*y)+e*(.072+.928*x+.072*y);}
-      r=clamp(r);g=clamp(g);b=clamp(b);
-    }d[i]=r;d[i+1]=g;d[i+2]=b;}ctx.putImageData(pixels,0,0);
-  }
-  function readPalette(){const tile=visual.querySelector('.photo-detail-filter-tile');if(!tile)return null;const layer=tile.querySelector('.photo-filter-layer');if(!layer)return null;const cs=getComputedStyle(tile),prop=n=>cs.getPropertyValue(n).trim();const before=getComputedStyle(layer,'::before');
-    return {filter:prop('--fx-filter'),gradient:prop('--fx-gradient'),solid:prop('--fx-solid'),blend1:prop('--fx-blend1'),blend2:prop('--fx-blend2'),under:Number(prop('--fx-under-opacity')||.82),over:Number(prop('--fx-opacity')||.9),grainSize:parseFloat(prop('--fx-grain-size'))||64,grainBlend:prop('--fx-grain-blend'),grain:before.backgroundImage.match(/url\(["']?(data:[^"')]+)["']?\)/)?.[1]};}
-  async function renderPhoto(source,w,h,palette,scale){const c=surface(w,h),x=c.getContext('2d');if(!palette){drawCover(x,source,w,h);return c;}
-    applyFilter(c,source,palette.filter);
-    const g=surface(w,h),gx=g.getContext('2d');const m=palette.gradient.match(/linear-gradient\(([-.\d]+)deg,(.*)\)/);if(m){const a=Number(m[1])*Math.PI/180,dx=Math.sin(a),dy=-Math.cos(a),r=(Math.abs(dx)*w+Math.abs(dy)*h)/2;const grad=gx.createLinearGradient(w/2-dx*r,h/2-dy*r,w/2+dx*r,h/2+dy*r);for(const [,color,pos] of m[2].matchAll(/(#[0-9a-f]{3,8})\s+([\d.]+)%/gi))grad.addColorStop(Number(pos)/100,color);gx.fillStyle=grad;gx.fillRect(0,0,w,h);}
-    if(palette.grain){try{const texture=await loadImage(palette.grain),t=surface(palette.grainSize*scale,palette.grainSize*scale);t.getContext('2d').drawImage(texture,0,0,t.width,t.height);blend(gx,palette.grainBlend);gx.fillStyle=gx.createPattern(t,'repeat');gx.fillRect(0,0,w,h);}catch(e){console.warn('ROSES capture grain',e);}}
-    blend(x,palette.blend1);x.globalAlpha=palette.under;x.drawImage(g,0,0);blend(x,palette.blend2);x.globalAlpha=palette.over;if(palette.solid){x.fillStyle=palette.solid;x.fillRect(0,0,w,h);}x.globalAlpha=1;blend(x,'normal');return c;
-  }
-  function drawCaption(ctx,cap,scale){if(!cap)return;const {text,rect,font,color,lineHeight}=cap;ctx.save();ctx.scale(scale,scale);ctx.font=font;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=color;const max=rect.width-18,lines=[];let line='';for(const char of text){if(char==='\n'||(line&&ctx.measureText(line+char).width>max)){lines.push(line.trim());line=char==='\n'?'':char;}else line+=char;}if(line)lines.push(line.trim());lines.forEach((l,i)=>ctx.fillText(l,rect.x+rect.width/2,rect.y+rect.height/2+(i-(lines.length-1)/2)*lineHeight));ctx.restore();}
-  async function capture(){if(button.disabled||!overlay.classList.contains('is-open'))return;clearPreview();const version=captureVersion;button.disabled=true;report('Preparing PNG…');
-    try{
-      const src=img.currentSrc||img.src;if(!src||!img.naturalWidth)throw Error('Photo not ready');
-      const rect=visual.getBoundingClientRect(),vp=overlay.getBoundingClientRect(),scale=Math.min(2,(mobile()?1920:2500)/Math.max(vp.width,vp.height));const w=Math.max(1,Math.round(rect.width*scale)),h=Math.max(1,Math.round(rect.height*scale));
-      const palette=readPalette(),capEl=$('sgFrag');let cap=null;
-      if(capEl&&!capEl.hidden&&capEl.classList.contains('is-on')){const cs=getComputedStyle(capEl),r=capEl.getBoundingClientRect();cap={text:capEl.textContent,rect:{x:r.x-vp.x,y:r.y-vp.y,width:r.width,height:r.height},font:cs.fontSize+' '+cs.fontFamily,color:cs.color,lineHeight:parseFloat(cs.lineHeight)||18};}
-      const output=surface(vp.width*scale,vp.height*scale),ctx=output.getContext('2d');ctx.fillStyle='#000';ctx.fillRect(0,0,output.width,output.height);
-      const photo=await renderPhoto(img,w,h,palette,scale);ctx.drawImage(photo,Math.round((rect.x-vp.x)*scale),Math.round((rect.y-vp.y)*scale));drawCaption(ctx,cap,scale);
-      const blob=await new Promise(resolve=>output.toBlob(resolve,'image/png'));if(!blob)throw Error('PNG generation failed');
-      if(version!==captureVersion||!overlay.classList.contains('is-open'))return;
-      const name='ROSES-'+(src.split('/').pop()||'photo').replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9_-]/g,'')+'-'+Date.now()+'.png';
-      const file=new File([blob],name,{type:'image/png'});
-      clearTimeout(statusTimer);status.hidden=true;
-      if(mobile())showPreview(file);else{download(file);report('PNG download requested');}
-    }catch(error){console.warn('ROSES screenshot',error);report('Could not save PNG. Try the published site.');}finally{button.disabled=false;}
-  }
-  button.addEventListener('click',e=>{e.stopPropagation();capture();});
-})();
-</script>
+
 
 <script id="essay-square-scrollbar-script">
 (() => {
@@ -3555,6 +3702,726 @@ window.ROSES_PULSE={"hz":10,"duration":205.85,"beat":{"period":0.5,"phase":0.03}
   document.fonts?.ready.then(schedule);
   schedule();
 })();
+</script>
+<script id="sg-share">
+/*! ROSES share: a few photographs, kept and given away. Sativus Gourd, December 2026.
+ *  On an open photograph a small mark keeps it, up to four, and the kept ones gather in the corner, which
+ *  opens the cards: an Instagram story (1080 x 1920) and post (1080 x 1350). The photographs keep their own
+ *  colours, or take one of the site's palettes together. The first photograph's line hangs under them in the
+ *  site's pixel Hangul; touching another photograph on the card brings it to the front with its line. The
+ *  Dan Relief x Sativus Gourd mark sits in the corner, the address beside it. Drawn in the browser; nothing
+ *  is uploaded. */
+(() => {
+  'use strict';
+  const doc = document, html = doc.documentElement;
+  const overlay = doc.getElementById('photoDetailOverlay');
+  const detailImg = doc.getElementById('photoDetailImage');
+  const frame = doc.getElementById('photoDetailFrame');
+  if (!overlay || !detailImg || !frame || !window.HTMLCanvasElement) return;
+
+  const MAX = 3, STORE = 'sg-roses-bouquet';
+  const MARKS = { dan: 'credit/dlogo.png', sg: 'credit/sign1.png' };
+  const lines = () => window.ROSES_FRAGMENTS || {};
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const coarse = matchMedia('(hover: none), (pointer: coarse)');
+  const later = (ms, fn) => setTimeout(fn, ms);
+
+  /* ------------------------------------------------------------ small tools */
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const fileOf = src => { try { return decodeURIComponent(new URL(src, location.href).pathname.split('/').pop()); } catch (e) { return ''; } };
+  function canvas(w, h) { const c = doc.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; }
+  const c2d = c => c.getContext('2d', { willReadFrequently: true });
+  const images = new Map();
+  function loadImage(src) {
+    src = new URL(src, location.href).href;
+    if (!images.has(src)) {
+      const task = new Promise((ok, no) => { const im = new Image(); im.decoding = 'async';
+        if (/^https?:/.test(src)) im.crossOrigin = 'anonymous';
+        im.onload = () => ok(im); im.onerror = () => no(new Error('Photo could not be loaded')); im.src = src;
+      });
+      images.set(src, task); task.catch(() => { if (images.get(src) === task) images.delete(src); });
+    }
+    return images.get(src);
+  }
+  function drawCover(x, im, dx, dy, dw, dh) {
+    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, s = Math.max(dw / iw, dh / ih);
+    const sw = dw / s, sh = dh / s;
+    x.drawImage(im, (iw - sw) / 2, (ih - sh) / 2, sw, sh, dx, dy, dw, dh);
+  }
+  // Large marks shrink by halves so their fine strokes survive.
+  function shrink(im, w, h) {
+    let src = im, sw = im.naturalWidth || im.width, sh = im.naturalHeight || im.height;
+    while (sw / 2 > w * 1.5) {
+      const c = canvas(sw / 2, sh / 2), x = c.getContext('2d');
+      x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height);
+      src = c; sw = c.width; sh = c.height;
+    }
+    const c = canvas(w, h), x = c.getContext('2d');
+    x.imageSmoothingQuality = 'high'; x.drawImage(src, 0, 0, c.width, c.height);
+    return c;
+  }
+  function tint(src, colour) {
+    const c = canvas(src.width, src.height), x = c.getContext('2d');
+    x.drawImage(src, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = colour; x.fillRect(0, 0, c.width, c.height);
+    return c;
+  }
+
+  /* ------------------------------------------------------------ the two looks */
+  const GROUND = '#0b0a09', BONE = '#ebe6d7', BONE_RGB = hex(BONE);
+
+  // A photograph on the air: its own colours, red a hair to the left and cyan a hair to the right
+  // (the site's one direction), on faint scanlines. No vignette, no glow.
+  function airPhoto(im, w, h) {
+    const c = canvas(w, h), x = c2d(c);
+    w = c.width; h = c.height;
+    x.imageSmoothingQuality = 'high';
+    drawCover(x, im, 0, 0, w, h);
+    const id = x.getImageData(0, 0, w, h), d = id.data, s = new Uint8ClampedArray(d);
+    const sr = Math.max(1, Math.round(w / 520)), sc = Math.max(1, Math.round(w / 820));
+    for (let y = 0; y < h; y++) {
+      const line = y % 3 === 2 ? .9 : 1;
+      for (let xx = 0; xx < w; xx++) {
+        const p = (y * w + xx) * 4, pr = (y * w + Math.min(w - 1, xx + sr)) * 4, pc = (y * w + Math.max(0, xx - sc)) * 4;
+        d[p] = s[pr] * line; d[p + 1] = s[pc + 1] * line; d[p + 2] = s[pc + 2] * line;
+      }
+    }
+    x.putImageData(id, 0, 0);
+    return c;
+  }
+
+  // The site's ten palettes (week 6, the ones that take a photograph on the collage), drawn the way the
+  // page draws them: the photograph through its filter, the gradient with its grain over it, the solid last.
+  const PALETTES = [
+    { f: [['contrast', 1.58], ['saturate', 1.22], ['brightness', .93]], a: 118, g: [[0, '#0a344b'], [.48, '#f2efec'], [1, '#0c4b62']], s: '#6FE7E7', b1: 'exclusion', b2: 'difference', u: .86, o: .93, n: 64, nb: 'overlay' },
+    { f: [['contrast', 1.28], ['saturate', 1.78], ['brightness', 1.16]], a: 154, g: [[0, '#153653'], [.35, '#d0f6fb'], [1, '#558ea2']], s: '#74D7F2', b1: 'screen', b2: 'difference', u: .58, o: .84, n: 48, nb: 'soft-light' },
+    { f: [['contrast', 2.06], ['saturate', .84], ['brightness', .76], ['sepia', .16]], a: 92, g: [[0, '#44232a'], [.46, '#b69e9f'], [1, '#123748']], s: '#A24D3D', b1: 'exclusion', b2: 'hard-light', u: .92, o: .77, n: 86, nb: 'multiply' },
+    { f: [['contrast', 1.44], ['saturate', 1.35], ['brightness', .95], ['hue', 11]], a: 170, g: [[0, '#08343d'], [.44, '#71a7a6'], [1, '#2b343b']], s: '#46B9B4', b1: 'overlay', b2: 'exclusion', u: .77, o: .93, n: 57, nb: 'overlay' },
+    { f: [['contrast', 2.12], ['saturate', 1.96], ['brightness', .89]], a: 130, g: [[0, '#13294f'], [.43, '#a5edff'], [1, '#6c283b']], s: '#45CBE8', b1: 'difference', b2: 'difference', u: .98, o: 1, n: 76, nb: 'hard-light' },
+    { f: [['contrast', 1.14], ['saturate', .73], ['brightness', 1.17], ['sepia', .08]], a: 102, g: [[0, '#577583'], [.6, '#e4eae4'], [1, '#35556b']], s: '#B4E6E8', b1: 'soft-light', b2: 'exclusion', u: .47, o: .66, n: 98, nb: 'soft-light' },
+    { f: [['contrast', 2.34], ['saturate', 1.16], ['brightness', .66], ['hue', -9]], a: 145, g: [[0, '#231a31'], [.4, '#8a7475'], [1, '#601e28']], s: '#77302B', b1: 'exclusion', b2: 'difference', u: 1, o: .98, n: 52, nb: 'hard-light' },
+    { f: [['contrast', 1.5], ['saturate', 1.84], ['brightness', 1.05]], a: 75, g: [[0, '#0a4c58'], [.5, '#b5e5db'], [1, '#463e53']], s: '#58D9C9', b1: 'hard-light', b2: 'exclusion', u: .75, o: .73, n: 42, nb: 'overlay' },
+    { f: [['contrast', 1.72], ['saturate', .95], ['brightness', .86], ['sepia', .32]], a: 149, g: [[0, '#50252b'], [.37, '#9dbfc6'], [1, '#25415b']], s: '#B65F50', b1: 'difference', b2: 'soft-light', u: .89, o: 1, n: 110, nb: 'multiply' },
+    { f: [['contrast', 1.89], ['saturate', 1.48], ['brightness', 1.02], ['hue', 21]], a: 128, g: [[0, '#193954'], [.47, '#99edec'], [1, '#573147']], s: '#7DCAED', b1: 'exclusion', b2: 'difference', u: .66, o: .87, n: 70, nb: 'screen' },
+  ];
+  // The cards take only the palettes that keep a dark photograph readable: cyan reversal, ice blue,
+  // electric blue, turquoise film and glacial purple blue.
+  const CARD_PALETTES = [0, 1, 4, 7, 9];
+  const PREFERRED = [9, 0, 4, 1, 7];  // glacial, cyan reversal, electric blue, ice blue, turquoise film
+  // Which palettes keep these photographs readable: each candidate is tried on a small copy of the first
+  // photograph and ranked by how much light and shade survives.
+  function rankPalettes(im) {
+    const scores = PALETTES.map((_, i) => {
+      const c = platePhoto(im, 96, 72, PALETTES[i]), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      let n = 0, sum = 0, sq = 0, red = 0;
+      for (let p = 0; p < d.length; p += 4) {
+        const l = .2126 * d[p] + .7152 * d[p + 1] + .0722 * d[p + 2]; sum += l; sq += l * l; n++;
+        if (d[p] > d[p + 1] + 40 && d[p] > d[p + 2] + 40) red++;
+      }
+      // red stays rare: a palette that turns much of the photograph red loses its place
+      return [i, Math.sqrt(Math.max(0, sq / n - (sum / n) ** 2)) * Math.max(0, 1 - 3 * red / n)];
+    });
+    // the calmer palettes come first; a louder one only steps in when the calm ones lose the picture
+    rankPalettes.last = scores;
+    // Every one of the ten stays reachable: the calm, readable ones first, then the rest from the most
+    // to the least legible, so pressing the CRT again walks through all of them.
+    const ok = PREFERRED.filter(i => scores[i][1] >= 11);
+    const rest = scores.slice().sort((a, b) => b[1] - a[1]).map(q => q[0]).filter(i => !ok.includes(i));
+    return ok.concat(rest);
+  }
+  // CSS filter functions, in order, clamped after each as the browser does.
+  function filterPixels(d, ops) {
+    const m3 = (m, r, g, b) => [m[0] * r + m[1] * g + m[2] * b, m[3] * r + m[4] * g + m[5] * b, m[6] * r + m[7] * g + m[8] * b];
+    const mats = ops.map(([k, v]) => {
+      if (k === 'saturate') return [.213 + .787 * v, .715 - .715 * v, .072 - .072 * v, .213 - .213 * v, .715 + .285 * v, .072 - .072 * v, .213 - .213 * v, .715 - .715 * v, .072 + .928 * v];
+      if (k === 'sepia') { const q = 1 - v; return [.393 + .607 * q, .769 - .769 * q, .189 - .189 * q, .349 - .349 * q, .686 + .314 * q, .168 - .168 * q, .272 - .272 * q, .534 - .534 * q, .131 + .869 * q]; }
+      if (k === 'hue') {
+        const a = Math.cos(v * Math.PI / 180), b = Math.sin(v * Math.PI / 180);
+        return [.213 + a * .787 - b * .213, .715 - a * .715 - b * .715, .072 - a * .072 + b * .928,
+          .213 - a * .213 + b * .143, .715 + a * .285 + b * .140, .072 - a * .072 - b * .283,
+          .213 - a * .213 - b * .787, .715 - a * .715 + b * .715, .072 + a * .928 + b * .072];
+      }
+      return null;
+    });
+    const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+    for (let p = 0; p < d.length; p += 4) {
+      let r = d[p] / 255, g = d[p + 1] / 255, b = d[p + 2] / 255;
+      for (let i = 0; i < ops.length; i++) {
+        const [k, v] = ops[i];
+        if (k === 'contrast') { r = cl((r - .5) * v + .5); g = cl((g - .5) * v + .5); b = cl((b - .5) * v + .5); }
+        else if (k === 'brightness') { r = cl(r * v); g = cl(g * v); b = cl(b * v); }
+        else { const o = m3(mats[i], r, g, b); r = cl(o[0]); g = cl(o[1]); b = cl(o[2]); }
+      }
+      d[p] = r * 255; d[p + 1] = g * 255; d[p + 2] = b * 255;
+    }
+  }
+  let grainTile = null;
+  function grain() {
+    if (grainTile) return grainTile;
+    const c = canvas(64, 64), x = c.getContext('2d'), id = x.createImageData(64, 64), r = rng(20261201);
+    // like the page's own grain: black or white specks at a fifth of their strength
+    for (let p = 0; p < id.data.length; p += 4) { const v = r() < .5 ? 0 : 255; id.data[p] = id.data[p + 1] = id.data[p + 2] = v; id.data[p + 3] = 20 + r() * 52; }
+    x.putImageData(id, 0, 0);
+    return (grainTile = c);
+  }
+  // `field` is the whole block of photographs, relative to this one, so one gradient runs across the set
+  // as if a single plate had come down over all of them
+  function platePhoto(im, w, h, P, field) {
+    const c = canvas(w, h), x = c2d(c);
+    w = c.width; h = c.height;
+    x.imageSmoothingQuality = 'high';
+    drawCover(x, im, 0, 0, w, h);
+    const id = x.getImageData(0, 0, w, h);
+    filterPixels(id.data, P.f);
+    x.putImageData(id, 0, 0);
+    // the gradient, its grain blended in, as the page's ::before
+    const gc = canvas(w, h), gx = gc.getContext('2d');
+    const f = field || { x: 0, y: 0, w, h }, cx = f.x + f.w / 2, cy = f.y + f.h / 2;
+    const t = P.a * Math.PI / 180, len = Math.abs(f.w * Math.sin(t)) + Math.abs(f.h * Math.cos(t));
+    const dx = Math.sin(t) * len / 2, dy = -Math.cos(t) * len / 2;
+    const lg = gx.createLinearGradient(cx - dx, cy - dy, cx + dx, cy + dy);
+    P.g.forEach(([at, col]) => lg.addColorStop(at, col));
+    gx.fillStyle = lg; gx.fillRect(0, 0, w, h);
+    gx.globalCompositeOperation = P.nb;
+    const size = P.n, tile = canvas(size, size), tx = tile.getContext('2d');
+    tx.imageSmoothingEnabled = false; tx.drawImage(grain(), 0, 0, size, size);
+    gx.fillStyle = gx.createPattern(tile, 'repeat'); gx.fillRect(0, 0, w, h);
+    x.save(); x.globalAlpha = P.u; x.globalCompositeOperation = P.b1; x.drawImage(gc, 0, 0); x.restore();
+    x.save(); x.globalAlpha = P.o; x.globalCompositeOperation = P.b2; x.fillStyle = P.s; x.fillRect(0, 0, w, h); x.restore();
+    return c;
+  }
+
+  /* ------------------------------------------------------------ the lines, in pixel Hangul */
+  const FACE = '12px "Galmuri11 Roses", "Gothic A1", sans-serif', LH = 19, BASE = 13;
+  let meter = null;
+  const measure = t => { if (!meter) meter = canvas(8, 8).getContext('2d'); meter.font = FACE; return meter.measureText(t).width; };
+  // Breaks only between words (keep-all), then evens the rows out the way text-wrap: balance would.
+  function rows(text, limit) {
+    const words = text.split(/\s+/).filter(Boolean);
+    const run = lim => { const out = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (!cur || measure(t) <= lim) cur = t; else { out.push(cur); cur = w; } } if (cur) out.push(cur); return out; };
+    let out = run(limit);
+    if (out.length > 1) {
+      const n = out.length; let lo = limit * .4, hi = limit;
+      for (let k = 0; k < 10; k++) { const m = (lo + hi) / 2; if (run(m).length > n) lo = m; else hi = m; }
+      out = run(hi);
+    }
+    return out.map(t => ({ t, w: Math.ceil(measure(t)) }));
+  }
+  // Drawn at the face's own 12 px, snapped to whole pixels, then scaled up without smoothing.
+  function pixelText(rs, align, rgb) {
+    const w = Math.max(1, ...rs.map(q => q.w)) + 2, h = rs.length * LH + 3;
+    const c = canvas(w, h), x = c2d(c);
+    x.font = FACE; x.textBaseline = 'alphabetic'; x.fillStyle = '#000';
+    rs.forEach((q, i) => { const ox = align === 'center' ? Math.floor((w - q.w) / 2) : align === 'right' ? w - 1 - q.w : 1; x.fillText(q.t, ox, BASE + i * LH); });
+    const id = x.getImageData(0, 0, w, h), d = id.data;
+    for (let p = 0; p < d.length; p += 4) { const on = d[p + 3] > 110; d[p] = rgb[0]; d[p + 1] = rgb[1]; d[p + 2] = rgb[2]; d[p + 3] = on ? 255 : 0; }
+    x.putImageData(id, 0, 0);
+    return c;
+  }
+  function stanza(texts, limit, s) {
+    const blocks = texts.map(t => rows(t, limit / s)), gap = 11;
+    const h1 = blocks.reduce((a, b, i) => a + b.length * LH + (i ? gap : 0), 0);
+    return { blocks, s, gap, h: h1 * s };
+  }
+  function drawStanza(ctx, st, x, y, align, rgb, split) {
+    let yy = Math.round(y);
+    for (const rs of st.blocks) {
+      const bm = pixelText(rs, align, rgb), bw = bm.width * st.s, bh = bm.height * st.s;
+      const bx = Math.round(align === 'center' ? x - bw / 2 : align === 'right' ? x - bw : x);
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
+      if (split) {
+        // the site's caption split, a pixel of the face each way, and no bloom
+        ctx.globalAlpha = .6;
+        ctx.drawImage(tint(bm, '#e9393e'), bx - st.s, yy, bw, bh);
+        ctx.drawImage(tint(bm, '#93d7f3'), bx + st.s, yy, bw, bh);
+        ctx.globalAlpha = 1;
+      }
+      ctx.drawImage(bm, bx, yy, bw, bh);
+      ctx.restore();
+      yy += (rs.length * LH + st.gap) * st.s;
+    }
+  }
+
+  /* ------------------------------------------------------------ the mark */
+  async function lockup(colour, h) {
+    const [dan, sg] = await Promise.all([loadImage(MARKS.dan), loadImage(MARKS.sg)]);
+    const dh = Math.round(h), sh = Math.round(h * 1.12), sw = Math.round(sh * (sg.naturalWidth / sg.naturalHeight));
+    const gap = Math.round(h * .36), xs = Math.max(7, Math.round(h * .2));
+    const c = canvas(dh + gap + xs + gap + sw, Math.max(dh, sh)), x = c.getContext('2d');
+    x.drawImage(tint(shrink(dan, dh, dh), colour), 0, Math.round((c.height - dh) / 2));
+    x.strokeStyle = colour; x.lineWidth = Math.max(1.4, h * .045); x.lineCap = 'round';
+    const cx = dh + gap + xs / 2, cy = c.height / 2;
+    x.beginPath();
+    x.moveTo(cx - xs / 2, cy - xs / 2); x.lineTo(cx + xs / 2, cy + xs / 2);
+    x.moveTo(cx + xs / 2, cy - xs / 2); x.lineTo(cx - xs / 2, cy + xs / 2);
+    x.stroke();
+    x.drawImage(tint(shrink(sg, sw, sh), colour), dh + gap + xs + gap, Math.round((c.height - sh) / 2));
+    return c;
+  }
+
+  /* ------------------------------------------------------------ cards */
+  // One rule for every card. The photographs keep the full width inside an 84 px margin. The first
+  // photograph's line hangs just under them on the left edge, the way the caption hangs under a photograph
+  // on the page. The address sits on the bottom line, on the same edge. Photographs and line sit in the
+  // middle of the room above it. Instagram
+  // covers the top and the bottom of a story, so the story keeps all of it inside its middle.
+  const FORMATS = {
+    story: { w: 1080, h: 1920, side: 84, top: 264, bottom: 352, roses: 140, mark: 80 },
+    post: { w: 1080, h: 1350, side: 84, top: 84, bottom: 84, roses: 128, mark: 72 },
+  };
+  const A43 = .75, GAP = 16, BW = 912, TEXT_SCALE = 2, HANG = 24, CLEAR = 64, MEASURE = 600;
+  // Boxes as [x, y, width] in px from the block's top left corner (4:3 photographs), and the slot where the
+  // line goes: under everything, or in the empty cell beside a lone second photograph.
+  function arrange(format, n) {
+    const g = GAP, A = [0, 0, BW], below = y => ({ x: 0, y, w: MEASURE, beside: false });
+    if (n <= 1) return { boxes: [A], slot: below(BW * A43 + HANG) };
+    if (n === 2) {
+      const s = format === 'story' ? (BW - g) / 2 : (BW - 2 * g) / 3, x = BW - s, y = BW * A43 + g;
+      return { boxes: [A, [x, y, s]], slot: { x: 0, y, w: Math.min(MEASURE, x - 2 * g), beside: true } };
+    }
+    if (n === 3 && format === 'post') {
+      // the band from N3: the first large, the other two stacked beside it to the same height
+      const s = (A43 * (BW - g) - g) / (A43 * 3), a = BW - g - s;
+      return { boxes: [[0, 0, a], [a + g, 0, s], [a + g, s * A43 + g, s]], slot: below(a * A43 + HANG) };
+    }
+    const k = n - 1, s = (BW - (k - 1) * g) / k, y = BW * A43 + g;
+    return { boxes: [A, ...Array.from({ length: k }, (_, i) => [i * (s + g), y, s])], slot: below(y + s * A43 + HANG) };
+  }
+  const depth = boxes => Math.max(...boxes.map(b => b[1] + b[2] * A43));
+  function finish(ctx, W, H, r) {
+    // a little grain over everything, so the black is a surface and not a void
+    const id = ctx.getImageData(0, 0, W, H), d = id.data;
+    for (let p = 0; p < d.length; p += 4) { const n = (r() - .5) * 9; d[p] += n; d[p + 1] += n; d[p + 2] += n; }
+    ctx.putImageData(id, 0, 0);
+  }
+  const URL_TEXT = 'roses.danrelief.com';
+  // the address, in the caption's face, quieter than the line
+  function drawURL(ctx, x, y, align, rotate) {
+    const rs = rows(URL_TEXT, 9999), bm = pixelText(rs, 'left', BONE_RGB), s = TEXT_SCALE;
+    const w = (rs[0].w + 2) * s, h = bm.height * s;
+    ctx.save(); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = .62;
+    if (rotate) {
+      ctx.translate(Math.round(x), Math.round(y)); ctx.rotate(Math.PI / 2);
+      ctx.drawImage(bm, 0, -Math.round(h / 2), w, h);
+    } else {
+      ctx.drawImage(bm, Math.round(align === 'right' ? x - w : x), Math.round(y), w, h);
+    }
+    ctx.restore();
+    return { w, h, cap: (BASE - 4) * s };
+  }
+  async function render(opts) {
+    const format = opts.format === 'post' ? 'post' : 'story', look = opts.look === 'plate' ? 'plate' : 'air';
+    const items = (opts.items || []).slice(0, MAX);
+    if (!items.length) return null;
+    const seed = (opts.seed >>> 0) || hash(format + items.map(i => i.name).join('|'));
+    const r = rng(seed);
+    const text = lines()[items[0].name] || '';
+    if (doc.fonts && doc.fonts.load) { try { await Promise.race([doc.fonts.load(FACE, (text || '서울') + URL_TEXT), new Promise(ok => setTimeout(ok, 1000))]); } catch (err) { /* fall back quietly */ } }
+    const F = FORMATS[format], W = F.w, H = F.h;
+    const ims = await Promise.all(items.map(it => loadImage(it.src)));
+    const c = canvas(W, H), ctx = c2d(c);
+    ctx.fillStyle = GROUND; ctx.fillRect(0, 0, W, H);
+
+    // the address alone on the bottom line, on the photographs' left edge (the logos are off for now;
+    // lockup() still draws them if they come back)
+    const base = H - F.bottom, urlH = 12 * TEXT_SCALE, creditTop = base - urlH;
+
+    // the photographs and their line, in the middle of the room above the address
+    const L = arrange(format, items.length);
+    const st = text ? stanza([text], L.slot.w, TEXT_SCALE) : null;
+    const photosH = depth(L.boxes), lineEnd = st ? L.slot.y + st.h : 0;
+    const blockH = Math.max(photosH, lineEnd);
+    const room = creditTop - CLEAR - F.top;
+    const y0 = Math.round(F.top + Math.max(0, (room - blockH) / 2)), x0 = F.side;
+    // the plate look gives every photograph on the card the same one of the site's palettes
+    const palette = look === 'plate' ? PALETTES[(typeof opts.palette === 'number' ? opts.palette : rankPalettes(ims[0])[0]) % PALETTES.length] : null;
+    c.sgBoxes = [];
+    const blockW = Math.max(...L.boxes.map(b => b[0] + b[2]));
+    L.boxes.forEach(([bx, by, bw], i) => {
+      const w = Math.round(bw), h = Math.round(bw * A43), x = Math.round(x0 + bx), y = Math.round(y0 + by);
+      const field = { x: -bx, y: -by, w: blockW, h: photosH };
+      const ph = look === 'plate' ? platePhoto(ims[i], w, h, palette, field) : airPhoto(ims[i], w, h);
+      ctx.drawImage(ph, x, y, w, h);
+      c.sgBoxes.push([x, y, w, h]);
+    });
+    if (st) drawStanza(ctx, st, x0 + L.slot.x, y0 + L.slot.y, 'left', BONE_RGB, true);
+
+    if (opts.url !== false) drawURL(ctx, x0, Math.round(base - BASE * TEXT_SCALE), 'left');
+
+    finish(ctx, W, H, r);
+    return c;
+  }
+  // where the address's lowercase letters sit inside its bitmap (the top and bottom of an 'o'), so the
+  // address can be centred on the mark's middle line
+  let urlMid = null;
+  function measureURL() {
+    if (urlMid == null) {
+      const bm = pixelText(rows('o', 99), 'left', BONE_RGB), d = bm.getContext('2d').getImageData(0, 0, bm.width, bm.height).data;
+      let top = bm.height, bottom = 0;
+      for (let y = 0; y < bm.height; y++) for (let x = 0; x < bm.width; x++) if (d[(y * bm.width + x) * 4 + 3]) { top = Math.min(top, y); bottom = Math.max(bottom, y); }
+      urlMid = (top + bottom + 1) / 2 * TEXT_SCALE;
+    }
+    return { mid: urlMid };
+  }
+
+  /* ------------------------------------------------------------ icons */
+  function sprite(w, h, paint) {
+    const c = canvas(w, h), x = c.getContext('2d'), id = x.createImageData(w, h);
+    paint((px, py, col) => {
+      if (px < 0 || py < 0 || px >= w || py >= h || !col) return;
+      const p = (py * w + px) * 4, v = hex(col);
+      id.data[p] = v[0]; id.data[p + 1] = v[1]; id.data[p + 2] = v[2]; id.data[p + 3] = 255;
+    });
+    x.putImageData(id, 0, 0);
+    return c.toDataURL('image/png');
+  }
+  // The viewfinder that keeps a photograph, and the four frame buffer that holds them, in the site's line icons.
+  const KEEP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="k-open" d="M3 8.75v-3.5h4M17 5.25h4v3.5M21 15.25v3.5h-4M7 18.75H3v-3.5"/><path class="k-cross" d="M12 10v4M10 12h4"/><path class="k-lock" d="M5 9.75v-3h3.5M15.5 6.75H19v3M19 14.25v3h-3.5M8.5 17.25H5v-3"/><rect class="k-cell" x="8.8" y="9.6" width="6.4" height="4.8"/></svg>';
+  const BUFFER_SVG = '<svg viewBox="0 0 32 24" aria-hidden="true" focusable="false"><path class="b-open" d="M1.5 9V4h5M25.5 4h5v5M30.5 15v5h-5M6.5 20h-5v-5"/><path class="b-lock" d="M3 9V5.5h3.5M25.5 5.5H29V9M29 15v3.5h-3.5M6.5 18.5H3V15"/><rect class="c1" x="5.1" y="9.6" width="6.4" height="4.8"/><rect class="c2" x="12.8" y="9.6" width="6.4" height="4.8"/><rect class="c3" x="20.5" y="9.6" width="6.4" height="4.8"/></svg>';
+
+  /* ------------------------------------------------------------ the bouquet */
+  let kept = [];
+  try {
+    const s = JSON.parse(sessionStorage.getItem(STORE) || '[]');
+    if (Array.isArray(s)) kept = s.filter(k => k && typeof k.name === 'string' && typeof k.src === 'string').slice(0, MAX);
+  } catch (err) { /* private browsing */ }
+  const save = () => { try { sessionStorage.setItem(STORE, JSON.stringify(kept)); } catch (err) { /* private browsing */ } };
+  const isKept = name => kept.some(k => k.name === name);
+  const exp = doc.getElementById('experience');
+  const essay = doc.getElementById('essayOverlay');
+  const credits = doc.getElementById('creditsOverlay');
+
+  const keep = doc.createElement('button');
+  keep.type = 'button'; keep.className = 'sg-keep'; keep.hidden = true;
+  keep.setAttribute('aria-pressed', 'false');
+  keep.innerHTML = KEEP_SVG;
+  overlay.appendChild(keep);
+
+  const bq = doc.createElement('button');
+  bq.type = 'button'; bq.className = 'sg-bouquet'; bq.hidden = true;
+  bq.innerHTML = BUFFER_SVG;
+  // the idle flickers start somewhere different on every visit
+  bq.style.setProperty('--sg-d', `${-(Math.random() * 17).toFixed(1)}s`);
+  doc.body.appendChild(bq);
+  const narrow = matchMedia('(max-width: 760px)');
+
+  let current = null, onTimer = 0, sharing = false;
+  const photoOpen = () => overlay.classList.contains('is-open');
+  // waits for the open photograph's own arrival before the viewfinder appears on it
+  const delay = () => {
+    if (reduced.matches) return 0;
+    const a = overlay.dataset.arrival || '';
+    return a === 'joi' ? 820 : a === 'projector' ? 520 : a === 'pixel' ? 320 : 240;
+  };
+  function paintKeep() {
+    const on = !!current && isKept(current.name);
+    keep.setAttribute('aria-pressed', String(on));
+    keep.setAttribute('aria-label', on ? 'Kept' : 'Keep this photograph');
+  }
+  // Stands on the photograph's top right corner, outside the frame, so the open animations and the
+  // set's static leave it alone. Measured from layout, not from the animated box.
+  function place() {
+    if (keep.hidden) return;
+    const fw = frame.offsetWidth, fh = frame.offsetHeight;
+    if (!fw || !fh) return;
+    const bw = keep.offsetWidth || 38, bh = keep.offsetHeight || 36, phone = narrow.matches;
+    // the icon's right edge on the photograph's right edge, just above it
+    let left = frame.offsetLeft + fw - bw + (phone ? 14 : 12), top = frame.offsetTop - bh + (phone ? 6 : 3);
+    const inside = top < 2;
+    if (inside) { left = frame.offsetLeft + fw - bw - 4; top = frame.offsetTop + 4; }
+    keep.classList.toggle('on-photo', inside);
+    keep.style.transform = `translate3d(${Math.round(left)}px,${Math.round(top)}px,0)`;
+  }
+  function opened() {
+    const src = detailImg.getAttribute('src') || '';
+    current = src ? { name: fileOf(src), src } : null;
+    if (!current || !current.name) { keep.hidden = true; return; }
+    clearTimeout(onTimer);
+    keep.classList.remove('is-on');
+    keep.hidden = false;
+    paintKeep(); place();
+    onTimer = later(delay(), () => { if (photoOpen()) { place(); keep.classList.add('is-on'); } });
+  }
+  function closed() {
+    clearTimeout(onTimer);
+    keep.classList.remove('is-on');
+    later(reduced.matches ? 0 : 230, () => { if (!photoOpen()) keep.hidden = true; });
+  }
+  let wasOpen = false;
+  new MutationObserver(() => {
+    const now = photoOpen();
+    if (now && !wasOpen) opened(); else if (!now && wasOpen) closed();
+    wasOpen = now;
+  }).observe(overlay, { attributes: true, attributeFilter: ['class'] });
+  detailImg.addEventListener('load', () => { if (photoOpen()) place(); });
+  addEventListener('resize', () => { if (photoOpen()) place(); });
+
+  function blip(el, cls, ms = 480) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); later(ms, () => el.classList.remove(cls)); }
+  // the cell that locked on the photograph travels down into its place in the buffer
+  function fly() {
+    const landed = () => kept.length >= MAX ? blip(bq, 'sg-max', 1050) : blip(bq, 'sg-blip', 320);
+    if (reduced.matches || bq.hidden) { landed(); return; }
+    const from = keep.querySelector('.k-cell'), to = bq.querySelector(`.c${kept.length}`);
+    const a = from && from.getBoundingClientRect(), b = to && to.getBoundingClientRect();
+    if (!a || !b || !a.width || !b.width) { landed(); return; }
+    const cell = doc.createElement('i');
+    cell.className = 'sg-fly';
+    cell.style.left = `${a.left + a.width / 2 - 3}px`; cell.style.top = `${a.top + a.height / 2 - 2.25}px`;
+    doc.body.appendChild(cell);
+    const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    const anim = cell.animate([{ transform: 'translate3d(0,0,0)' }, { transform: `translate3d(${dx}px,${dy}px,0)` }], { duration: 400, easing: 'steps(8, end)' });
+    const done = () => { cell.remove(); landed(); };
+    anim.onfinish = done; anim.oncancel = done;
+  }
+  function toggle() {
+    if (!current) return;
+    if (isKept(current.name)) {
+      kept = kept.filter(k => k.name !== current.name);
+      save(); paintKeep(); refresh();
+      return;
+    }
+    if (kept.length >= MAX) { blip(keep, 'sg-no', 440); blip(bq, 'sg-full', 380); return; }
+    kept.push({ name: current.name, src: current.src });
+    save(); paintKeep(); blip(keep, 'sg-got', 440); refresh();
+    requestAnimationFrame(fly);
+  }
+  keep.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); toggle(); });
+  // The overlay keeps focus on itself; Tab moves between it and the viewfinder.
+  doc.addEventListener('keydown', e => {
+    if (e.key !== 'Tab' || !photoOpen() || keep.hidden || sharing) return;
+    if (doc.activeElement !== overlay && doc.activeElement !== keep) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    (doc.activeElement === keep ? overlay : keep).focus({ preventScroll: true });
+  }, true);
+
+  function refresh() {
+    const show = !sharing && !!exp && exp.classList.contains('visible')
+      && !(essay && essay.classList.contains('is-open')) && !(credits && credits.classList.contains('is-open'));
+    bq.dataset.n = String(Math.max(0, Math.min(MAX, kept.length)));
+    bq.setAttribute('aria-label', `Kept photographs, ${kept.length} of ${MAX}`);
+    bq.title = kept.length ? 'Open share cards' : 'Keep a photograph first';
+    if (show) { if (bq.hidden) { bq.hidden = false; void bq.offsetWidth; } bq.classList.add('is-on'); }
+    else if (!show && !bq.hidden) { bq.classList.remove('is-on'); later(reduced.matches ? 0 : 200, () => { if (!bq.classList.contains('is-on')) bq.hidden = true; }); }
+  }
+  [exp, essay, credits].forEach(el => { if (el) new MutationObserver(() => refresh()).observe(el, { attributes: true, attributeFilter: ['class'] }); });
+  bq.addEventListener('click', e => {
+    e.preventDefault(); e.stopPropagation();
+    if (kept.length) { openShare(); return; }
+    blip(bq, 'sg-empty-hint', 2200);
+  });
+
+  /* ------------------------------------------------------------ the cards, up close */
+  // The composer speaks in the site's pixels: the arrows and the cross are drawn on the rose's grid.
+  const PIX = {
+    save: ['....a....', '....a....', '....a....', '....a....', '.a..a..a.', '..a.a.a..', '...aaa...', '....a....', '.........', 'aaaaaaaaa'],
+    share: ['....a....', '...aaa...', '..a.a.a..', '.a..a..a.', '....a....', '....a....', 'a...a...a', 'a.......a', 'a.......a', 'aaaaaaaaa'],
+    close: ['a.......a', '.a.....a.', '..a...a..', '...a.a...', '....a....', '...a.a...', '..a...a..', '.a.....a.', 'a.......a'],
+  };
+  const pix = name => sprite(9, PIX[name].length, set => PIX[name].forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'a') set(x, y, BONE); })));
+  const ICON_URL = { save: pix('save'), share: pix('share'), close: pix('close') };
+  const icon = name => `<img class="sg-pix" src="${ICON_URL[name]}" alt="" width="18" height="${PIX[name].length * 2}" draggable="false">`;
+  const CARDS = [['air', 'story'], ['air', 'post']];
+  const box = doc.createElement('section');
+  box.className = 'sg-share'; box.id = 'sgShare'; box.hidden = true;
+  box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Share your bouquet');
+  box.innerHTML = `<div class="sg-share-frame"><div class="sg-share-head"><ol class="sg-share-picks" aria-label="Your bouquet"></ol>
+    <div class="sg-looks" role="radiogroup" aria-label="Colour">
+      <button type="button" class="sg-look" data-look="air" role="radio" aria-label="As filmed"><span class="sg-look-cam"><svg class="sg-look-brackets" viewBox="0 0 58 46" aria-hidden="true"><path d="M1 9V1h8M49 1h8v8M57 37v8h-8M9 45H1v-8"/></svg><canvas width="48" height="36"></canvas></span></button>
+      <button type="button" class="sg-look" data-look="plate" role="radio" aria-label="On the CRT"><span class="sg-look-tv"><svg class="sg-look-ant" viewBox="0 0 24 8" aria-hidden="true"><path d="M12 8 7 1.5M12 8l5-6.5"/></svg><canvas width="48" height="36"></canvas></span></button>
+    </div>
+    <button type="button" class="sg-share-close" aria-label="Close">${icon('close')}</button></div>
+    <div class="sg-share-cards"></div></div>`;
+  doc.body.appendChild(box);
+  const picks = box.querySelector('.sg-share-picks'), strip = box.querySelector('.sg-share-cards');
+  const cards = CARDS.map(([style, format]) => {
+    const el = doc.createElement('figure');
+    el.className = 'sg-card'; el.dataset.format = format;
+    el.innerHTML = '<div class="sg-card-face"><img alt=""><div class="sg-card-spots"></div><div class="sg-card-error"><span>Could not create image.</span><button type="button">RETRY</button></div></div><div class="sg-card-acts"><button type="button" class="sg-card-go" data-act="share" disabled></button><button type="button" class="sg-card-go" data-act="save" disabled></button></div>';
+    strip.appendChild(el);
+    const [shareBtn, saveBtn] = el.querySelectorAll('.sg-card-go');
+    const card = { style, format, el, img: el.querySelector('img'), spots: el.querySelector('.sg-card-spots'), shareBtn, saveBtn, blob: null, url: '' };
+    card.btns = [shareBtn, saveBtn];
+    el.querySelector('.sg-card-error button').addEventListener('click', build);
+    shareBtn.addEventListener('click', () => give(card, 'share'));
+    saveBtn.addEventListener('click', () => give(card, 'save'));
+    return card;
+  });
+  // On phones a card can go straight to the share sheet or be saved to the device; elsewhere it is saved.
+  const canShareFiles = () => coarse.matches && !!navigator.share && !!navigator.canShare && !!window.File;
+  function label(card) {
+    card.shareBtn.hidden = !canShareFiles();
+    card.shareBtn.innerHTML = icon('share');
+    card.shareBtn.setAttribute('aria-label', `Share the ${card.format}`);
+    card.saveBtn.innerHTML = icon('save');
+    card.saveBtn.setAttribute('aria-label', `Save the ${card.format} to this device`);
+  }
+  async function give(card, act) {
+    if (!card.blob) return;
+    const name = `roses-${card.format}.jpg`;
+    if (act === 'share' && canShareFiles()) {
+      const file = new File([card.blob], name, { type: 'image/jpeg' });
+      if (navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file] }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+      }
+    }
+    const a = doc.createElement('a');
+    a.href = card.url; a.download = name; doc.body.appendChild(a); a.click(); a.remove();
+  }
+  // The kept photographs, each with its rose standing on its corner as on the page: the rose lets it go,
+  // the photograph itself moves to the front.
+  function paintPicks() {
+    picks.textContent = '';
+    kept.forEach((k, i) => {
+      const li = doc.createElement('li');
+      if (!i) li.className = 'is-lead';
+      const b = doc.createElement('button');
+      b.type = 'button'; b.className = 'sg-pick';
+      b.setAttribute('aria-label', i ? 'Put this photograph first' : 'First photograph');
+      if (!i) b.setAttribute('aria-current', 'true');
+      const im = doc.createElement('img'); im.src = k.src; im.alt = ''; b.appendChild(im);
+      b.addEventListener('click', () => lead(i));
+      const out = doc.createElement('button');
+      out.type = 'button'; out.className = 'sg-pick-out';
+      out.innerHTML = KEEP_SVG;
+      out.setAttribute('aria-label', 'Let this photograph go');
+      out.addEventListener('click', () => {
+        kept = kept.filter(q => q !== k); save(); refresh();
+        if (!kept.length) { closeShare(); return; }
+        paintPicks(); paintLooks(); build();
+        const first = picks.querySelector('.sg-pick'); if (first) first.focus({ preventScroll: true });
+      });
+      li.append(b, out);
+      picks.appendChild(li);
+    });
+  }
+  // The colour: the photographs' own, or one of the site's palettes over all of them. Pressing the palette
+  // again moves to the next one, the way a knock changes the channel on the page.
+  let look = 'air', palettes = PREFERRED.concat(PALETTES.map((_,i)=>i).filter(i=>!PREFERRED.includes(i))), pal = 0, paletteFor = '';
+  const looks = [...box.querySelectorAll('.sg-look')];
+  async function paintLooks() {
+    const lead = kept[0]; if (!lead) return;
+    let im; try { im = await loadImage(lead.src); } catch (err) { return; }
+    if (!kept[0] || kept[0].name !== lead.name) return;
+    if (paletteFor !== lead.name) { palettes = rankPalettes(im); pal = 0; paletteFor = lead.name; }
+    looks.forEach(b => {
+      const on = b.dataset.look === look, cv = b.querySelector('canvas'), x = cv.getContext('2d');
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      if (b.dataset.look === 'plate') x.drawImage(platePhoto(im, 48, 36, PALETTES[palettes[pal]]), 0, 0, 48, 36);
+      else { x.imageSmoothingQuality = 'high'; drawCover(x, im, 0, 0, 48, 36); }
+    });
+  }
+  looks.forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.look === 'plate' && look === 'plate') { pal = (pal + 1) % palettes.length; b.classList.remove('is-knock'); void b.offsetWidth; b.classList.add('is-knock'); }
+    look = b.dataset.look; paintLooks(); build();
+  }));
+  // On the card itself, a photograph moves to the front when it is touched, and brings its line with it.
+  function lead(i) {
+    if (!i || !kept[i]) return;
+    const k = kept[i]; kept.splice(i, 1); kept.unshift(k); save(); paintPicks(); paintLooks(); build();
+  }
+  function paintSpots(card, c) {
+    card.spots.textContent = '';
+    (c.sgBoxes || []).forEach(([x, y, w, h], i) => {
+      if (!i) return;
+      const b = doc.createElement('button');
+      b.type = 'button'; b.className = 'sg-card-spot';
+      b.style.cssText = `left:${x / c.width * 100}%;top:${y / c.height * 100}%;width:${w / c.width * 100}%;height:${h / c.height * 100}%`;
+      b.setAttribute('aria-label', 'Put this photograph first');
+      b.addEventListener('click', () => lead(i));
+      card.spots.appendChild(b);
+    });
+  }
+  let run = 0;
+  async function build() {
+    const my = ++run, items = kept.slice();
+    if (look === 'plate' && paletteFor !== (items[0] && items[0].name)) await paintLooks();
+    if (my !== run || !sharing) return;
+    const palette = look === 'plate' ? palettes[pal] : null;
+    cards.forEach(card => { card.el.classList.remove('is-ready', 'is-failed'); card.btns.forEach(b => { b.disabled = true; }); card.blob = null; card.spots.textContent = ''; label(card); });
+    for (const card of cards) {
+      if (my !== run || !sharing) return;
+      try {
+        const c = await render({ format: card.format, items, look, palette });
+        if (my !== run) return;
+        const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92));
+        if (my !== run) return;
+        if (!blob) throw new Error('Image encoding failed');
+        if (card.url) URL.revokeObjectURL(card.url);
+        card.blob = blob; card.url = URL.createObjectURL(blob);
+        card.img.src = card.url;
+        try { await card.img.decode(); } catch (err) { /* shows when it can */ }
+        if (my !== run) return;
+        paintSpots(card, c);
+        card.el.classList.add('is-ready'); card.btns.forEach(b => { b.disabled = false; });
+      } catch (err) {
+        if (my !== run) return;
+        console.warn('ROSES share:', err);
+        card.el.querySelector('.sg-card-error span').textContent = location.protocol === 'file:' ? 'Open the published site to save this image.' : 'Could not create image. Try again.';
+        card.el.classList.add('is-failed');
+      }
+      await new Promise(ok => later(16, ok));
+    }
+  }
+  let lastFocus = null;
+  function trap(e) {
+    if (!sharing) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); closeShare(); return; }
+    // the collage stays where it is while the cards are up
+    if (/^Arrow|^Page|^Home$|^End$/.test(e.key)) { e.stopImmediatePropagation(); return; }
+    if (e.key === 'Tab') {
+      const f = [...box.querySelectorAll('button:not([disabled]), img.sg-tab')].filter(el => el.offsetParent !== null);
+      if (!f.length) return;
+      const i = f.indexOf(doc.activeElement);
+      e.preventDefault(); e.stopImmediatePropagation();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus({ preventScroll: false });
+    }
+  }
+  function openShare() {
+    if (!kept.length || sharing) return;
+    if (photoOpen()) overlay.click();
+    sharing = true; lastFocus = doc.activeElement;
+    box.hidden = false; void box.offsetWidth; box.classList.add('is-open'); html.classList.add('sg-sharing');
+    addEventListener('keydown', trap, true);
+    refresh(); paintPicks(); paintLooks(); build();
+    strip.scrollLeft = 0;
+    box.querySelector('.sg-share-close').focus({ preventScroll: true });
+  }
+  function closeShare() {
+    if (!sharing) return;
+    sharing = false; run++;
+    box.classList.remove('is-open'); html.classList.remove('sg-sharing');
+    removeEventListener('keydown', trap, true);
+    later(reduced.matches ? 0 : 240, () => { if (!sharing) box.hidden = true; });
+    refresh();
+    const back = lastFocus && lastFocus.isConnected && lastFocus !== doc.body ? lastFocus : (bq.hidden ? null : bq);
+    if (back) back.focus({ preventScroll: true });
+  }
+  box.querySelector('.sg-share-close').addEventListener('click', closeShare);
+  box.addEventListener('click', e => { if (e.target === box || e.target === strip || e.target.classList.contains('sg-share-head') || e.target.classList.contains('sg-share-frame')) closeShare(); });
+
+  // Warm the engine and the pixel face once there is something to give.
+  let warmed = false;
+  function warm() {
+    if (warmed) return; warmed = true;
+    later(400, () => { if (doc.fonts && doc.fonts.load) doc.fonts.load(FACE, '서울' + URL_TEXT).catch(() => {}); });
+  }
+  if (kept.length) warm();
+  bq.addEventListener('pointerenter', warm);
+  keep.addEventListener('click', warm);
+  refresh();
+
+  window.SGShare = {
+    render, open: openShare, close: closeShare,
+    async rank(src) { const r = rankPalettes(await loadImage(src)); return [r, rankPalettes.last.map(q => [q[0], Math.round(q[1])])]; },
+    async plateTest(src, w, h, i) { const im = await loadImage(src); return platePhoto(im, w, h, PALETTES[i % PALETTES.length]).toDataURL(); },
+    set(list) { kept = (list || []).slice(0, MAX).map(n => (typeof n === 'string' ? { name: n, src: 'assets/images/' + encodeURIComponent(n) } : n)); save(); refresh(); if (sharing) { paintPicks(); build(); } },
+    get kept() { return kept.map(k => k.name); },
+    get ready() { return cards.filter(c => c.blob).length; },
+  };
+})();
+
 </script>
 </body>
 </html>
